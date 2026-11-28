@@ -674,11 +674,11 @@ def load_prices(path=None):
     data = load_json(path or PRICES_FILE, {})
     data = data if isinstance(data, dict) else {}
     out = {'as_of': str(data.get('as_of', '')), 'free': set(), 'models': {}, 'blend': (3.0, 1.0),
-           'limits': (1.0, 10.0)}
+           'limits': (0.75, 2.0)}
     try:
         b, lim = data.get('blend', {}), data.get('limits', {})
         out['blend'] = (float(b.get('input', 3)), float(b.get('output', 1)))
-        out['limits'] = (float(lim.get('cheap', 1)), float(lim.get('mid', 10)))
+        out['limits'] = (float(lim.get('cheap', 0.75)), float(lim.get('mid', 2)))
     except (AttributeError, TypeError, ValueError):
         pass
     if sum(out['blend']) <= 0:
@@ -2198,9 +2198,8 @@ def main(open_target=None):
 
         def model(self):
             p = self.prov()
-            ids = [m['id'] for m in p['models']]
             want = (self.chat or {}).get('model') or self.settings.get('models', {}).get(p['id'])
-            return want if want in ids else (ids[0] if ids else '')
+            return tindai.offered_model(p, want)
 
         def update_header(self):
             p = self.prov()
@@ -2890,9 +2889,11 @@ def main(open_target=None):
                              ['dim-label', 'caption']))
             p = self.prov()
             cur = tindai.model_entry(p, self.model())
-            longs = [m for m in p.get('models', []) if str(m.get('use', '')).startswith('long chats')]
-            if longs and not str(cur.get('use', '')).startswith('long chats'):
-                best = longs[-1]               # the list puts the stronger long-chat model last
+            longs = [m for m in p.get('models', []) if m.get('long_chats')]
+            best = longs[-1] if longs else None
+            # offered only from a model with a smaller context (gpt-oss), not from one as roomy (GLM-5.3, 28 Nov)
+            if best and best.get('id') != cur.get('id') and \
+                    int(cur.get('context') or tindai.CONTEXT_DEFAULT) < int(best.get('context') or tindai.CONTEXT_DEFAULT):
                 sw = Gtk.Button(label='Switch to %s for this chat' % best['name'], css_classes=['flat', 'caption'],
                                 halign=Gtk.Align.START,
                                 tooltip_text='Better at long chats; the next message goes to it. Prices: All prices…')

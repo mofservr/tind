@@ -286,8 +286,8 @@ check(summ['reasoning'] == 'high', 'local: Auto gives gpt-oss high reasoning in 
 short = local.handle(uid, {'op': 'brief', 'request': 'hi', 'provider': 'scaleway', 'model': 'gpt-oss-120b'})
 check(short['reasoning'] == 'medium', 'local: Auto gives gpt-oss medium reasoning in a short chat')
 for model, choice, want in (('gpt-oss-120b', 'low', 'low'), ('gpt-oss-120b', 'max', 'medium'),
-                            ('deepseek-v4.1-flash-1017', 'max', 'max'), ('deepseek-v4-flash-0731', 'auto', 'high'),
-                            ('mistral-medium-3.5-128b', 'auto', None), ('mistral-medium-3.5-128b', 'high', 'high'),
+                            ('deepseek-v4.1-flash-1017', 'max', 'max'), ('deepseek-v4.1-flash-1017', 'auto', 'high'),
+                            ('glm-5.3', 'auto', 'high'), ('glm-5.3', 'max', 'max'), ('glm-5.3', 'none', 'high'),
                             ('unknown-model', 'high', None)):
     b = local.handle(uid, {'op': 'brief', 'request': 'hi', 'provider': 'scaleway', 'model': model, 'reasoning': choice})
     check(b['reasoning'] == want, 'local: reasoning %s with %s gives %s' % (model, choice, want))
@@ -395,12 +395,22 @@ check(sorted(live) == sorted(p['id'] for p in tindai.providers() if p['service']
       'providers: the remote package enables a socket for each remote provider that can be used')
 check(not set(retired) & {p['id'] for p in tindai.providers()} and 'anthropic' in retired,
       'providers: the retired providers are cleaned up on upgrade')
-USES = ('quick', 'everyday', 'coding', 'long chats')
+USES = ('quick', 'everyday', 'thorough', 'coding', 'hard coding')
 check(all(m.get('use') in USES for p in tindai.providers() if p['id'] != 'custom'
-          for m in p['models']), 'providers: every model has a use (quick, everyday, coding, long chats)')
+          for m in p['models']), 'providers: every model has a use (quick, everyday, thorough, coding, hard coding)')
 sw = tindai.provider('scaleway')
-check([m['id'] for m in sw['models']] == ['gpt-oss-120b', 'deepseek-v4-flash-0731', 'deepseek-v4.1-flash-1017',
-                                          'mistral-medium-3.5-128b'], 'providers: both DeepSeek models are listed')
+check([m['id'] for m in sw['models']] == ['gpt-oss-120b', 'deepseek-v4.1-flash-1017', 'glm-5.3'],
+      'providers: Scaleway offers gpt-oss-120b, DeepSeek V4.1 Flash and GLM-5.3 (28 Nov)')
+check(tindai.offered_model(sw, 'glm-5.3') == 'glm-5.3'
+      and tindai.offered_model(sw, 'deepseek-v4-flash-0731') == 'deepseek-v4.1-flash-1017'
+      and tindai.offered_model(sw, 'mistral-medium-3.5-128b') == 'deepseek-v4.1-flash-1017'
+      and tindai.offered_model(sw, 'nonsense') == 'gpt-oss-120b' and tindai.offered_model(sw, None) == 'gpt-oss-120b'
+      and tindai.offered_model(tindai.provider('local'), 'x') == '',
+      'providers: chats and choices on a model taken off the list move to the model that replaces it')
+check([m['id'] for m in sw['models'] if m.get('long_chats')] == ['deepseek-v4.1-flash-1017'],
+      'providers: DeepSeek V4.1 Flash is the long-chat model the chat so far card offers')
+check('none' not in tindai.reasoning_levels(tindai.model_entry(sw, 'glm-5.3')),
+      'providers: GLM-5.3 cannot turn reasoning off, so none is not offered')
 for m in sw['models']:
     r = m.get('reasoning', {})
     check(isinstance(m.get('context'), int) and isinstance(m.get('summarise_after'), int)
@@ -537,21 +547,25 @@ check([t['id'] for t in odd] == ['a', 'g'] and odd[0]['attach'] == ['report'] an
 # ---- prices (the shipped list, colour bands) ---------------------------------------------------------------------
 PRICES = os.path.join(ROOT, 'tind-ai-ui/usr/share/tind-ai/prices.json')
 pr = ask.load_prices(PRICES)
-check(pr['as_of'] and pr['limits'] == (1.0, 10.0) and pr['blend'] == (3.0, 1.0),
-      'prices: the list has a date, the limits 1 and 10 and the 3:1 blend')
+check(pr['as_of'] and pr['limits'] == (0.75, 2.0) and pr['blend'] == (3.0, 1.0),
+      'prices: the list has a date, the limits 0.75 and 2 and the 3:1 blend')
 missing = [(p['id'], m['id']) for p in tindai.providers() if p['service'] == 'remote' and p['id'] != 'custom'
            for m in p['models'] if ask.price_of(pr, p, m['id']) is None]
 check(not missing, 'prices: every listed model of a known provider has a price %s' % missing)
 bands = {(p['id'], m['id']): ask.band(pr, ask.price_of(pr, p, m['id'])) for p in tindai.providers()
          for m in p['models']}
 check(bands[('scaleway', 'gpt-oss-120b')] == 'cheap', 'prices: the default model is cheap')
-check(bands[('scaleway', 'mistral-medium-3.5-128b')] == 'mid', 'prices: Mistral Medium 3.5 is mid')
+check(bands[('scaleway', 'deepseek-v4.1-flash-1017')] == 'mid' and bands[('scaleway', 'glm-5.3')] == 'expensive',
+      'prices: DeepSeek V4.1 Flash is mid and GLM-5.3 expensive (limits 0.75 and 2, 28 Nov)')
+old = {m: ask.band(pr, pr['models'][('scaleway', m)]) for m in ('deepseek-v4-flash-0731', 'mistral-medium-3.5-128b')}
+check(old == {'deepseek-v4-flash-0731': 'cheap', 'mistral-medium-3.5-128b': 'expensive'},
+      'prices: models no longer offered keep a price, for the cost of their earlier answers %s' % old)
 check(ask.band(pr, ask.price_of(pr, tindai.provider('local'), '')) == 'free', 'prices: this computer is free')
 check(ask.band(pr, ask.price_of(pr, tindai.provider('custom'), 'anything')) == 'unknown',
       'prices: a custom server is price unknown')
-check(ask.band(pr, {'input': 0.1, 'output': 3.0, 'currency': 'EUR'}) == 'cheap'
+check(ask.band(pr, {'input': 0.10, 'output': 2.40, 'currency': 'EUR'}) == 'cheap'
       and ask.band(pr, {'input': 1.0, 'output': 1.0, 'currency': 'EUR'}) == 'mid'
-      and ask.band(pr, {'input': 9.0, 'output': 13.0, 'currency': 'USD'}) == 'expensive',
+      and ask.band(pr, {'input': 2.0, 'output': 3.0, 'currency': 'USD'}) == 'expensive',
       'prices: the band uses the blend (3 in : 1 out), not the output price alone')
 check(ask.price_text(pr['models'][('scaleway', 'gpt-oss-120b')]) == '€0.15 in · €0.60 out per million tokens',
       'prices: shown per million tokens in the provider\'s currency')
@@ -566,14 +580,14 @@ json.dump({'limits': 'x', 'blend': {'input': 0, 'output': 0}, 'free': 'local',
                                                                                  'currency': 'EUR'}}}},
           open(junk, 'w'))
 odd = ask.load_prices(junk)
-check(list(odd['models']) == [('scaleway', 'ok')] and odd['limits'] == (1.0, 10.0) and odd['blend'] == (3.0, 1.0)
+check(list(odd['models']) == [('scaleway', 'ok')] and odd['limits'] == (0.75, 2.0) and odd['blend'] == (3.0, 1.0)
       and odd['free'] == set(), 'prices: a broken entry or setting is skipped and the defaults stay')
 
 # long chats in the window (28 Nov): cached prices, cost per answer, when to summarise, the cheapest model, archive
 ds = pr['models'][('scaleway', 'deepseek-v4.1-flash-1017')]
 check(ask.price_text(ds) == '€0.60 in (€0.12 cached) · €1.80 out per million tokens'
-      and bands[('scaleway', 'deepseek-v4-flash-0731')] == 'cheap' and bands[('scaleway', 'deepseek-v4.1-flash-1017')] == 'cheap',
-      'prices: both DeepSeek models are cheap and show their cached input price')
+      and ask.price_text(pr['models'][('scaleway', 'glm-5.3')]) == '€1.80 in · €5.50 out per million tokens',
+      'prices: DeepSeek shows its cached input price, GLM-5.3 has none')
 use = {'prompt_tokens': 10_000, 'completion_tokens': 1_000, 'prompt_tokens_details': {'cached_tokens': 8_000}}
 c = ask.cost_of(ds, use)
 check(abs(c - (2_000 * 0.60 + 8_000 * 0.12 + 1_000 * 1.80) / 1e6) < 1e-12,

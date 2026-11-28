@@ -1,5 +1,5 @@
 {
- "_comment": "Tind AI box providers, shown by name with their icon (icon: an icon-theme name; Tind's own, tind-ai-*, are in the hicolor theme, shipped by tind-ai-ui). Models as 'name (use)', use one of quick, everyday, coding. 'default' is preselected for a new chat. 'service' says which system user talks to the model: 'remote' (tind-ai-remote, one host only) or 'local' (tind-ai-local, no network; for a model on this computer). 'unavailable' grays the entry with that text. Model ids can be changed per user in the window; these are the suggestions. Long chats (28 Nov), all optional per model: 'context' (tokens the model takes; default 128000), 'summarise_after' (characters of turns after the first exchange before the window asks for a 'chat so far' summary; default 40000), 'reasoning' ({'levels': what the model takes, 'normal' and 'long': what Auto sends for a normal and a long chat, null for nothing}). A model without 'reasoning' gets no reasoning_effort.",
+ "_comment": "Tind AI box providers, shown by name with their icon (icon: an icon-theme name; Tind's own, tind-ai-*, are in the hicolor theme, shipped by tind-ai-ui). Models as 'name (use)', use one of quick, everyday, thorough, coding, hard coding. 'default' is preselected for a new chat. 'service' says which system user talks to the model: 'remote' (tind-ai-remote, one host only) or 'local' (tind-ai-local, no network; for a model on this computer). 'unavailable' grays the entry with that text. Model ids can be changed per user in the window; these are the suggestions. Long chats (28 Nov), all optional per model: 'context' (tokens the model takes; default 128000), 'summarise_after' (characters of turns after the first exchange before the window asks for a 'chat so far' summary; default 40000), 'reasoning' ({'levels': what the model takes, 'normal' and 'long': what Auto sends for a normal and a long chat, null for nothing}). A model without 'reasoning' gets no reasoning_effort. 'replaces' (optional, 28 Nov): model ids no longer offered whose chats and saved choices move to this model. 'long_chats' (optional): the model the 'chat so far' card offers to switch to, from a model with a smaller context.",
  "default": "scaleway",
  "providers": [
   {
@@ -38,26 +38,10 @@
      }
     },
     {
-     "id": "deepseek-v4-flash-0731",
-     "name": "DeepSeek V4 Flash",
-     "use": "long chats",
-     "context": 256000,
-     "summarise_after": 150000,
-     "reasoning": {
-      "levels": [
-       "none",
-       "low",
-       "high",
-       "max"
-      ],
-      "normal": "high",
-      "long": "high"
-     }
-    },
-    {
      "id": "deepseek-v4.1-flash-1017",
      "name": "DeepSeek V4.1 Flash",
-     "use": "long chats",
+     "use": "thorough",
+     "long_chats": true,
      "context": 256000,
      "summarise_after": 150000,
      "reasoning": {
@@ -69,21 +53,26 @@
       ],
       "normal": "high",
       "long": "high"
-     }
+     },
+     "replaces": [
+      "deepseek-v4-flash-0731",
+      "mistral-medium-3.5-128b"
+     ]
     },
     {
-     "id": "mistral-medium-3.5-128b",
-     "name": "Mistral Medium 3.5",
-     "use": "coding",
-     "context": 180000,
+     "id": "glm-5.3",
+     "name": "GLM-5.3",
+     "use": "hard coding",
+     "context": 256000,
      "summarise_after": 60000,
      "reasoning": {
       "levels": [
-       "none",
-       "high"
+       "low",
+       "high",
+       "max"
       ],
-      "normal": null,
-      "long": null
+      "normal": "high",
+      "long": "high"
      }
     }
    ],

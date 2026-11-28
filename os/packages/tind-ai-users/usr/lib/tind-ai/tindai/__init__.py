@@ -57,6 +57,19 @@ def model_entry(p, model_id):
     return next((m for m in p.get('models', []) if m.get('id') == model_id), {'id': model_id, 'name': model_id})
 
 
+def offered_model(p, want):
+    """The model id to use for a chat or a saved choice: the id itself when the provider still offers it, the model
+    whose 'replaces' lists it when it was taken off the list (28 Nov: DeepSeek V4 Flash and Mistral Medium 3.5 went to
+    DeepSeek V4.1 Flash), else the provider's first model ('' when it has none)."""
+    ids = [m.get('id') for m in p.get('models', [])]
+    if want in ids:
+        return want
+    for m in p.get('models', []):
+        if want and want in (m.get('replaces') or []):
+            return m.get('id')
+    return ids[0] if ids else ''
+
+
 def reasoning_levels(m):
     """The reasoning levels this model takes, in order; [] when Tind sends none for it."""
     r = m.get('reasoning') if isinstance(m.get('reasoning'), dict) else {}
