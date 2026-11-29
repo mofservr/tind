@@ -2294,12 +2294,9 @@ def main(open_target=None):
                 self.msgbox.remove(child)
             msgs = self.chat['messages']
             if not msgs:
-                p = self.prov()
-                where = ('Nothing leaves this computer.' if p.get('service') == 'local' else
-                         'Messages go to %s.' % tindai.provider_label(p))
                 self.msgbox.append(Adw.StatusPage(
-                    title='Ask about this computer', icon_name='dialog-question-symbolic',
-                    description='%s Names, addresses and keys are hidden before anything is sent.' % where))
+                    title='Tind AI', icon_name='no.servr.TindAI',
+                    description='A privacy-driven AI integration'))
             covers = summary_covers(self.chat)
             n = 0
             for m in msgs:
