@@ -151,7 +151,7 @@ org.kde.Platform
 dpkg-query: no packages found matching xpadneo-dkms
 dpkg-query: no packages found matching xone-dkms
 hplip 3.22.10+dfsg0-8.1+deb13u1 ii 
-libreoffice-writer 4:25.2.3-2+deb13u12 ii 
+libreoffice-writer 4:26.8.3.1-0+deb13u1 ii 
 mtr 0.95-1.1+b1 ii 
 nextcloud-desktop 3.16.7-1~deb13u1 ii 
 nmap 7.95+dfsg-3 ii 
@@ -164,7 +164,7 @@ telegram-desktop 5.7.2+ds-2~bpo13+2 ii
 virt-manager 1:5.0.0-5+deb13u1 ii 
 vlc 3.0.24-0+deb13u1 ii 
 wireshark 4.4.19-0+deb13u1 ii 
-code 1.148.0-1795526052 ii 
+code 1.149.0-1796167719 ii 
 gamemode 1.8.2-2 ii 
 gh 2.46.0-3 ii 
 git 1:2.47.3-0+deb13u1 ii 
@@ -175,8 +175,8 @@ steam-installer 1:1.0.0.83~ds-3 ii
 wine 10.0~repack-6 ii 
 wine32 10.0~repack-6 ii 
 winetricks 20250102-1 ii 
-1.148.0
-661626d0e72f97806550790a98fb87116c9db825
+1.149.0
+fd90a6deb021003d28f232fd2199a70348aa3d28
 bp.list
 claude-desktop.sources
 debian.sources

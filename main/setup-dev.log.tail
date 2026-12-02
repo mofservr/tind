@@ -1,6 +1,3 @@
-Setting up libblockdev-fs3:amd64 (3.3.0-2.1) ...
-Setting up libbytesize1:amd64 (2.11-2) ...
-Setting up libvolume-key1:amd64 (0.3.12-9) ...
 Setting up gvfs-common (1.57.2-2+deb13u1) ...
 Setting up libudisks2-0:amd64 (2.10.1-12.1+deb13u2) ...
 Setting up libblockdev-mdraid3:amd64 (3.3.0-2.1) ...
@@ -11,7 +8,7 @@ Setting up libblockdev3:amd64 (3.3.0-2.1) ...
 Setting up libblockdev-part3:amd64 (3.3.0-2.1) ...
 Setting up gvfs-libs:amd64 (1.57.2-2+deb13u1) ...
 Setting up udisks2 (2.10.1-12.1+deb13u2) ...
-sda: Failed to write 'change' to '/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/f8b3781a-1e82-4818-a1c3-63d806ec15bb/host0/target0:0:0/0:0:0:0/block/sda/uevent': Read-only file system
+nvme0n1: Failed to write 'change' to '/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/7ad35d50-c05b-47ab-b3a0-56a9a845852b/pcic05b:00/c05b:00:00.0/nvme/nvme0/nvme0n1/uevent': Read-only file system
 Created symlink '/etc/systemd/system/graphical.target.wants/udisks2.service' → '/usr/lib/systemd/system/udisks2.service'.
 Setting up gvfs-daemons (1.57.2-2+deb13u1) ...
 Setting up gvfs:amd64 (1.57.2-2+deb13u1) ...
@@ -28,15 +25,15 @@ Recommended packages:
 The following NEW packages will be installed:
   claude-desktop
 0 upgraded, 1 newly installed, 0 to remove and 3 not upgraded.
-Need to get 192 MB of archives.
-After this operation, 686 MB of additional disk space will be used.
-Get:1 https://downloads.claude.ai/claude-desktop/apt/stable stable/main amd64 claude-desktop amd64 6.28899.6 [192 MB]
-Fetched 192 MB in 1s (211 MB/s)
+Need to get 195 MB of archives.
+After this operation, 700 MB of additional disk space will be used.
+Get:1 https://downloads.claude.ai/claude-desktop/apt/stable stable/main amd64 claude-desktop amd64 18.19841.1 [195 MB]
+Fetched 195 MB in 3s (70.8 MB/s)
 Selecting previously unselected package claude-desktop.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 41707 files and directories currently installed.)
-Preparing to unpack .../claude-desktop_6.28899.6_amd64.deb ...
-Unpacking claude-desktop (6.28899.6) ...
-Setting up claude-desktop (6.28899.6) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 41560 files and directories currently installed.)
+Preparing to unpack .../claude-desktop_18.19841.1_amd64.deb ...
+Unpacking claude-desktop (18.19841.1) ...
+Setting up claude-desktop (18.19841.1) ...
 Processing triggers for hicolor-icon-theme (0.18-2) ...
 Processing triggers for desktop-file-utils (0.28-1) ...
 Reading package lists...
@@ -82,17 +79,17 @@ Get:18 http://deb.debian.org/debian trixie/main amd64 ovmf all 2025.02-8+deb13u1
 Get:19 http://deb.debian.org/debian trixie/main amd64 socat amd64 1.8.0.3-1+deb13u1 [424 kB]
 Get:20 http://deb.debian.org/debian-security trixie-security/main amd64 uidmap amd64 1:4.17.4-2+deb13u1 [193 kB]
 Get:21 http://deb.debian.org/debian trixie/main amd64 virtiofsd amd64 1.13.2-1+deb13u1 [1054 kB]
-Fetched 16.9 MB in 0s (167 MB/s)
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 41824 files and directories currently installed.)
+Fetched 16.9 MB in 0s (93.3 MB/s)
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 41682 files and directories currently installed.)
 Preparing to unpack .../login.defs_1%3a4.17.4-2+deb13u1_all.deb ...
 Unpacking login.defs (1:4.17.4-2+deb13u1) over (1:4.17.4-2) ...
 Setting up login.defs (1:4.17.4-2+deb13u1) ...
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 41824 files and directories currently installed.)
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 41682 files and directories currently installed.)
 Preparing to unpack .../passwd_1%3a4.17.4-2+deb13u1_amd64.deb ...
 Unpacking passwd (1:4.17.4-2+deb13u1) over (1:4.17.4-2) ...
 Setting up passwd (1:4.17.4-2+deb13u1) ...
 Selecting previously unselected package libcairo-script-interpreter2:amd64.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 41824 files and directories currently installed.)
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 41682 files and directories currently installed.)
 Preparing to unpack .../00-libcairo-script-interpreter2_1.18.4-1+b1_amd64.deb ...
 Unpacking libcairo-script-interpreter2:amd64 (1.18.4-1+b1) ...
 Selecting previously unselected package libgraphene-1.0-0:amd64.
@@ -177,6 +174,9 @@ Setting up gcr4 (4.4.0.1-3) ...
 Created symlink '/etc/systemd/user/graphical-session-pre.target.wants/gcr-ssh-agent.service' → '/usr/lib/systemd/user/gcr-ssh-agent.service'.
 Created symlink '/etc/systemd/user/sockets.target.wants/gcr-ssh-agent.socket' → '/usr/lib/systemd/user/gcr-ssh-agent.socket'.
 Processing triggers for libc-bin (2.41-12+deb13u5) ...
+Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
+Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-x86, ovmf, virtiofsd
+Suggests: gnome-keyring, lsb-release
 Depends: libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde
 Recommends: libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-x86, ovmf, virtiofsd
 Suggests: gnome-keyring, lsb-release
