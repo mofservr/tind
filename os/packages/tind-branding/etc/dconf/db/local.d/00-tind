@@ -22,6 +22,9 @@ enabled=false
 # and renumbers the rest, and the numbered top bar always shows the same numbers 1-9. Users can change both in Settings > Multitasking.
 [org/gnome/mutter]
 dynamic-workspaces=false
+# No "not responding" dialog while a game loads: mutter waits 60 s for a window to answer before asking (GNOME's default is 5 s).
+# Set to uint32 0 to turn the check off.
+check-alive-timeout=uint32 60000
 
 # window buttons: minimize and close
 [org/gnome/desktop/wm/preferences]
