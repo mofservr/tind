@@ -1,14 +1,1 @@
 @import url("tind-accent.css");
-/* Tind accent colours: nine muted colours (Fjord, Aurora, Spruce, Ochre, Copper, Rose, Alpenglow, Heather, Mist).
- * The slot names are GNOME's; only the colours are Tind's. Text on an accent is black. */
-:root {
-  --accent-blue: #5B8DB9;
-  --accent-teal: #138677;
-  --accent-green: #549665;
-  --accent-yellow: #C49645;
-  --accent-orange: #D37945;
-  --accent-red: #C25D59;
-  --accent-pink: #CA7D9D;
-  --accent-purple: #A474B4;
-  --accent-slate: #77879C;
-}

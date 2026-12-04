@@ -7,6 +7,8 @@
 //
 // Default accent: Aurora ("teal" slot) in the dark theme, alpenglow ("pink" slot) in the light theme.
 // 2026-12-04: new nine-colour set (muted, black text on every accent); Aurora moved from the "green" slot to "teal".
+// The Settings swatch colours (--accent-<slot>) are written to ~/.config/gtk-4.0/tind-accent.css at every login, and
+// the old copy in gtk.css is removed, so homes made before the change get the new swatches too.
 // When the theme changes and the accent is still the other theme's default, it is swapped; any other
 // accent the user picked is left alone.
 //
@@ -378,8 +380,12 @@ export default class TindIce extends Extension {
         const link = this._dark() ? this._lighten(hex, 0.35) : this._darken(hex, 0.25);
         // GTK 4 / libadwaita: accent_* colours. GTK 3 (Firefox, Thunderbird, Terminal, LibreOffice, ...):
         // Adwaita for GTK 3 paints selections, focus rings and switches from theme_selected_*.
+        // The --accent-<slot> variables colour the nine swatches in Settings > Appearance. They live here (rewritten
+        // at every login) and not only in /etc/skel's gtk.css, which a home made before a colour change never sees.
+        const swatches = SLOTS.map(s => `  --accent-${s}: ${ACCENT_HEX[s]};`).join('\n');
         this._writeGtkDir('gtk-4.0',
-            `@define-color accent_bg_color ${hex};\n@define-color accent_fg_color ${fg};\n`);
+            `@define-color accent_bg_color ${hex};\n@define-color accent_fg_color ${fg};\n` +
+            `:root {\n${swatches}\n}\n`);
         this._writeGtkDir('gtk-3.0',
             `@define-color accent_bg_color ${hex};\n@define-color accent_fg_color ${fg};\n` +
             `@define-color accent_color ${hex};\n` +
@@ -471,8 +477,17 @@ export default class TindIce extends Extension {
             try {
                 gtk = new TextDecoder().decode(gtkFile.load_contents(null)[1]);
             } catch (e) { /* not there yet */ }
-            if (gtk === null || !gtk.includes(GTK_IMPORT))
-                gtkFile.replace_contents(new TextEncoder().encode(`${GTK_IMPORT}\n${gtk ?? ''}`), null, false,
+            let fixed = gtk ?? '';
+            if (name === 'gtk-4.0') {
+                // Older Tind homes carry the swatch colours in gtk.css itself (copied from /etc/skel); coming after
+                // the @import, they would win over tind-accent.css. Drop that block, keep anything else the user wrote.
+                fixed = fixed.replace(/\/\* Tind accent colours[\s\S]*?\*\/\n?/g, '')
+                    .replace(/:root\s*\{\s*(?:--accent-(?:blue|teal|green|yellow|orange|red|pink|purple|slate):\s*#[0-9A-Fa-f]{6};\s*)+\}\n?/g, '');
+            }
+            if (!fixed.includes(GTK_IMPORT))
+                fixed = `${GTK_IMPORT}\n${fixed}`;
+            if (gtk === null || fixed !== gtk)
+                gtkFile.replace_contents(new TextEncoder().encode(fixed), null, false,
                     Gio.FileCreateFlags.REPLACE_DESTINATION, null);
         } catch (e) {
             console.warn(`tind-ice: could not write the ${name} accent file: ${e.message}`);

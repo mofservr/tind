@@ -1,3 +1,14 @@
 /* Written by the Tind shell theme whenever the accent colour changes. */
 @define-color accent_bg_color #138677;
 @define-color accent_fg_color #000000;
+:root {
+  --accent-blue: #5B8DB9;
+  --accent-teal: #138677;
+  --accent-green: #549665;
+  --accent-yellow: #C49645;
+  --accent-orange: #D37945;
+  --accent-red: #C25D59;
+  --accent-pink: #CA7D9D;
+  --accent-purple: #A474B4;
+  --accent-slate: #77879C;
+}
