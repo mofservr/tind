@@ -1,12 +1,12 @@
 #!/bin/bash
-# Security: Bitwarden (Flathub) and Proton VPN (Proton's own apt repository). Not on the ISO; offered as options.
+# Security: Bitwarden and Tor Browser Launcher (Flathub) and Proton VPN (Proton's own apt repository). Not on the ISO; offered as options.
 #   setup-security             the whole box
-#   setup-security protonvpn   only those apps (ids: bitwarden protonvpn, as in security.optin)
+#   setup-security protonvpn   only those apps (ids: bitwarden protonvpn torbrowser, as in security.optin)
 set -euo pipefail
 # shellcheck source=/dev/null
 . /usr/lib/tind/extras-lib.sh
 need_root
-pick_apps "bitwarden protonvpn" "$@"
+pick_apps "bitwarden protonvpn torbrowser" "$@"
 echo "== Tind: security setup"
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 if want bitwarden; then optional "Bitwarden" flatpak_install com.bitwarden.desktop; fi
@@ -23,4 +23,5 @@ if want protonvpn; then
     apt-get update
     apt-get install -y proton-vpn-gnome-desktop
 fi
+if want torbrowser; then optional "Tor Browser" flatpak_install org.torproject.torbrowser-launcher; fi
 echo "== Tind: security setup done"

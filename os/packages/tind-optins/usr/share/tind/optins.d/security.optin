@@ -1,5 +1,5 @@
 NAME="Security"
-DESC="Bitwarden password manager and Proton VPN (needs internet)"
+DESC="Bitwarden password manager, Proton VPN and Tor Browser (needs internet)"
 STATUS="ready"
 SCRIPT="/usr/lib/tind/setup-security"
 # APPS: one line per app the user can tick: id|name|about|check (Tind Apps, 10 Nov 2026).
@@ -8,4 +8,5 @@ SCRIPT="/usr/lib/tind/setup-security"
 APPS="
 bitwarden|Bitwarden|Password manager|flatpak:com.bitwarden.desktop
 protonvpn|Proton VPN|VPN app, from Proton’s repository|apt:proton-vpn-gnome-desktop
+torbrowser|Tor Browser|Private browsing over the Tor network (downloads Tor Browser on first start)|flatpak:org.torproject.torbrowser-launcher
 "
