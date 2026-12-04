@@ -209,7 +209,7 @@ firewall table: not checkable in this container (checked in the booted ISO)
 Debian GNU/Linux 13 (trixie)
 
 == disk (need ~25 GB free here)
-/dev/mapper/cow-root  145G   71G   75G  49% /__w
+/dev/root       145G   74G   71G  51% /__w
 
 == KVM
 not available (VM tests will be slow)
