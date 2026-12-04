@@ -47,15 +47,6 @@
     <scolor>#0C1523</scolor>
   </wallpaper>
   <wallpaper deleted="false">
-    <name>Tind</name>
-    <filename>/usr/share/backgrounds/tind/tind-light.png</filename>
-    <filename-dark>/usr/share/backgrounds/tind/tind-dark.png</filename-dark>
-    <options>zoom</options>
-    <shade_type>solid</shade_type>
-    <pcolor>#9DBBDB</pcolor>
-    <scolor>#0C1523</scolor>
-  </wallpaper>
-  <wallpaper deleted="false">
     <name>Minimal Flat</name>
     <filename>/usr/share/backgrounds/tind/minimal-flat-light.jpg</filename>
     <filename-dark>/usr/share/backgrounds/tind/minimal-flat-dark.jpg</filename-dark>

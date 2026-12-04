@@ -82,9 +82,26 @@ export default class TindIce extends Extension {
         }
     }
 
+    // The "Tind" wallpaper pair was taken out of the picker (4 Dec 2026). Anyone still on it goes back to the default
+    // (Stetind), instead of a missing file.
+    _dropRemovedWallpaper() {
+        try {
+            for (const schema of ['org.gnome.desktop.background', 'org.gnome.desktop.screensaver']) {
+                const s = new Gio.Settings({ schema_id: schema });
+                for (const key of ['picture-uri', 'picture-uri-dark']) {
+                    if (s.settings_schema.has_key(key) && /\/backgrounds\/tind\/tind-(light|dark)\.png$/.test(s.get_string(key)))
+                        s.reset(key);
+                }
+            }
+        } catch (e) {
+            console.warn(`tind-ice: wallpaper clean-up: ${e.message}`);
+        }
+    }
+
     enable() {
         this._settings = new Gio.Settings({ schema_id: 'org.gnome.desktop.interface' });
         this._migrateAccentSet();
+        this._dropRemovedWallpaper();
         this._sigScheme = this._settings.connect('changed::color-scheme', () => { this._swapDefault(); this._sync(); });
         this._sigAccent = this._settings.connect('changed::accent-color', () => this._sync());
         this._sync();
