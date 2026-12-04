@@ -51,7 +51,8 @@ productivity     [installed] Productivity and cloud (2/2 installed)
   productivity:libreoffice     [installed]  LibreOffice
   productivity:nextcloud       [installed]  Nextcloud
 
-security         [installed] Security (2/2 installed)
+security         [installed] Security (3/3 installed)
   security:bitwarden           [installed]  Bitwarden
   security:protonvpn           [installed]  Proton VPN
+  security:torbrowser          [installed]  Tor Browser
 

@@ -1,7 +1,3 @@
-    python3:i386
-    python3
-  Depends: 7zip
-  Depends: cabextract
     cabextract:i386
   Depends: curl
     curl:i386
@@ -116,9 +112,10 @@ productivity     [installed] Productivity and cloud (2/2 installed)
   productivity:libreoffice     [installed]  LibreOffice
   productivity:nextcloud       [installed]  Nextcloud
 
-security         [installed] Security (2/2 installed)
+security         [installed] Security (3/3 installed)
   security:bitwarden           [installed]  Bitwarden
   security:protonvpn           [installed]  Proton VPN
+  security:torbrowser          [installed]  Tor Browser
 
 status: every installed apt app is seen as installed
 NOTE: Flathub apps not installed here (optional steps): entertainment:spotify
@@ -147,7 +144,10 @@ org.freedesktop.Platform.codecs-extra
 org.freedesktop.Platform.codecs-extra
 org.gnome.Platform
 org.kde.KStyle.Adwaita
+org.kde.KStyle.Adwaita
 org.kde.Platform
+org.kde.Platform
+org.torproject.torbrowser-launcher
 dpkg-query: no packages found matching xpadneo-dkms
 dpkg-query: no packages found matching xone-dkms
 hplip 3.22.10+dfsg0-8.1+deb13u1 ii 
@@ -158,7 +158,7 @@ nmap 7.95+dfsg-3 ii
 remmina 1.4.39+dfsg-1+deb13u1 ii 
 sane-airscan 0.99.35-1 ii 
 sane-utils 1.3.1-3+b1 ii 
-signal-desktop 8.36.0 ii 
+signal-desktop 8.37.0 ii 
 strawberry 1.2.10-2 ii 
 telegram-desktop 5.7.2+ds-2~bpo13+2 ii 
 virt-manager 1:5.0.0-5+deb13u1 ii 
@@ -209,7 +209,7 @@ firewall table: not checkable in this container (checked in the booted ISO)
 Debian GNU/Linux 13 (trixie)
 
 == disk (need ~25 GB free here)
-/dev/root       145G   73G   72G  51% /__w
+/dev/mapper/cow-root  145G   71G   75G  49% /__w
 
 == KVM
 not available (VM tests will be slow)
