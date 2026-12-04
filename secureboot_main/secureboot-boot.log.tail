@@ -3,27 +3,27 @@
 /usr/share/OVMF/OVMF_VARS_4M.ms.fd
 KVM: yes
 total 6580
--rw-r--r-- 1 runner runner   7006 Dec  4 10:30 secboot-s01.png
--rw-r--r-- 1 runner runner   3153 Dec  4 10:31 secboot-s02.png
--rw-r--r-- 1 runner runner 846241 Dec  4 10:31 secboot-s03.png
--rw-r--r-- 1 runner runner 846445 Dec  4 10:32 secboot-s04.png
--rw-r--r-- 1 runner runner 846752 Dec  4 10:32 secboot-s05.png
--rw-r--r-- 1 runner runner 825864 Dec  4 10:33 secboot-s06.png
--rw-r--r-- 1 runner runner 825518 Dec  4 10:33 secboot-s07.png
--rw-r--r-- 1 runner runner 825519 Dec  4 10:34 secboot-s08.png
--rw-r--r-- 1 runner runner 824940 Dec  4 10:34 secboot-s09.png
--rw-r--r-- 1 runner runner 825101 Dec  4 10:35 secboot-s10.png
--rw-r--r-- 1 runner runner    119 Dec  4 10:30 secureboot-boot.log
--rw-r--r-- 1 runner runner   3286 Dec  4 10:30 secureboot-inspect.log
--rw-r----- 1 runner runner  34928 Dec  4 10:33 serial-secboot.log
-Dec 04 11:31:17 tind gnome-shell[1764]: Using public X11 display :0, (using :1 for managed services)
-Dec 04 11:31:17 tind gnome-shell[1764]: Using Wayland display name 'wayland-0'
-Dec 04 11:31:17 tind gnome-shell[1764]: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW cursor
-Dec 04 11:31:18 tind gnome-shell[1764]: Unset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.
-Dec 04 11:31:19 tind gnome-shell[1764]: Will monitor session 1
-Dec 04 11:31:20 tind gnome-shell[1764]: Error looking up permission: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for geolocation
-Dec 04 11:31:24 tind gnome-shell[1764]: GNOME Shell started at Fri Dec 04 2026 11:31:19 GMT+0100 (Central European Standard Time)
-Dec 04 11:31:24 tind gnome-shell[1764]: Registering session with GDM
+-rw-r--r-- 1 runner runner   7006 Dec  4 13:32 secboot-s01.png
+-rw-r--r-- 1 runner runner   3153 Dec  4 13:32 secboot-s02.png
+-rw-r--r-- 1 runner runner 845511 Dec  4 13:33 secboot-s03.png
+-rw-r--r-- 1 runner runner 845511 Dec  4 13:33 secboot-s04.png
+-rw-r--r-- 1 runner runner 846745 Dec  4 13:34 secboot-s05.png
+-rw-r--r-- 1 runner runner 826047 Dec  4 13:34 secboot-s06.png
+-rw-r--r-- 1 runner runner 825558 Dec  4 13:35 secboot-s07.png
+-rw-r--r-- 1 runner runner 825558 Dec  4 13:35 secboot-s08.png
+-rw-r--r-- 1 runner runner 825192 Dec  4 13:36 secboot-s09.png
+-rw-r--r-- 1 runner runner 825192 Dec  4 13:36 secboot-s10.png
+-rw-r--r-- 1 runner runner    119 Dec  4 13:32 secureboot-boot.log
+-rw-r--r-- 1 runner runner   3286 Dec  4 13:32 secureboot-inspect.log
+-rw-r----- 1 runner runner  34652 Dec  4 13:34 serial-secboot.log
+Dec 04 14:33:10 tind gnome-shell[1757]: Using public X11 display :0, (using :1 for managed services)
+Dec 04 14:33:10 tind gnome-shell[1757]: Using Wayland display name 'wayland-0'
+Dec 04 14:33:10 tind gnome-shell[1757]: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW cursor
+Dec 04 14:33:11 tind gnome-shell[1757]: Unset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.
+Dec 04 14:33:13 tind gnome-shell[1757]: Will monitor session 1
+Dec 04 14:33:13 tind gnome-shell[1757]: Error looking up permission: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for geolocation
+Dec 04 14:33:15 tind gnome-shell[1757]: GNOME Shell started at Fri Dec 04 2026 14:33:11 GMT+0100 (Central European Standard Time)
+Dec 04 14:33:15 tind gnome-shell[1757]: Registering session with GDM
 
 ##### daily machine checks
 DAILY failed-units ok

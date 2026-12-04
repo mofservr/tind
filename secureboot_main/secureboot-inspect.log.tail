@@ -12,43 +12,43 @@ lrwxrwxrwx  1 root root      23 Sep 23 15:40 OVMF_CODE_4M.snakeoil.fd -> OVMF_CO
 xorriso : UPDATE :       1 files restored (3328.0k) in 1 seconds = 2.5xD
 Extracted from ISO image: file '/boot/grub/efi.img'='/home/runner/work/tind/tind/efi/efi.img'
 total 3328
--r--r--r-- 1 runner runner 3407872 Dec  4 09:57 efi.img
+-r--r--r-- 1 runner runner 3407872 Dec  4 12:53 efi.img
 == files in efi.img
  Volume in drive : has no label
- Volume Serial Number is 6B12-8E96
+ Volume Serial Number is 6B12-B7B9
 Directory for ::/
 
-EFI          <DIR>     2026-12-04   9:57 
-boot         <DIR>     2026-12-04   9:57 
+EFI          <DIR>     2026-12-04  12:53 
+boot         <DIR>     2026-12-04  12:53 
         2 files                   0 bytes
 
 Directory for ::/EFI
 
-.            <DIR>     2026-12-04   9:57 
-..           <DIR>     2026-12-04   9:57 
-boot         <DIR>     2026-12-04   9:57 
+.            <DIR>     2026-12-04  12:53 
+..           <DIR>     2026-12-04  12:53 
+boot         <DIR>     2026-12-04  12:53 
         3 files                   0 bytes
 
 Directory for ::/EFI/boot
 
-.            <DIR>     2026-12-04   9:57 
-..           <DIR>     2026-12-04   9:57 
+.            <DIR>     2026-12-04  12:53 
+..           <DIR>     2026-12-04  12:53 
 bootx64  efi   1036152 2026-06-22  21:30 
 grubx64  efi   2328000 2026-11-06  11:48 
         4 files           3 364 152 bytes
 
 Directory for ::/boot
 
-.            <DIR>     2026-12-04   9:57 
-..           <DIR>     2026-12-04   9:57 
-grub         <DIR>     2026-12-04   9:57 
+.            <DIR>     2026-12-04  12:53 
+..           <DIR>     2026-12-04  12:53 
+grub         <DIR>     2026-12-04  12:53 
         3 files                   0 bytes
 
 Directory for ::/boot/grub
 
-.            <DIR>     2026-12-04   9:57 
-..           <DIR>     2026-12-04   9:57 
-grub     cfg       104 2026-12-04   9:57 
+.            <DIR>     2026-12-04  12:53 
+..           <DIR>     2026-12-04  12:53 
+grub     cfg       104 2026-12-04  12:53 
         3 files                 104 bytes
 
 Total files listed:
