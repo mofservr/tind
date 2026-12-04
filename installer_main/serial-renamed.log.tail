@@ -1,23 +1,400 @@
-[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: failed to load Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0): Not Found
+ls: cannot access '/usr/share/calamares/branding/tind': No such file or directory
 
->>Start PXE over IPv4.
-  PXE-E16: No valid offer received.
-BdsDxe: failed to load Boot0002 "UEFI PXEv4 (MAC:525400123456)" from PciRoot(0x0)/Pci(0x1D,0x0)/Pci(0x0,0x0)/MAC(525400123456,0x1)/IPv4(0.0.0.0,0x0,DHCP,0.0.0.0,0.0.0.0,0.0.0.0): Not Found
+##### installer launcher
+ls: cannot access '/usr/share/applications/tind-install.desktop': No such file or directory
+grep: /usr/share/applications/tind-install.desktop: No such file or directory
+-- original:
+grep: /usr/share/applications/calamares-install-debian.desktop: No such file or directory
 
->>Start PXE over IPv6.
-  PXE-E16: No valid offer received.
-BdsDxe: failed to load Boot0003 "UEFI PXEv6 (MAC:525400123456)" from PciRoot(0x0)/Pci(0x1D,0x0)/Pci(0x0,0x0)/MAC(525400123456,0x1)/IPv6(0000:0000:0000:0000:0000:0000:0000:0000,0x0,Static,0000:0000:0000:0000:0000:0000:0000:0000,0x40,0000:0000:0000:0000:0000:0000:0000:0000): Not Found
+##### optins
+ai.optin	     developer.optin	  gaming.optin	      security.optin
+communication.optin  entertainment.optin  hardware.optin
+creative.optin	     feeds.optin	  productivity.optin
+-rwxr-xr-x 1 root root 6106 Dec  4 13:53 /usr/bin/tind-optins
+-rwxr-xr-x 1 root root 2551 Dec  4 13:53 /usr/lib/tind/optin-install
+-- tind-optins --list (what Tind Apps shows as installed):
 
->>Start HTTP Boot over IPv4.....
-  Error: Could not retrieve NBP file size from HTTP server.
+ai               [missing]  AI assistant (0/1 installed)
+  ai:tind-ai                   [ ]          AI assistant
 
-  Error: Server response timeout.
-BdsDxe: failed to load Boot0004 "UEFI HTTPv4 (MAC:525400123456)" from PciRoot(0x0)/Pci(0x1D,0x0)/Pci(0x0,0x0)/MAC(525400123456,0x1)/IPv4(0.0.0.0,0x0,DHCP,0.0.0.0,0.0.0.0,0.0.0.0)/Uri(): Not Found
+communication    [missing]  Communication (0/2 installed)
+  communication:signal         [ ]          Signal
+  communication:telegram       [ ]          Telegram
 
->>Start HTTP Boot over IPv6.
-  Error: Could not retrieve NBP file size from HTTP server.
+creative         [missing]  Creative (0/8 installed)
+  creative:gimp                [ ]          GIMP
+  creative:inkscape            [ ]          Inkscape
+  creative:krita               [ ]          Krita
+  creative:kdenlive            [ ]          Kdenlive
+  creative:audacity            [ ]          Audacity
+  creative:obs                 [ ]          OBS Studio
+  creative:blender             [ ]          Blender
+  creative:upscayl             [ ]          Upscayl
 
-  Error: Unexpected network error.
-BdsDxe: failed to load Boot0005 "UEFI HTTPv6 (MAC:525400123456)" from PciRoot(0x0)/Pci(0x1D,0x0)/Pci(0x0,0x0)/MAC(525400123456,0x1)/IPv6(0000:0000:0000:0000:0000:0000:0000:0000,0x0,Static,0000:0000:0000:0000:0000:0000:0000:0000,0x40,0000:0000:0000:0000:0000:0000:0000:0000)/Uri(): Not Found
-BdsDxe: No bootable option or device was found.
-BdsDxe: Press any key to enter the Boot Manager Menu.
+developer        [missing]  Developer tools (0/8 installed)
+  developer:basics             [ ]          Command-line basics
+  developer:vscode             [ ]          VS Code
+  developer:claude             [ ]          Claude Desktop
+  developer:wireshark          [ ]          Wireshark
+  developer:nmap               [ ]          nmap
+  developer:mtr                [ ]          mtr
+  developer:remmina            [ ]          Remmina
+  developer:virt-manager       [ ]          virt-manager
+
+entertainment    [missing]  Entertainment (0/3 installed)
+  entertainment:vlc            [ ]          VLC
+  entertainment:strawberry     [ ]          Strawberry
+  entertainment:spotify        [ ]          Spotify
+
+feeds            [missing]  News reader (0/1 installed)
+  feeds:newsflash              [ ]          NewsFlash
+
+gaming           [missing]  Games (0/7 installed)
+  gaming:steam                 [ ]          Steam
+  gaming:lutris                [ ]          Lutris
+  gaming:wine                  [ ]          Wine
+  gaming:discord               [ ]          Discord
+  gaming:protonup              [ ]          ProtonUp-Qt
+  gaming:gamemode              [ ]          GameMode
+  gaming:mangohud              [ ]          MangoHud
+
+hardware         [partial]  Printers and scanners (1/2 installed)
+  hardware:hp                  [ ]          HP printers
+  hardware:scanners            [installed]  Scanners
+
+productivity     [installed] Productivity and cloud (2/2 installed)
+  productivity:libreoffice     [installed]  LibreOffice
+  productivity:nextcloud       [installed]  Nextcloud
+
+security         [missing]  Security (0/3 installed)
+  security:bitwarden           [ ]          Bitwarden
+  security:protonvpn           [ ]          Proton VPN
+  security:torbrowser          [ ]          Tor Browser
+
+
+##### nextcloud config
+# Tind: global Nextcloud desktop client defaults.
+# Pre-fills the server address in the account wizard. Users still log in themselves.
+[General]
+overrideServerUrl=https://lagrr.servr.no
+
+##### plymouth
+tind
+bgrt ceratopsian debian-theme details emerald fade-in futureprototype glow homeworld joy lines moonlight script softwaves solar spacefun spinfinity spinner text tind tribar 
+default.plymouth: /usr/share/plymouth/themes/default.plymouth
+cmdline: BOOT_IMAGE=/boot/vmlinuz-6.12.118+deb13-amd64 root=UUID=0f9dbdfa-c7e6-4809-b258-cd7fa705d772 ro quiet splash resume=UUID=f8bbf678-03fd-44c0-88ae-3f4d74eb26e9
+
+##### grub defaults
+90-tind.cfg
+
+##### boot mode and bootloader
+booted via: UEFI
+grub-efi-amd64 2.12-9+deb13u4 ii 
+grub-efi-amd64-bin 2.12-9+deb13u4 ii 
+grub-pc  un 
+grub-pc-bin 2.12-9+deb13u4 ii 
+ntfs-3g 1:2022.10.3-5+deb13u3 ii 
+os-prober 1.83 ii 
+offline grub-pc files: ls: cannot access '/usr/share/tind/offline': No such file or directory 
+grub-pc debconf: 
+#GRUB_DISABLE_OS_PROBER=false
+GRUB_DISABLE_OS_PROBER=false
+fonts grub.cfg grubenv locale themes unicode.pf2 x86_64-efi 
+9
+NAME    SIZE FSTYPE MOUNTPOINT
+sr0    1024M        
+vda      30G        
+├─vda1  300M vfat   /boot/efi
+├─vda2 21.4G ext4   /
+└─vda3  8.3G swap   [SWAP]
+
+##### extras chosen in the installer
+cat: /var/lib/tind/pending-extras: No such file or directory
+done
+Preparing to unpack .../4-libreoffice-help-en-us_4%3a26.8.3.1-0+deb13u1_all.deb ...
+Unpacking libreoffice-help-en-us (4:26.8.3.1-0+deb13u1) ...
+Selecting previously unselected package libreoffice-l10n-nb.
+Preparing to unpack .../5-libreoffice-l10n-nb_4%3a26.8.3.1-0+deb13u1_all.deb ...
+Unpacking libreoffice-l10n-nb (4:26.8.3.1-0+deb13u1) ...
+Selecting previously unselected package libreoffice-l10n-nn.
+Preparing to unpack .../6-libreoffice-l10n-nn_4%3a26.8.3.1-0+deb13u1_all.deb ...
+Unpacking libreoffice-l10n-nn (4:26.8.3.1-0+deb13u1) ...
+Setting up libreoffice-l10n-nn (4:26.8.3.1-0+deb13u1) ...
+Setting up node-clipboard (2.0.11+ds+~cs9.6.11-1) ...
+Setting up libreoffice-l10n-nb (4:26.8.3.1-0+deb13u1) ...
+Setting up node-prismjs (1.29.0+dfsg+~1.26.0-1) ...
+Setting up node-normalize.css (8.0.1-5) ...
+Setting up libreoffice-help-common (4:26.8.3.1-0+deb13u1) ...
+Setting up libreoffice-help-en-us (4:26.8.3.1-0+deb13u1) ...
+Processing triggers for libreoffice-common (4:26.8.3.1-0+deb13u1) ...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Suggested packages:
+  hunspell
+The following packages will be REMOVED:
+  myspell-nb myspell-nn
+The following NEW packages will be installed:
+  hunspell-no
+0 upgraded, 1 newly installed, 2 to remove and 0 not upgraded.
+Need to get 3,812 kB of archives.
+After this operation, 6,112 kB of additional disk space will be used.
+Get:1 http://deb.debian.org/debian trixie/main amd64 hunspell-no all 1:25.2.3-1 [3,812 kB]
+Fetched 3,812 kB in 0s (12.2 MB/s)
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading
+Removing myspell-nb (2.2-4) ...
+Removing myspell-nn (2.2-4) ...
+Selecting previously unselected package hunspell-no.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading
+Preparing to unpack .../hunspell-no_1%3a25.2.3-1_all.deb ...
+Unpacking hunspell-no (1:25.2.3-1) ...
+Setting up hunspell-no (1:25.2.3-1) ...
+Processing triggers for dictionaries-common (1.30.10) ...
+== Tind: productivity setup done
+dpkg-query: no packages found matching steam-installer
+dpkg-query: no packages found matching lutris
+dpkg-query: no packages found matching wine
+dpkg-query: no packages found matching wine32:i386
+dpkg-query: no packages found matching winetricks
+dpkg-query: no packages found matching gamemode
+dpkg-query: no packages found matching mangohud
+dpkg-query: no packages found matching code
+dpkg-query: no packages found matching gh
+dpkg-query: no packages found matching pipx
+build-essential 12.12 ii 
+git  un 
+/etc/apt/sources.list.d/:
+tind.sources
+
+/etc/sysctl.d/:
+README.sysctl
+vm.max_map_count = 1048576
+inactive
+
+##### gaming and graphics
+== GPUs
+00:01.0 VGA compatible controller [0300]: Device [1234:1111] (rev 02)
+	Subsystem: Red Hat, Inc. Device [1af4:1100]
+	Kernel driver in use: bochs-drm
+	Kernel modules: bochs
+
+== Secure Boot
+SecureBoot enabled
+
+== NVIDIA
+no NVIDIA GPU
+
+== Vulkan
+	deviceName         = llvmpipe (LLVM 19.1.7, 256 bits)
+	driverName         = llvmpipe
+vm.max_map_count=1048576
+nvidia-current/550.163.01, 6.12.118+deb13-amd64, x86_64: installed
+550.163.01
+nvidia-current-drm.ko.xz
+nvidia-current.ko.xz
+nvidia-current-modeset.ko.xz
+nvidia-current-peermem.ko.xz
+nvidia-current-uvm.ko.xz
+amd64-microcode-blacklist.conf dkms.conf intel-microcode-blacklist.conf nvidia-options.conf 
+enabled
+masked
+login logo: Tind logo-128.png logo-256.png logo-64.png logo.svg logo-text-128.png logo-text-256.png logo-text-64.png logo-text.svg logo-text-version-128.png logo-text-version-128.png.debian logo-text-version-256.png logo-text-version-64.png logo-text-version-64.png.debian logo-text-version.svg 
+login background alternative: Status: auto Value: /usr/share/tind/login-background.svg 
+nvidia-upgrade: removed
+firmware-intel-graphics	20250410-2
+firmware-misc-nonfree	20250410-2
+firmware-sof-signed	2025.01-1
+ls: cannot access '/var/lib/dkms/mok.key': No such file or directory
+	apiVersion         = 1.4.305
+	deviceName         = llvmpipe (LLVM 19.1.7, 256 bits)
+	driverName         = llvmpipe
+
+##### time sync
+systemd-timesyncd: ii  enabled=enabled active=active
+NTP=yes
+NTPSynchronized=yes
+
+##### updates
+enabled
+static
+inactive
+-rw-r--r-- 1 root root 0 Dec  4 14:55 /var/lib/tind/apt-refreshed
+52
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+APT::Periodic::AutocleanInterval "7";
+enabled
+enabled
+Percentage:	100
+Status: 	Querying
+Status: 	Loading cache
+Percentage:	10
+Percentage:	100
+Status: 	Finished
+Results:
+There are no updates available at this time.
+gnome-software 48.3
+
+##### security baseline
+lsm: lockdown,capability,landlock,yama,apparmor,tomoyo,bpf,ipe,ima,evm
+Y
+● apparmor.service - Load AppArmor profiles
+     Loaded: loaded (/usr/lib/systemd/system/apparmor.service; enabled; preset: enabled)
+     Active: active (exited) since Fri 2026-12-04 15:05:22 CET; 1min 42s ago
+ Invocation: 06c040b981814b86b559907c60cdbf1d
+       Docs: man:apparmor(7)
+             https://gitlab.com/apparmor/apparmor/wikis/home/
+    Process: 561 ExecStart=/lib/apparmor/apparmor.systemd reload (code=exited, status=0/SUCCESS)
+   Main PID: 561 (code=exited, status=0/SUCCESS)
+apparmor module is loaded.
+142 profiles are loaded.
+20 profiles are in enforce mode.
+   /usr/bin/man
+Global: no
+Link 2 (enp2s0): no
+apparmor: active ; profiles loaded: 142 profiles are loaded.
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+listening sockets:
+tcp 127.0.0.1:631
+tcp 127.0.0.53%lo:53
+tcp 127.0.0.54:53
+tcp [::1]:631
+udp 0.0.0.0:41635
+udp 0.0.0.0:5353
+udp 127.0.0.53%lo:53
+udp 127.0.0.54:53
+udp [::]:5353
+udp [::]:58158
+
+##### hardware basics
+active
+* balanced:
+    PlatformDriver:	placeholder
+
+  power-saver:
+    PlatformDriver:	placeholder
+amd64-microcode 3.20250311.1 ii 
+firmware-brcm80211 20250410-2 ii 
+firmware-mediatek 20250410-2 ii 
+fwupd 2.0.20-1~deb13u1 ii 
+intel-microcode 3.20260925.1~deb13u1 ii 
+microcode	: 0xffffffff
+Report written to: /tmp/tind-report-test.txt
+Attach that file when you ask for help.
+706 /tmp/tind-report-test.txt
+18
+tind.sources
+proton in the base image (expected: none, it is the Security box): 
+
+##### desktop entries shown in the app grid (name, package)
+Name=Calculator | gnome-calculator | org.gnome.Calculator.desktop
+Name=Camera | gnome-snapshot | org.gnome.Snapshot.desktop
+Name=Disks | gnome-disk-utility | org.gnome.DiskUtility.desktop
+Name=Extensions | gnome-shell-extension-prefs | org.gnome.Extensions.desktop
+Name=File Roller | file-roller | org.gnome.FileRoller.desktop
+Name=Files | nautilus | org.gnome.Nautilus.desktop
+Name=Firefox ESR | firefox-esr | firefox-esr.desktop
+Name=Image Viewer | loupe | org.gnome.Loupe.desktop
+Name=LibreOffice Calc | libreoffice-calc | libreoffice-calc.desktop
+Name=LibreOffice Impress | libreoffice-impress | libreoffice-impress.desktop
+Name=LibreOffice | libreoffice-common | libreoffice-startcenter.desktop
+Name=LibreOffice Writer | libreoffice-writer | libreoffice-writer.desktop
+Name=Nextcloud Desktop | nextcloud-desktop | com.nextcloud.desktopclient.nextcloud.desktop
+Name=Papers | papers | org.gnome.Papers.desktop
+Name=Settings | gnome-control-center | org.gnome.Settings.desktop
+Name=Software | gnome-software | org.gnome.Software.desktop
+Name=System Monitor | gnome-system-monitor | org.gnome.SystemMonitor.desktop
+Name=Terminal | gnome-terminal | org.gnome.Terminal.desktop
+Name=Text Editor | gnome-text-editor | org.gnome.TextEditor.desktop
+Name=Thunderbird | thunderbird | thunderbird.desktop
+Name=Tind Apps | tind-optins | tind-optins.desktop
+
+##### largest installed packages
+310255	thunderbird
+301524	firefox-esr
+187357	papirus-icon-theme
+186162	libqt6webenginecore6
+143940	firmware-netronome
+134337	ibus-data
+129266	libreoffice-core
+126696	libllvm19
+114123	firmware-iwlwifi
+108957	linux-image-6.12.118+deb13-amd64
+97481	libwebkit2gtk-4.1-0
+97239	firmware-atheros
+91908	firmware-amd-graphics
+91217	fonts-noto-cjk
+81104	mesa-vulkan-drivers
+74739	libnvidia-rtcore
+71212	nvidia-kernel-dkms
+68460	gcc-14-x86-64-linux-gnu
+64591	firmware-nvidia-graphics
+61590	linux-headers-6.12.118+deb13-common
+60869	firmware-nvidia-tesla-535-gsp
+60698	firmware-nvidia-gsp
+60463	firmware-marvell-prestera
+57308	libqt6webengine6-data
+47368	libreoffice-common
+installed packages: 1615
+
+##### journal errors (this boot)
+Dec 04 15:05:23 tindtest gdm-autologin][915]: gkr-pam: couldn't unlock the login keyring.
+Dec 04 15:05:23 tindtest systemd[924]: Failed to start app-gnome-gnome\x2dkeyring\x2dpkcs11-1181.scope - Application launched by gnome-session-binary.
+Dec 04 15:05:23 tindtest systemd[924]: Failed to start app-gnome-xdg\x2duser\x2ddirs-1197.scope - Application launched by gnome-session-binary.
+Dec 04 15:05:25 tindtest systemd[924]: Failed to start app-gnome-tind\x2dextras\x2dnotify-1340.scope - Application launched by gnome-session-binary.
+
+##### gnome-shell journal
+Dec 04 15:05:23 tindtest gnome-shell[1198]: Running GNOME Shell (using mutter 48.7) as a Wayland display server
+Dec 04 15:05:24 tindtest gnome-shell[1198]: Enabling experimental feature 'scale-monitor-framebuffer'
+Dec 04 15:05:24 tindtest gnome-shell[1198]: Enabling experimental feature 'xwayland-native-scaling'
+Dec 04 15:05:24 tindtest gnome-shell[1198]: Thread 'KMS thread' will be using high priority scheduling
+Dec 04 15:05:24 tindtest gnome-shell[1198]: pci id for fd 12: 1234:1111, driver (null)
+Dec 04 15:05:24 tindtest gnome-shell[1198]: pci id for fd 13: 1234:1111, driver (null)
+Dec 04 15:05:24 tindtest gnome-shell[1198]: kmsro: driver missing
+Dec 04 15:05:24 tindtest gnome-shell[1198]: Added device '/dev/dri/card0' (bochs-drm) using atomic mode setting.
+Dec 04 15:05:24 tindtest gnome-shell[1198]: Failed to initialize accelerated iGPU/dGPU framebuffer sharing: Not hardware accelerated
+Dec 04 15:05:24 tindtest gnome-shell[1198]: Created gbm renderer for '/dev/dri/card0'
+Dec 04 15:05:24 tindtest gnome-shell[1198]: Boot VGA GPU /dev/dri/card0 selected as primary
+Dec 04 15:05:24 tindtest gnome-shell[1198]: Using public X11 display :0, (using :1 for managed services)
+Dec 04 15:05:24 tindtest gnome-shell[1198]: Using Wayland display name 'wayland-0'
+Dec 04 15:05:24 tindtest gnome-shell[1198]: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW cursor
+Dec 04 15:05:24 tindtest gnome-shell[1198]: Unset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.
+Dec 04 15:05:25 tindtest gnome-shell[1198]: Will monitor session 1
+Dec 04 15:05:25 tindtest gnome-shell[1198]: Error looking up permission: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for geolocation
+Dec 04 15:05:28 tindtest gnome-shell[1198]: GNOME Shell started at Fri Dec 04 2026 15:05:25 GMT+0100 (Central European Standard Time)
+Dec 04 15:05:28 tindtest gnome-shell[1198]: Registering session with GDM
+
+##### daily machine checks
+DAILY failed-units ok
+DAILY silent-updates-configured ok
+DAILY hotkeys-unique ok
+DAILY apt-update-quiet ok
+DAILY tind-report-clean ok
+DAILY firmware-installed ok
+sources /etc/apt/sources.list: deb http://deb.debian.org/debian trixie main non-free-firmware contrib non-free
+sources /etc/apt/sources.list: deb http://deb.debian.org/debian trixie-updates main non-free-firmware contrib non-free
+sources /etc/apt/sources.list: deb http://security.debian.org/debian-security/ trixie-security main non-free-firmware contrib non-free
+sources /etc/apt/sources.list: deb http://deb.debian.org/debian trixie-backports main non-free-firmware contrib non-free
+DAILY debian-non-free ok
+uplink-dns: enp2s0: 10.0.2.3
+DAILY uplink-dns ok
+wired-profiles: ok: every saved wired profile matches a card here (wired cards: enp2s0)
+wired-profiles: moved earlier: 2026-12-04 15:05 'Wired connection 1' moved from enp1s0 to enp2s0 (now tied to the card's MAC address)
+DAILY wired-profiles ok
+caffeine: package not known, unit enabled, stamp yes
+DAILY no-caffeine ok
+DAILY info autostart-update-entries: none
+INFO vulkan-nvidia-icd: tind diversions=1 nvidia icd files=/usr/share/vulkan/icd.d/nvidia_icd.json.tind-no-nvidia  vulkaninfo loader errors=0
+
+##### wired profile rename test
+[32mWired connection 1[0m:[32m3d7f1900-dd64-3324-aaac-7c022bfd76ea[0m:[32m802-3-ethernet[0m:[32menp2s0[0m:[32m/etc/NetworkManager/system-connections/Wired connection 1.nmconnection[0m
+[32;2mlo[0m:[32;2mbbbeba8e-ee32-49d3-9ea0-ba5df3ceeb2f[0m:[32;2mloopback[0m:[32;2mlo[0m:[32;2m/run/NetworkManager/system-connections/lo.nmconnection[0m
+Wired connection 2:9abdea37-c511-3721-9b30-462733f3fe3e:802-3-ethernet::/run/NetworkManager/system-connections/Wired connection 2.nmconnection
+saved profile 3d7f1900-dd64-3324-aaac-7c022bfd76ea was on enp1s0, active now on: enp2s0
+Dec 04 15:05:23 tindtest tind-wired-profiles[1156]: moved 'Wired connection 1' from enp1s0 to enp2s0: the card got a new name; the settings are now tied to its MAC address
+2026-12-04 15:05 'Wired connection 1' moved from enp1s0 to enp2s0 (now tied to the card's MAC address)
+RENAME-TEST ok enp1s0 -> enp2s0, saved settings moved and active
+=====TIND-SELFTEST-END=====

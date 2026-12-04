@@ -1,172 +1,400 @@
-[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
-BdsDxe: starting Boot0001 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
--event1   DEVICE_ADDED                 Power Button                      seat0 default group1  cap:k
--event4   DEVICE_ADDED                 QEMU QEMU USB Keyboard            seat0 default group2  cap:k
--event5   DEVICE_ADDED                 QEMU QEMU USB Tablet              seat0 default group3  cap:p left scroll-nat calib
--event0   DEVICE_ADDED                 AT Translated Set 2 keyboard      seat0 default group4  cap:k
--event3   DEVICE_ADDED                 VirtualPS/2 VMware VMMouse        seat0 default group5  cap:p left scroll-nat scroll-button
--event2   DEVICE_ADDED                 VirtualPS/2 VMware VMMouse        seat0 default group5  cap:p left scroll-nat calib
--event4   KEYBOARD_KEY                 +0.000s	KEY_ESC (1) pressed
- event4   KEYBOARD_KEY                 +0.035s	KEY_ESC (1) released
--event5   POINTER_MOTION_ABSOLUTE      +4.896s	  2.19/  8.12
- event5   POINTER_BUTTON               +5.517s	BTN_LEFT (272) pressed, seat count: 1
- event5   POINTER_BUTTON               +6.068s	BTN_LEFT (272) released, seat count: 0
--event4   KEYBOARD_KEY                 +37.184s	KEY_DOWN (108) pressed
- event4   KEYBOARD_KEY                 +37.216s	KEY_DOWN (108) released
- event4   KEYBOARD_KEY                 +38.816s	KEY_DOWN (108) pressed
- event4   KEYBOARD_KEY                 +38.936s	KEY_DOWN (108) released
- event4   KEYBOARD_KEY                 +40.536s	KEY_DOWN (108) pressed
- event4   KEYBOARD_KEY                 +40.656s	KEY_DOWN (108) released
- event4   KEYBOARD_KEY                 +42.256s	KEY_DOWN (108) pressed
- event4   KEYBOARD_KEY                 +42.376s	KEY_DOWN (108) released
- event4   KEYBOARD_KEY                 +43.976s	KEY_DOWN (108) pressed
- event4   KEYBOARD_KEY                 +44.096s	KEY_DOWN (108) released
- event4   KEYBOARD_KEY                 +45.696s	KEY_DOWN (108) pressed
- event4   KEYBOARD_KEY                 +45.816s	KEY_DOWN (108) released
- event4   KEYBOARD_KEY                 +47.415s	KEY_SPACE (57) pressed
- event4   KEYBOARD_KEY                 +47.534s	KEY_SPACE (57) released
- event4   KEYBOARD_KEY                 +51.041s	KEY_LEFTALT (56) pressed
- event4   KEYBOARD_KEY                 +51.079s	KEY_O (24) pressed
- event4   KEYBOARD_KEY                 +51.199s	KEY_O (24) released
- event4   KEYBOARD_KEY                 +51.319s	KEY_LEFTALT (56) released
--event5   POINTER_MOTION_ABSOLUTE      +81.956s	 81.64/ 91.87
- event5   POINTER_BUTTON               +82.583s	BTN_LEFT (272) pressed, seat count: 1
- event5   POINTER_BUTTON               +83.133s	BTN_LEFT (272) released, seat count: 0
- event5   POINTER_BUTTON               +89.235s	BTN_LEFT (272) pressed, seat count: 1
- event5   POINTER_BUTTON               +89.786s	BTN_LEFT (272) released, seat count: 0
- event5   POINTER_BUTTON               +95.887s	BTN_LEFT (272) pressed, seat count: 1
- event5   POINTER_BUTTON               +96.438s	BTN_LEFT (272) released, seat count: 0
- event5   POINTER_MOTION_ABSOLUTE      +106.920s	 29.06/ 28.12
- event5   POINTER_BUTTON               +107.540s	BTN_LEFT (272) pressed, seat count: 1
- event5   POINTER_BUTTON               +108.090s	BTN_LEFT (272) released, seat count: 0
- event5   POINTER_MOTION_ABSOLUTE      +111.576s	 81.64/ 91.87
- event5   POINTER_BUTTON               +112.192s	BTN_LEFT (272) pressed, seat count: 1
- event5   POINTER_BUTTON               +112.743s	BTN_LEFT (272) released, seat count: 0
- event5   POINTER_MOTION_ABSOLUTE      +119.219s	 36.25/ 25.50
- event5   POINTER_BUTTON               +119.844s	BTN_LEFT (272) pressed, seat count: 1
- event5   POINTER_BUTTON               +120.395s	BTN_LEFT (272) released, seat count: 0
--event4   KEYBOARD_KEY                 +120.674s	KEY_LEFTSHIFT (42) pressed
- event4   KEYBOARD_KEY                 +120.714s	KEY_T (20) pressed
- event4   KEYBOARD_KEY                 +120.834s	KEY_T (20) released
- event4   KEYBOARD_KEY                 +120.954s	KEY_LEFTSHIFT (42) released
- event4   KEYBOARD_KEY                 +121.315s	KEY_I (23) pressed
- event4   KEYBOARD_KEY                 +121.434s	KEY_I (23) released
- event4   KEYBOARD_KEY                 +122.036s	KEY_N (49) pressed
- event4   KEYBOARD_KEY                 +122.155s	KEY_N (49) released
- event4   KEYBOARD_KEY                 +122.756s	KEY_D (32) pressed
- event4   KEYBOARD_KEY                 +122.876s	KEY_D (32) released
- event4   KEYBOARD_KEY                 +123.476s	KEY_SPACE (57) pressed
- event4   KEYBOARD_KEY                 +123.596s	KEY_SPACE (57) released
- event4   KEYBOARD_KEY                 +124.197s	KEY_LEFTSHIFT (42) pressed
- event4   KEYBOARD_KEY                 +124.317s	KEY_T (20) pressed
- event4   KEYBOARD_KEY                 +124.437s	KEY_T (20) released
- event4   KEYBOARD_KEY                 +124.557s	KEY_LEFTSHIFT (42) released
- event4   KEYBOARD_KEY                 +124.917s	KEY_E (18) pressed
- event4   KEYBOARD_KEY                 +125.037s	KEY_E (18) released
- event4   KEYBOARD_KEY                 +125.638s	KEY_S (31) pressed
- event4   KEYBOARD_KEY                 +125.758s	KEY_S (31) released
- event4   KEYBOARD_KEY                 +126.358s	KEY_T (20) pressed
- event4   KEYBOARD_KEY                 +126.478s	KEY_T (20) released
--event5   POINTER_MOTION_ABSOLUTE      +127.363s	 36.25/ 33.00
- event5   POINTER_BUTTON               +127.980s	BTN_LEFT (272) pressed, seat count: 1
- event5   POINTER_BUTTON               +128.531s	BTN_LEFT (272) released, seat count: 0
--event4   KEYBOARD_KEY                 +128.731s	KEY_LEFTCTRL (29) pressed
- event4   KEYBOARD_KEY                 +128.851s	KEY_A (30) pressed
- event4   KEYBOARD_KEY                 +128.971s	KEY_A (30) released
- event4   KEYBOARD_KEY                 +129.091s	KEY_LEFTCTRL (29) released
- event4   KEYBOARD_KEY                 +129.451s	KEY_T (20) pressed
- event4   KEYBOARD_KEY                 +129.571s	KEY_T (20) released
- event4   KEYBOARD_KEY                 +130.172s	KEY_I (23) pressed
- event4   KEYBOARD_KEY                 +130.292s	KEY_I (23) released
- event4   KEYBOARD_KEY                 +130.892s	KEY_N (49) pressed
- event4   KEYBOARD_KEY                 +131.012s	KEY_N (49) released
- event4   KEYBOARD_KEY                 +131.613s	KEY_D (32) pressed
- event4   KEYBOARD_KEY                 +131.732s	KEY_D (32) released
--event5   POINTER_MOTION_ABSOLUTE      +132.611s	 36.25/ 40.50
- event5   POINTER_BUTTON               +133.235s	BTN_LEFT (272) pressed, seat count: 1
- event5   POINTER_BUTTON               +133.785s	BTN_LEFT (272) released, seat count: 0
--event4   KEYBOARD_KEY                 +133.985s	KEY_LEFTCTRL (29) pressed
- event4   KEYBOARD_KEY                 +134.105s	KEY_A (30) pressed
- event4   KEYBOARD_KEY                 +134.225s	KEY_A (30) released
- event4   KEYBOARD_KEY                 +134.345s	KEY_LEFTCTRL (29) released
- event4   KEYBOARD_KEY                 +134.705s	KEY_T (20) pressed
- event4   KEYBOARD_KEY                 +134.824s	KEY_T (20) released
- event4   KEYBOARD_KEY                 +135.426s	KEY_I (23) pressed
- event4   KEYBOARD_KEY                 +135.546s	KEY_I (23) released
- event4   KEYBOARD_KEY                 +136.146s	KEY_N (49) pressed
- event4   KEYBOARD_KEY                 +136.266s	KEY_N (49) released
- event4   KEYBOARD_KEY                 +136.867s	KEY_D (32) pressed
- event4   KEYBOARD_KEY                 +136.987s	KEY_D (32) released
- event4   KEYBOARD_KEY                 +137.587s	KEY_T (20) pressed
- event4   KEYBOARD_KEY                 +137.707s	KEY_T (20) released
- event4   KEYBOARD_KEY                 +138.308s	KEY_E (18) pressed
- event4   KEYBOARD_KEY                 +138.428s	KEY_E (18) released
- event4   KEYBOARD_KEY                 +139.028s	KEY_S (31) pressed
- event4   KEYBOARD_KEY                 +139.148s	KEY_S (31) released
- event4   KEYBOARD_KEY                 +139.749s	KEY_T (20) pressed
- event4   KEYBOARD_KEY                 +139.869s	KEY_T (20) released
--event5   POINTER_MOTION_ABSOLUTE      +140.747s	 36.25/ 48.00
- event5   POINTER_BUTTON               +141.371s	BTN_LEFT (272) pressed, seat count: 1
- event5   POINTER_BUTTON               +141.921s	BTN_LEFT (272) released, seat count: 0
--event4   KEYBOARD_KEY                 +142.121s	KEY_T (20) pressed
- event4   KEYBOARD_KEY                 +142.241s	KEY_T (20) released
- event4   KEYBOARD_KEY                 +142.841s	KEY_I (23) pressed
- event4   KEYBOARD_KEY                 +142.961s	KEY_I (23) released
- event4   KEYBOARD_KEY                 +143.562s	KEY_N (49) pressed
- event4   KEYBOARD_KEY                 +143.681s	KEY_N (49) released
- event4   KEYBOARD_KEY                 +144.282s	KEY_D (32) pressed
- event4   KEYBOARD_KEY                 +144.401s	KEY_D (32) released
- event4   KEYBOARD_KEY                 +145.003s	KEY_MINUS (12) pressed
- event4   KEYBOARD_KEY                 +145.122s	KEY_MINUS (12) released
- event4   KEYBOARD_KEY                 +145.723s	KEY_T (20) pressed
- event4   KEYBOARD_KEY                 +145.842s	KEY_T (20) released
- event4   KEYBOARD_KEY                 +146.444s	KEY_E (18) pressed
- event4   KEYBOARD_KEY                 +146.563s	KEY_E (18) released
- event4   KEYBOARD_KEY                 +147.164s	KEY_S (31) pressed
- event4   KEYBOARD_KEY                 +147.284s	KEY_S (31) released
- event4   KEYBOARD_KEY                 +147.885s	KEY_T (20) pressed
- event4   KEYBOARD_KEY                 +148.004s	KEY_T (20) released
- event4   KEYBOARD_KEY                 +148.605s	KEY_MINUS (12) pressed
- event4   KEYBOARD_KEY                 +148.725s	KEY_MINUS (12) released
- event4   KEYBOARD_KEY                 +149.326s	KEY_P (25) pressed
- event4   KEYBOARD_KEY                 +149.445s	KEY_P (25) released
- event4   KEYBOARD_KEY                 +150.046s	KEY_W (17) pressed
- event4   KEYBOARD_KEY                 +150.165s	KEY_W (17) released
--event5   POINTER_MOTION_ABSOLUTE      +151.048s	 52.34/ 48.00
- event5   POINTER_BUTTON               +151.668s	BTN_LEFT (272) pressed, seat count: 1
- event5   POINTER_BUTTON               +152.219s	BTN_LEFT (272) released, seat count: 0
--event4   KEYBOARD_KEY                 +152.418s	KEY_T (20) pressed
- event4   KEYBOARD_KEY                 +152.538s	KEY_T (20) released
- event4   KEYBOARD_KEY                 +153.139s	KEY_I (23) pressed
- event4   KEYBOARD_KEY                 +153.258s	KEY_I (23) released
- event4   KEYBOARD_KEY                 +153.859s	KEY_N (49) pressed
- event4   KEYBOARD_KEY                 +153.978s	KEY_N (49) released
- event4   KEYBOARD_KEY                 +154.579s	KEY_D (32) pressed
- event4   KEYBOARD_KEY                 +154.699s	KEY_D (32) released
- event4   KEYBOARD_KEY                 +155.300s	KEY_MINUS (12) pressed
- event4   KEYBOARD_KEY                 +155.419s	KEY_MINUS (12) released
- event4   KEYBOARD_KEY                 +156.020s	KEY_T (20) pressed
- event4   KEYBOARD_KEY                 +156.140s	KEY_T (20) released
- event4   KEYBOARD_KEY                 +156.741s	KEY_E (18) pressed
- event4   KEYBOARD_KEY                 +156.860s	KEY_E (18) released
- event4   KEYBOARD_KEY                 +157.461s	KEY_S (31) pressed
- event4   KEYBOARD_KEY                 +157.581s	KEY_S (31) released
- event4   KEYBOARD_KEY                 +158.182s	KEY_T (20) pressed
- event4   KEYBOARD_KEY                 +158.301s	KEY_T (20) released
- event4   KEYBOARD_KEY                 +158.902s	KEY_MINUS (12) pressed
- event4   KEYBOARD_KEY                 +159.022s	KEY_MINUS (12) released
- event4   KEYBOARD_KEY                 +159.623s	KEY_P (25) pressed
- event4   KEYBOARD_KEY                 +159.742s	KEY_P (25) released
- event4   KEYBOARD_KEY                 +160.343s	KEY_W (17) pressed
- event4   KEYBOARD_KEY                 +160.463s	KEY_W (17) released
--event5   POINTER_MOTION_ABSOLUTE      +161.340s	 29.06/ 52.50
- event5   POINTER_BUTTON               +161.965s	BTN_LEFT (272) pressed, seat count: 1
- event5   POINTER_BUTTON               +162.516s	BTN_LEFT (272) released, seat count: 0
- event5   POINTER_MOTION_ABSOLUTE      +166.935s	 81.64/ 91.87
- event5   POINTER_BUTTON               +167.560s	BTN_LEFT (272) pressed, seat count: 1
- event5   POINTER_BUTTON               +168.110s	BTN_LEFT (272) released, seat count: 0
- event5   POINTER_BUTTON               +177.029s	BTN_LEFT (272) pressed, seat count: 1
- event5   POINTER_BUTTON               +177.580s	BTN_LEFT (272) released, seat count: 0
- event5   POINTER_MOTION_ABSOLUTE      +177.981s	 81.64/ 97.62
- event5   POINTER_BUTTON               +178.681s	BTN_LEFT (272) pressed, seat count: 1
- event5   POINTER_BUTTON               +179.232s	BTN_LEFT (272) released, seat count: 0
+ event5   POINTER_BUTTON               +177.723s	BTN_LEFT (272) pressed, seat count: 1
+ event5   POINTER_BUTTON               +178.274s	BTN_LEFT (272) released, seat count: 0
+2026-12-04 - 14:36:21 [6]: void Calamares::callQmlFunction(QQuickItem*, const char*)
+2026-12-04 - 14:36:21 [6]:     QML "onActivate()" is missing. 
+2026-12-04 - 14:36:21 [6]: QStringList findEssentialLVs(const QList<PartitionCoreModule::DeviceInfo*>&)
+2026-12-04 - 14:36:21 [6]:     Checking LVM use on 1 devices 
+2026-12-04 - 14:36:21 [6]: void Calamares::JobThread::finalize()
+2026-12-04 - 14:36:21 [6]:     There are 42 jobs, total weight 39 
+2026-12-04 - 14:36:21 [6]:     .. Job 1 "Managing auto-mount settings…" +wt 0.1 tot.wt 0.1 
+2026-12-04 - 14:36:21 [6]:     .. Job 2 "Clearing all temporary mounts…" +wt 0.1 tot.wt 0.2 
+2026-12-04 - 14:36:21 [6]:     .. Job 3 "Clear mounts for partitioning operations on /dev/vda" +wt 0.1 tot.wt 0.3 
+2026-12-04 - 14:36:21 [6]:     .. Job 4 "Creating new gpt partition table on /dev/vda…" +wt 0.1 tot.wt 0.4 
+2026-12-04 - 14:36:21 [6]:     .. Job 5 "Create new 300MiB partition on /dev/vda (vda)" +wt 0.1 tot.wt 0.5 
+2026-12-04 - 14:36:21 [6]:     .. Job 6 "Set flags on 300MiB fat32 partition" +wt 0.1 tot.wt 0.6 
+2026-12-04 - 14:36:21 [6]:     .. Job 7 "Create new 21873MiB partition on /dev/vda (vda) with entries root" +wt 0.1 tot.wt 0.7 
+2026-12-04 - 14:36:21 [6]:     .. Job 8 "Create new 8544MiB partition on /dev/vda (vda)" +wt 0.1 tot.wt 0.8 
+2026-12-04 - 14:36:21 [6]:     .. Job 9 "Set partition information" +wt 0.1 tot.wt 0.9 
+2026-12-04 - 14:36:21 [6]:     .. Job 10 "Managing auto-mount settings…" +wt 0.1 tot.wt 1 
+2026-12-04 - 14:36:21 [6]:     .. Job 11 "mount" +wt 1 tot.wt 2 
+2026-12-04 - 14:36:21 [6]:     .. Job 12 "unpackfs" +wt 12 tot.wt 14 
+2026-12-04 - 14:36:21 [6]:     .. Job 13 "Configuring LUKS key file." +wt 1 tot.wt 15 
+2026-12-04 - 14:36:21 [6]:     .. Job 14 "Run command '/usr/share/calamares/helpers/calamares-dpkg-unsafe-io'" +wt 1 tot.wt 16 
+2026-12-04 - 14:36:21 [6]:     .. Job 15 "Run command '/usr/share/calamares/helpers/calamares-sources-media'" +wt 1 tot.wt 17 
+2026-12-04 - 14:36:21 [6]:     .. Job 16 "Generate machine-id." +wt 1 tot.wt 18 
+2026-12-04 - 14:36:21 [6]:     .. Job 17 "fstab" +wt 1 tot.wt 19 
+2026-12-04 - 14:36:21 [6]:     .. Job 18 "Setting timezone to Europe/Oslo…" +wt 1 tot.wt 20 
+2026-12-04 - 14:36:21 [6]:     .. Job 19 "Setting keyboard model to pc105, layout as no-…" +wt 1 tot.wt 21 
+2026-12-04 - 14:36:21 [6]:     .. Job 20 "localecfg" +wt 1 tot.wt 22 
+2026-12-04 - 14:36:21 [6]:     .. Job 21 "Configuring <pre>sudo</pre> users…" +wt 0.166667 tot.wt 22.1667 
+2026-12-04 - 14:36:21 [6]:     .. Job 22 "Preparing groups…" +wt 0.166667 tot.wt 22.3333 
+2026-12-04 - 14:36:21 [6]:     .. Job 23 "Create user tind" +wt 0.166667 tot.wt 22.5 
+2026-12-04 - 14:36:21 [6]:     .. Job 24 "Set password for user tind" +wt 0.166667 tot.wt 22.6667 
+2026-12-04 - 14:36:21 [6]:     .. Job 25 "Set password for user root" +wt 0.166667 tot.wt 22.8333 
+2026-12-04 - 14:36:21 [6]:     .. Job 26 "Set hostname tindtest" +wt 0.166667 tot.wt 23 
+2026-12-04 - 14:36:21 [6]:     .. Job 27 "displaymanager" +wt 1 tot.wt 24 
+2026-12-04 - 14:36:21 [6]:     .. Job 28 "networkcfg" +wt 1 tot.wt 25 
+2026-12-04 - 14:36:21 [6]:     .. Job 29 "hwclock" +wt 1 tot.wt 26 
+2026-12-04 - 14:36:21 [6]:     .. Job 30 "services-systemd" +wt 1 tot.wt 27 
+2026-12-04 - 14:36:21 [6]:     .. Job 31 "Run command '/usr/lib/tind/bootloader-config'" +wt 1 tot.wt 28 
+2026-12-04 - 14:36:21 [6]:     .. Job 32 "grubcfg" +wt 1 tot.wt 29 
+2026-12-04 - 14:36:21 [6]:     .. Job 33 "bootloader" +wt 1 tot.wt 30 
+2026-12-04 - 14:36:21 [6]:     .. Job 34 "packages" +wt 1 tot.wt 31 
+2026-12-04 - 14:36:21 [6]:     .. Job 35 "tindextras" +wt 1 tot.wt 32 
+2026-12-04 - 14:36:21 [6]:     .. Job 36 "plymouthcfg" +wt 1 tot.wt 33 
+2026-12-04 - 14:36:21 [6]:     .. Job 37 "initramfscfg" +wt 1 tot.wt 34 
+2026-12-04 - 14:36:21 [6]:     .. Job 38 "Creating initramfs…" +wt 1 tot.wt 35 
+2026-12-04 - 14:36:21 [6]:     .. Job 39 "Run command '/usr/share/calamares/helpers/calamares-dpkg-unsafe-io -u'" +wt 1 tot.wt 36 
+2026-12-04 - 14:36:21 [6]:     .. Job 40 "Run command '/usr/share/calamares/helpers/calamares-sources-media -u'" +wt 1 tot.wt 37 
+2026-12-04 - 14:36:21 [6]:     .. Job 41 "Run command '/usr/share/calamares/helpers/calamares-sources-final'" +wt 1 tot.wt 38 
+2026-12-04 - 14:36:21 [6]:     .. Job 42 "Unmounting file systems…" +wt 1 tot.wt 39 
+2026-12-04 - 14:36:21 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:36:21 [6]:     Starting job "Managing auto-mount settings…" ( 1 / 42 ) 
+2026-12-04 - 14:36:21 [6]: virtual Calamares::JobResult AutoMountManagementJob::exec()
+2026-12-04 - 14:36:21 [6]:     Set automount to disable 
+2026-12-04 - 14:36:21 [6]: void Calamares::Partition::querySolidAutoMount(QDBusConnection&, AutoMountInfo&)
+2026-12-04 - 14:36:21 [6]:     Solid not available: "Not connected to D-Bus server" 
+2026-12-04 - 14:36:21 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:36:21 [6]:     Starting job "Clearing all temporary mounts…" ( 2 / 42 ) 
+2026-12-04 - 14:36:21 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:36:21 [6]:     Starting job "Clear mounts for partitioning operations on /dev/vda" ( 3 / 42 ) 
+2026-12-04 - 14:36:21 [2]: QStringList getLVMVolumes()
+2026-12-04 - 14:36:21 [2]:     WARNING: this system does not seem to have LVM2 tools. 
+2026-12-04 - 14:36:21 [2]: QStringList getPVGroups(const QString&)
+2026-12-04 - 14:36:21 [2]:     WARNING: this system does not seem to have LVM2 tools. 
+2026-12-04 - 14:36:21 [6]: QStringList getPartitionsForDevice(const QString&)
+2026-12-04 - 14:36:21 [6]:     Reading from "/proc/partitions" looking for "vda" 
+2026-12-04 - 14:36:21 [6]: virtual Calamares::JobResult ClearMountsJob::exec()
+2026-12-04 - 14:36:21 [6]:     ClearMountsJob finished. Here's what was done: 
+2026-12-04 - 14:36:21 [6]:     .. Running QList("udevadm", "settle") 
+2026-12-04 - 14:36:21 [6]:     .. Running QList("sync") 
+2026-12-04 - 14:36:21 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:36:21 [6]:     Starting job "Creating new gpt partition table on /dev/vda…" ( 4 / 42 ) 
+2026-12-04 - 14:36:21 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:36:21 [6]:     Starting job "Create new 300MiB partition on /dev/vda (vda)" ( 5 / 42 ) 
+2026-12-04 - 14:36:23 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:36:23 [6]:     Starting job "Set flags on partition /dev/vda1" ( 6 / 42 ) 
+2026-12-04 - 14:36:23 [6]: virtual Calamares::JobResult SetPartFlagsJob::exec()
+2026-12-04 - 14:36:23 [6]:     Setting flags on "/dev/vda" partition "/dev/vda1" 
+     "boot" 
+2026-12-04 - 14:36:23 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:36:23 [6]:     Starting job "Create new 21873MiB partition on /dev/vda (vda) with entries root" ( 7 / 42 ) 
+2026-12-04 - 14:36:26 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:36:26 [6]:     Starting job "Create new 8544MiB partition on /dev/vda (vda)" ( 8 / 42 ) 
+2026-12-04 - 14:36:27 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:36:27 [6]:     Starting job "Set partition information" ( 9 / 42 ) 
+2026-12-04 - 14:36:27 [6]: QVariantList FillGlobalStorageJob::createPartitionList() const
+2026-12-04 - 14:36:27 [6]:     Building partition information map 
+2026-12-04 - 14:36:27 [6]:     .. partitions on "/dev/vda" 
+2026-12-04 - 14:36:27 [6]:     ..  mapping for "" "unallocated" 
+     partlabel :   "" 
+     partition-uuid (partuuid) :   "PartUUID$89acc0f9" 
+     parttype :   "" 
+     partattrs :   "0" 
+     mountPoint: :   "" 
+     fs: :   "unknown" 
+     fsName :   "unknown" 
+     filesystem-uuid (uuid) :   "FSUUID$725c2c4" 
+     claimed :   "false" 
+2026-12-04 - 14:36:27 [6]:     ..  mapping for "/dev/vda1" "/dev/vda1" 
+     partlabel :   "" 
+     partition-uuid (partuuid) :   "PartUUID$9efe2e10" 
+     parttype :   "" 
+     partattrs :   "0" 
+     mountPoint: :   "/boot/efi" 
+     fs: :   "fat32" 
+     fsName :   "fat32" 
+     filesystem-uuid (uuid) :   "FSUUID$56f54186" 
+     claimed :   "true" 
+2026-12-04 - 14:36:27 [6]:     ..  mapping for "/dev/vda2" "/dev/vda2" 
+     partlabel :   "root" 
+     partition-uuid (partuuid) :   "PartUUID$6af0cf52" 
+     parttype :   "" 
+     partattrs :   "0" 
+     mountPoint: :   "/" 
+     fs: :   "ext4" 
+     fsName :   "ext4" 
+     filesystem-uuid (uuid) :   "FSUUID$82216e8e" 
+     claimed :   "true" 
+2026-12-04 - 14:36:27 [6]:     ..  mapping for "/dev/vda3" "/dev/vda3" 
+     partlabel :   "" 
+     partition-uuid (partuuid) :   "PartUUID$277c70ea" 
+     parttype :   "" 
+     partattrs :   "0" 
+     mountPoint: :   "" 
+     fs: :   "linuxswap" 
+     fsName :   "linuxswap" 
+     filesystem-uuid (uuid) :   "FSUUID$18567e30" 
+     claimed :   "true" 
+2026-12-04 - 14:36:27 [6]: virtual Calamares::JobResult FillGlobalStorageJob::exec()
+2026-12-04 - 14:36:27 [6]:     Saving partition information map to GlobalStorage["partitions"] 
+2026-12-04 - 14:36:27 [6]: virtual Calamares::JobResult FillGlobalStorageJob::exec()
+2026-12-04 - 14:36:27 [6]:     FillGlobalStorageJob writing empty bootLoader value 
+2026-12-04 - 14:36:27 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:36:27 [6]:     Starting job "Managing auto-mount settings…" ( 10 / 42 ) 
+2026-12-04 - 14:36:27 [6]: virtual Calamares::JobResult AutoMountManagementJob::exec()
+2026-12-04 - 14:36:27 [6]:     Restore automount settings 
+2026-12-04 - 14:36:27 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:36:27 [6]:     Starting job "mount" ( 11 / 42 ) 
+2026-12-04 - 14:36:27 [6]: [PYTHON JOB]: Found gettext "en_US" in "/usr/share/locale/en_US" 
+2026-12-04 - 14:36:27 [6]:     .. Running QList("swapon", "/dev/vda3") 
+2026-12-04 - 14:36:27 [6]:     .. Running QList("mount", "-t", "ext4", "-o", "defaults", "/dev/vda2", "/tmp/calamares-root-6yol55tc/") 
+2026-12-04 - 14:36:28 [6]:     .. Running QList("udevadm", "settle") 
+2026-12-04 - 14:36:28 [6]:     .. Running QList("sync") 
+2026-12-04 - 14:36:28 [6]:     .. Running QList("mount", "-t", "vfat", "-o", "defaults", "/dev/vda1", "/tmp/calamares-root-6yol55tc/boot/efi") 
+2026-12-04 - 14:36:28 [6]:     .. Running QList("udevadm", "settle") 
+2026-12-04 - 14:36:28 [6]:     .. Running QList("sync") 
+2026-12-04 - 14:36:28 [6]:     .. Running QList("mount", "-o", "bind", "/dev", "/tmp/calamares-root-6yol55tc/dev") 
+2026-12-04 - 14:36:28 [6]:     .. Running QList("udevadm", "settle") 
+2026-12-04 - 14:36:28 [6]:     .. Running QList("sync") 
+2026-12-04 - 14:36:28 [6]:     .. Running QList("mount", "-o", "bind", "/dev/pts", "/tmp/calamares-root-6yol55tc/dev/pts") 
+2026-12-04 - 14:36:28 [6]:     .. Running QList("udevadm", "settle") 
+2026-12-04 - 14:36:28 [6]:     .. Running QList("sync") 
+2026-12-04 - 14:36:28 [6]:     .. Running QList("mount", "-t", "proc", "-o", "defaults", "proc", "/tmp/calamares-root-6yol55tc/proc") 
+2026-12-04 - 14:36:28 [6]:     .. Running QList("udevadm", "settle") 
+2026-12-04 - 14:36:28 [6]:     .. Running QList("sync") 
+2026-12-04 - 14:36:28 [6]:     .. Running QList("mount", "-t", "tmpfs", "-o", "defaults", "tmpfs", "/tmp/calamares-root-6yol55tc/run") 
+2026-12-04 - 14:36:28 [6]:     .. Running QList("udevadm", "settle") 
+2026-12-04 - 14:36:28 [6]:     .. Running QList("sync") 
+2026-12-04 - 14:36:28 [6]:     .. Running QList("mount", "-o", "bind", "/run/udev", "/tmp/calamares-root-6yol55tc/run/udev") 
+2026-12-04 - 14:36:28 [6]:     .. Running QList("udevadm", "settle") 
+2026-12-04 - 14:36:28 [6]:     .. Running QList("sync") 
+2026-12-04 - 14:36:28 [6]:     .. Running QList("mount", "-t", "sysfs", "-o", "defaults", "sys", "/tmp/calamares-root-6yol55tc/sys") 
+2026-12-04 - 14:36:28 [6]:     .. Running QList("udevadm", "settle") 
+2026-12-04 - 14:36:28 [6]:     .. Running QList("sync") 
+2026-12-04 - 14:36:28 [6]:     .. Running QList("mount", "-t", "efivarfs", "-o", "defaults", "efivarfs", "/tmp/calamares-root-6yol55tc/sys/firmware/efi/efivars") 
+2026-12-04 - 14:36:28 [6]:     .. Running QList("udevadm", "settle") 
+2026-12-04 - 14:36:28 [6]:     .. Running QList("sync") 
+2026-12-04 - 14:36:28 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:36:28 [6]:     Starting job "unpackfs" ( 12 / 42 ) 
+2026-12-04 - 14:36:28 [6]: [PYTHON JOB]: Found gettext "en_US" in "/usr/share/locale/en_US" 
+2026-12-04 - 14:36:28 [6]:     .. Running QList("mount", "-t", "squashfs", "-o", "loop", "/run/live/medium/live/filesystem.squashfs", "/tmp/tmp1iyjc1_w/filesystem") 
+2026-12-04 - 14:36:28 [6]:     .. Running QList("udevadm", "settle") 
+2026-12-04 - 14:36:28 [6]:     .. Running QList("sync") 
+2026-12-04 - 14:36:28 [6]:     .. Running QList("unsquashfs", "-l", "/run/live/medium/live/filesystem.squashfs") 
+2026-12-04 - 14:36:28 [6]:     .. Running QList("rsync", "-aHAXSr", "--filter=-x trusted.overlay.*", "--exclude", "/proc/", "--exclude", "/sys/", "--exclude", "/dev/", "--exclude", "/run/", "--exclude", "/run/udev/", "--exclude", "/sys/firmware/efi/efivars/", "--exclude", "/dev/pts/", "--progress", "/tmp/tmp1iyjc1_w/filesystem/", "/tmp/calamares-root-6yol55tc") 
+2026-12-04 - 14:39:26 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:39:26 [6]:     Starting job "Configuring LUKS key file." ( 13 / 42 ) 
+2026-12-04 - 14:39:26 [6]: virtual Calamares::JobResult LuksBootKeyFileJob::exec()
+2026-12-04 - 14:39:26 [6]:     There are 0 LUKS partitions 
+2026-12-04 - 14:39:26 [6]:     .. Nothing to do for LUKS. 
+2026-12-04 - 14:39:26 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:39:26 [6]:     Starting job "Run command '/usr/share/calamares/helpers/calamares-dpkg-unsafe-io'" ( 14 / 42 ) 
+2026-12-04 - 14:39:26 [6]:     .. Running QList("/bin/sh", "-c", "/usr/share/calamares/helpers/calamares-dpkg-unsafe-io") 
+2026-12-04 - 14:39:26 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:39:26 [6]:     Starting job "Run command '/usr/share/calamares/helpers/calamares-sources-media'" ( 15 / 42 ) 
+2026-12-04 - 14:39:26 [6]:     .. Running QList("/bin/sh", "-c", "/usr/share/calamares/helpers/calamares-sources-media") 
+2026-12-04 - 14:39:33 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:39:33 [6]:     Starting job "Generate machine-id." ( 16 / 42 ) 
+2026-12-04 - 14:39:33 [2]: Calamares::JobResult createEntropy(EntropyGeneration, const QString&, const QString&)
+2026-12-04 - 14:39:33 [2]:     WARNING: Host system entropy does not exist at "/var/lib/urandom/random-seed" 
+2026-12-04 - 14:39:33 [6]:     .. Running QList("systemd-machine-id-setup", "--root=/tmp/calamares-root-6yol55tc") 
+2026-12-04 - 14:39:33 [6]:     .. Running QList("ln", "-sf", "/etc/machine-id", "/var/lib/dbus/machine-id") 
+2026-12-04 - 14:39:33 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:39:33 [6]:     Starting job "fstab" ( 17 / 42 ) 
+2026-12-04 - 14:39:34 [6]: [PYTHON JOB]: Found gettext "en_US" in "/usr/share/locale/en_US" 
+2026-12-04 - 14:39:34 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:39:34 [6]:     Starting job "Setting timezone to Europe/Oslo…" ( 18 / 42 ) 
+2026-12-04 - 14:39:34 [6]:     .. Running QList("rm", "-f", "/etc/localtime") 
+2026-12-04 - 14:39:34 [6]:     .. Running QList("ln", "-s", "/usr/share/zoneinfo/Europe/Oslo", "/etc/localtime") 
+2026-12-04 - 14:39:34 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:39:34 [6]:     Starting job "Setting keyboard model to pc105, layout as no-…" ( 19 / 42 ) 
+2026-12-04 - 14:39:34 [6]: virtual Calamares::JobResult SetKeyboardLayoutJob::exec()
+2026-12-04 - 14:39:34 [6]:     Executing SetKeyboardLayoutJob 
+2026-12-04 - 14:39:34 [6]: bool SetKeyboardLayoutJob::writeVConsoleData(const QString&, const QString&) const
+2026-12-04 - 14:39:34 [6]:     Writing vconsole data to "/tmp/calamares-root-6yol55tc/etc/vconsole.conf" 
+2026-12-04 - 14:39:34 [6]: QString SetKeyboardLayoutJob::findConvertedKeymap(const QString&) const
+2026-12-04 - 14:39:34 [6]:     Looking for converted keymap in "" 
+2026-12-04 - 14:39:34 [6]: QString findLegacyKeymap(const QString&, const QString&, const QString&)
+2026-12-04 - 14:39:34 [6]:     Looking for legacy keymap "no" "pc105" "" in QRC 
+2026-12-04 - 14:39:34 [6]:     .. Found legacy keymap "no" with score 12 
+2026-12-04 - 14:39:34 [6]:     .. Written KEYMAP= "no" to vconsole.conf 0 
+2026-12-04 - 14:39:34 [6]: bool SetKeyboardLayoutJob::writeX11Data(const QString&) const
+2026-12-04 - 14:39:34 [6]:     Writing X11 configuration to "/tmp/calamares-root-6yol55tc/etc/X11/xorg.conf.d/00-keyboard.conf" 
+2026-12-04 - 14:39:34 [6]:     .. Written XkbLayout "no" ; XkbModel "pc105" ; XkbVariant "" to X.org file "/tmp/calamares-root-6yol55tc/etc/X11/xorg.conf.d/00-keyboard.conf" 0 
+2026-12-04 - 14:39:34 [6]: bool SetKeyboardLayoutJob::writeDefaultKeyboardData(const QString&) const
+2026-12-04 - 14:39:34 [6]:     Writing default keyboard data to "/tmp/calamares-root-6yol55tc/etc/default/keyboard" 
+2026-12-04 - 14:39:34 [6]:     .. Written XKBMODEL "pc105" ; XKBLAYOUT "no" ; XKBVARIANT "" to /etc/default/keyboard file "/tmp/calamares-root-6yol55tc/etc/default/keyboard" 0 
+2026-12-04 - 14:39:34 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:39:34 [6]:     Starting job "localecfg" ( 20 / 42 ) 
+2026-12-04 - 14:39:34 [6]: [PYTHON JOB]: Found gettext "en_US" in "/usr/share/locale/en_US" 
+2026-12-04 - 14:39:34 [6]:     .. Running QList("locale-gen") 
+2026-12-04 - 14:39:35 [6]: [PYTHON JOB]: "/tmp/calamares-root-6yol55tc/etc/locale.gen done" 
+2026-12-04 - 14:39:35 [6]: [PYTHON JOB]: "/tmp/calamares-root-6yol55tc/etc/locale.conf done" 
+2026-12-04 - 14:39:35 [6]: [PYTHON JOB]: "/tmp/calamares-root-6yol55tc/etc/default done" 
+2026-12-04 - 14:39:35 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:39:35 [6]:     Starting job "Configuring <pre>sudo</pre> users…" ( 21 / 42 ) 
+2026-12-04 - 14:39:35 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:39:35 [6]:     Starting job "Preparing groups…" ( 22 / 42 ) 
+2026-12-04 - 14:39:35 [6]:     .. Running QList("groupadd", "autologin") 
+2026-12-04 - 14:39:35 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:39:35 [6]:     Starting job "Create user tind" ( 23 / 42 ) 
+2026-12-04 - 14:39:35 [6]: virtual Calamares::JobResult CreateUserJob::exec()
+2026-12-04 - 14:39:35 [6]:     [CREATEUSER]: creating user 
+2026-12-04 - 14:39:35 [6]:     .. Running QList("useradd", "-m", "-U", "-s", "/bin/bash", "-c", "Tind Test", "tind") 
+2026-12-04 - 14:39:35 [6]:     .. Running "usermod" "-aG" "cdrom,floppy,sudo,audio,dip,video,plugdev,netdev,lpadmin,scanner,bluetooth,autologin" "tind" 
+2026-12-04 - 14:39:35 [6]:     .. Running QList("chown", "-R", "tind:tind", "/home/tind") 
+2026-12-04 - 14:39:35 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:39:35 [6]:     Starting job "Set password for user tind" ( 24 / 42 ) 
+2026-12-04 - 14:39:35 [6]:     .. Running "usermod" "-p" "$y$j9T$tQ0tStMBOadEXk48Q0z1w0$KQoUuEPqAUIXJyw0ekpGJ.dnp0u29vxlSKK/6apU6R0" "tind" 
+2026-12-04 - 14:39:35 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:39:35 [6]:     Starting job "Set password for user root" ( 25 / 42 ) 
+2026-12-04 - 14:39:35 [6]:     .. Running "usermod" "-p" "!" "root" 
+2026-12-04 - 14:39:35 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:39:35 [6]:     Starting job "Set hostname tindtest" ( 26 / 42 ) 
+2026-12-04 - 14:39:35 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:39:35 [6]:     Starting job "displaymanager" ( 27 / 42 ) 
+2026-12-04 - 14:39:35 [6]: [PYTHON JOB]: Found gettext "en_US" in "/usr/share/locale/en_US" 
+2026-12-04 - 14:39:35 [6]: [PYTHON JOB]: "slim selected but not installed" 
+2026-12-04 - 14:39:35 [6]: [PYTHON JOB]: "sddm selected but not installed" 
+2026-12-04 - 14:39:35 [6]: [PYTHON JOB]: "lightdm selected but not installed" 
+2026-12-04 - 14:39:35 [6]: [PYTHON JOB]: "mdm selected but not installed" 
+2026-12-04 - 14:39:35 [6]: [PYTHON JOB]: "lxdm selected but not installed" 
+2026-12-04 - 14:39:35 [6]: [PYTHON JOB]: "kdm has 0 implementation classes." 
+2026-12-04 - 14:39:35 [6]: [PYTHON JOB]: "kdm selected but not installed" 
+2026-12-04 - 14:39:35 [6]: [PYTHON JOB]: "Using rootMountPoint '/tmp/calamares-root-6yol55tc'" 
+2026-12-04 - 14:39:35 [6]: [PYTHON JOB]: ".. selected DE gnome" 
+2026-12-04 - 14:39:35 [6]: [PYTHON JOB]: "Setting up autologin for user tind." 
+2026-12-04 - 14:39:35 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:39:35 [6]:     Starting job "networkcfg" ( 28 / 42 ) 
+2026-12-04 - 14:39:36 [6]: [PYTHON JOB]: Found gettext "en_US" in "/usr/share/locale/en_US" 
+2026-12-04 - 14:39:36 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:39:36 [6]:     Starting job "hwclock" ( 29 / 42 ) 
+2026-12-04 - 14:39:36 [6]: [PYTHON JOB]: Found gettext "en_US" in "/usr/share/locale/en_US" 
+2026-12-04 - 14:39:36 [6]:     .. Running QList("hwclock", "--systohc", "--utc") 
+2026-12-04 - 14:39:36 [6]: [PYTHON JOB]: "Hwclock set using RTC method." 
+2026-12-04 - 14:39:36 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:39:36 [6]:     Starting job "services-systemd" ( 30 / 42 ) 
+2026-12-04 - 14:39:36 [6]: [PYTHON JOB]: Found gettext "en_US" in "/usr/share/locale/en_US" 
+2026-12-04 - 14:39:36 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:39:36 [6]:     Starting job "Run command '/usr/lib/tind/bootloader-config'" ( 31 / 42 ) 
+2026-12-04 - 14:39:36 [6]:     .. Running QList("/bin/sh", "-c", "/usr/lib/tind/bootloader-config") 
+2026-12-04 - 14:39:37 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:39:37 [6]:     Starting job "grubcfg" ( 32 / 42 ) 
+2026-12-04 - 14:39:37 [6]: [PYTHON JOB]: Found gettext "en_US" in "/usr/share/locale/en_US" 
+2026-12-04 - 14:39:37 [6]:     .. Running QList("sh", "-c", "which dracut") 
+2026-12-04 - 14:39:37 [6]:     .. Target cmd: QList("sh", "-c", "which dracut") Exit code: 1 (no output) 
+2026-12-04 - 14:39:37 [6]:     .. Running QList("sh", "-c", "which plymouth") 
+2026-12-04 - 14:39:37 [6]:     .. Running QList("sh", "-c", "grep -q \"^HOOKS.*systemd\" /etc/mkinitcpio.conf") 
+2026-12-04 - 14:39:37 [6]:     .. Target cmd: QList("sh", "-c", "grep -q \"^HOOKS.*systemd\" /etc/mkinitcpio.conf") Exit code: 2 output:
+grep: /etc/mkinitcpio.conf: No such file or directory
+2026-12-04 - 14:39:37 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:39:37 [6]:     Starting job "bootloader" ( 33 / 42 ) 
+2026-12-04 - 14:39:37 [6]: [PYTHON JOB]: Found gettext "en_US" in "/usr/share/locale/en_US" 
+2026-12-04 - 14:39:37 [6]: [PYTHON JOB]: "Bootloader: grub (efi)" 
+2026-12-04 - 14:39:37 [6]:     .. Running QList("grub-install", "--target=x86_64-efi", "--efi-directory=/boot/efi", "--bootloader-id=Tind", "--force") 
+2026-12-04 - 14:39:38 [6]: [PYTHON JOB]: "UEFI Fallback: True" 
+2026-12-04 - 14:39:38 [6]: [PYTHON JOB]: "  .. installing 'bootx64.efi' fallback firmware" 
+2026-12-04 - 14:39:38 [6]:     .. Running QList("grub-mkconfig", "-o", "/boot/grub/grub.cfg") 
+2026-12-04 - 14:39:39 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:39:39 [6]:     Starting job "packages" ( 34 / 42 ) 
+2026-12-04 - 14:39:39 [6]: [PYTHON JOB]: Found gettext "en_US" in "/usr/share/locale/en_US" 
+2026-12-04 - 14:39:39 [6]: [PYTHON JOB]: "Install packages." 
+2026-12-04 - 14:39:39 [6]:     .. Running QList("apt-get", "--purge", "-q", "-y", "remove", "live-boot") 
+2026-12-04 - 14:39:40 [6]:     .. Running QList("apt-get", "--purge", "-q", "-y", "autoremove") 
+2026-12-04 - 14:39:45 [6]:     .. Running QList("apt-get", "--purge", "-q", "-y", "remove", "live-boot-doc") 
+2026-12-04 - 14:39:45 [6]:     .. Target cmd: QList("apt-get", "--purge", "-q", "-y", "remove", "live-boot-doc") Exit code: 100 output:
+Reading package lists...
+Building dependency tree...
+Reading state information...
+E: Unable to locate package live-boot-doc
+2026-12-04 - 14:39:45 [2]: WARNING: [PYTHON JOB]: "Could not remove package live-boot-doc" 
+2026-12-04 - 14:39:45 [6]:     .. Running QList("apt-get", "--purge", "-q", "-y", "remove", "live-config") 
+2026-12-04 - 14:39:46 [6]:     .. Running QList("apt-get", "--purge", "-q", "-y", "autoremove") 
+2026-12-04 - 14:39:48 [6]:     .. Running QList("apt-get", "--purge", "-q", "-y", "remove", "live-config-doc") 
+2026-12-04 - 14:39:48 [6]:     .. Target cmd: QList("apt-get", "--purge", "-q", "-y", "remove", "live-config-doc") Exit code: 100 output:
+Reading package lists...
+Building dependency tree...
+Reading state information...
+E: Unable to locate package live-config-doc
+2026-12-04 - 14:39:48 [2]: WARNING: [PYTHON JOB]: "Could not remove package live-config-doc" 
+2026-12-04 - 14:39:48 [6]:     .. Running QList("apt-get", "--purge", "-q", "-y", "remove", "live-config-systemd") 
+2026-12-04 - 14:39:49 [6]:     .. Running QList("apt-get", "--purge", "-q", "-y", "autoremove") 
+2026-12-04 - 14:39:49 [6]:     .. Running QList("apt-get", "--purge", "-q", "-y", "remove", "live-tools") 
+2026-12-04 - 14:39:49 [6]:     .. Target cmd: QList("apt-get", "--purge", "-q", "-y", "remove", "live-tools") Exit code: 100 output:
+Reading package lists...
+Building dependency tree...
+Reading state information...
+E: Unable to locate package live-tools
+2026-12-04 - 14:39:49 [2]: WARNING: [PYTHON JOB]: "Could not remove package live-tools" 
+2026-12-04 - 14:39:49 [6]:     .. Running QList("apt-get", "--purge", "-q", "-y", "remove", "tind-installer") 
+2026-12-04 - 14:39:50 [6]:     .. Running QList("apt-get", "--purge", "-q", "-y", "autoremove") 
+2026-12-04 - 14:39:58 [6]:     .. Running QList("apt-get", "--purge", "-q", "-y", "remove", "calamares-settings-debian") 
+2026-12-04 - 14:39:58 [6]:     .. Target cmd: QList("apt-get", "--purge", "-q", "-y", "remove", "calamares-settings-debian") Exit code: 100 output:
+Reading package lists...
+Building dependency tree...
+Reading state information...
+E: Unable to locate package calamares-settings-debian
+2026-12-04 - 14:39:58 [2]: WARNING: [PYTHON JOB]: "Could not remove package calamares-settings-debian" 
+2026-12-04 - 14:39:58 [6]:     .. Running QList("apt-get", "--purge", "-q", "-y", "remove", "calamares") 
+2026-12-04 - 14:39:58 [6]:     .. Target cmd: QList("apt-get", "--purge", "-q", "-y", "remove", "calamares") Exit code: 100 output:
+Reading package lists...
+Building dependency tree...
+Reading state information...
+E: Unable to locate package calamares
+2026-12-04 - 14:39:58 [2]: WARNING: [PYTHON JOB]: "Could not remove package calamares" 
+2026-12-04 - 14:39:58 [6]: [PYTHON JOB]: "Pretty name: Install packages., setting progress.." 
+2026-12-04 - 14:39:58 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:39:58 [6]:     Starting job "tindextras" ( 35 / 42 ) 
+2026-12-04 - 14:39:58 [6]: [PYTHON JOB]: "tindextras: file=/tmp/tind-extras-choice chosen=['productivity'] wanted=['productivity']" 
+2026-12-04 - 14:39:58 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:39:58 [6]:     Starting job "plymouthcfg" ( 36 / 42 ) 
+2026-12-04 - 14:39:58 [6]: [PYTHON JOB]: Found gettext "en_US" in "/usr/share/locale/en_US" 
+2026-12-04 - 14:39:58 [6]:     .. Running QList("sh", "-c", "which plymouth") 
+2026-12-04 - 14:39:58 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:39:58 [6]:     Starting job "initramfscfg" ( 37 / 42 ) 
+2026-12-04 - 14:39:58 [6]: [PYTHON JOB]: Found gettext "en_US" in "/usr/share/locale/en_US" 
+2026-12-04 - 14:39:58 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:39:58 [6]:     Starting job "Creating initramfs…" ( 38 / 42 ) 
+2026-12-04 - 14:39:58 [6]: virtual Calamares::JobResult InitramfsJob::exec()
+2026-12-04 - 14:39:58 [6]:     Updating initramfs with kernel "all" 
+2026-12-04 - 14:39:58 [6]:     .. Running QList("update-initramfs", "-k", "all", "-c", "-t") 
+2026-12-04 - 14:40:14 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:40:14 [6]:     Starting job "Run command '/usr/share/calamares/helpers/calamares-dpkg-unsafe-io -u'" ( 39 / 42 ) 
+2026-12-04 - 14:40:14 [6]:     .. Running QList("/bin/sh", "-c", "/usr/share/calamares/helpers/calamares-dpkg-unsafe-io -u") 
+2026-12-04 - 14:40:14 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:40:14 [6]:     Starting job "Run command '/usr/share/calamares/helpers/calamares-sources-media -u'" ( 40 / 42 ) 
+2026-12-04 - 14:40:14 [6]:     .. Running QList("/bin/sh", "-c", "/usr/share/calamares/helpers/calamares-sources-media -u") 
+2026-12-04 - 14:40:22 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:40:22 [6]:     Starting job "Run command '/usr/share/calamares/helpers/calamares-sources-final'" ( 41 / 42 ) 
+2026-12-04 - 14:40:22 [6]:     .. Running QList("/bin/sh", "-c", "/usr/share/calamares/helpers/calamares-sources-final") 
+2026-12-04 - 14:40:22 [6]: virtual void Calamares::JobThread::run()
+2026-12-04 - 14:40:22 [6]:     Starting job "Unmounting file systems…" ( 42 / 42 ) 
+2026-12-04 - 14:40:22 [6]: Calamares::JobResult unmountTargetMounts(const QString&)
+2026-12-04 - 14:40:22 [6]:     Read 9 entries from "/tmp/calamares-root-6yol55tc/" 
+2026-12-04 - 14:40:22 [6]:     .. Running QList("umount", "-lv", "/tmp/calamares-root-6yol55tc/sys/firmware/efi/efivars") 
+2026-12-04 - 14:40:22 [6]:     .. Running QList("udevadm", "settle") 
+2026-12-04 - 14:40:22 [6]:     .. Running QList("sync") 
+2026-12-04 - 14:40:22 [6]:     .. Running QList("umount", "-lv", "/tmp/calamares-root-6yol55tc/sys") 
+2026-12-04 - 14:40:22 [6]:     .. Running QList("udevadm", "settle") 
+2026-12-04 - 14:40:22 [6]:     .. Running QList("sync") 
+2026-12-04 - 14:40:22 [6]:     .. Running QList("umount", "-lv", "/tmp/calamares-root-6yol55tc/run/udev") 
+2026-12-04 - 14:40:22 [6]:     .. Running QList("udevadm", "settle") 
+2026-12-04 - 14:40:22 [6]:     .. Running QList("sync") 
+2026-12-04 - 14:40:22 [6]:     .. Running QList("umount", "-lv", "/tmp/calamares-root-6yol55tc/run/live/medium") 
+2026-12-04 - 14:40:22 [6]:     .. Running QList("udevadm", "settle") 
+2026-12-04 - 14:40:22 [6]:     .. Running QList("sync") 
+2026-12-04 - 14:40:22 [6]:     .. Running QList("umount", "-lv", "/tmp/calamares-root-6yol55tc/run") 
+2026-12-04 - 14:40:22 [6]:     .. Running QList("udevadm", "settle") 
+2026-12-04 - 14:40:22 [6]:     .. Running QList("sync") 
+2026-12-04 - 14:40:22 [6]:     .. Running QList("umount", "-lv", "/tmp/calamares-root-6yol55tc/proc") 
+2026-12-04 - 14:40:22 [6]:     .. Running QList("udevadm", "settle") 
+2026-12-04 - 14:40:22 [6]:     .. Running QList("sync") 
+2026-12-04 - 14:40:22 [6]:     .. Running QList("umount", "-lv", "/tmp/calamares-root-6yol55tc/dev/pts") 
+2026-12-04 - 14:40:22 [6]:     .. Running QList("udevadm", "settle") 
+2026-12-04 - 14:40:22 [6]:     .. Running QList("sync") 
+2026-12-04 - 14:40:22 [6]:     .. Running QList("umount", "-lv", "/tmp/calamares-root-6yol55tc/dev") 
+2026-12-04 - 14:40:22 [6]:     .. Running QList("udevadm", "settle") 
+2026-12-04 - 14:40:22 [6]:     .. Running QList("sync") 
+2026-12-04 - 14:40:22 [6]:     .. Running QList("umount", "-lv", "/tmp/calamares-root-6yol55tc/boot/efi") 
+2026-12-04 - 14:40:22 [6]:     .. Running QList("udevadm", "settle") 
+2026-12-04 - 14:40:22 [6]:     .. Running QList("sync") 
+2026-12-04 - 14:40:22 [6]:     .. Running QList("umount", "-lv", "/tmp/calamares-root-6yol55tc") 
+2026-12-04 - 14:40:22 [6]:     .. Running QList("udevadm", "settle") 
+2026-12-04 - 14:40:22 [6]:     .. Running QList("sync") 
+2026-12-04 - 14:40:22 [6]: void Calamares::callQmlFunction(QQuickItem*, const char*)
+2026-12-04 - 14:40:22 [6]:     QML "onLeave()" is missing. 
+2026-12-04 - 14:40:22 [6]: void Config::doNotify(bool, bool)
+2026-12-04 - 14:40:22 [6]:     Notification not sent; completion: succeeded 
+2026-12-04 - 14:40:22 [6]: void {anonymous}::PowerManagementInterface::uninhibitSleep()
+2026-12-04 - 14:40:22 [6]:     Sleep was never inhibited. 
