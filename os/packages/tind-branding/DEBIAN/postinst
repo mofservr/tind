@@ -27,8 +27,8 @@ if [ "$1" = "configure" ]; then
     command -v gtk-update-icon-cache >/dev/null 2>&1 && gtk-update-icon-cache -q -t /usr/share/icons/hicolor || true
     # Boot splash: Tind's theme must win over Debian's (desktop-base registers its own as the default.plymouth
     # alternative, and an installed system may have been left on it). Set it, give it the highest alternative
-    # priority, and rebuild the initramfs when the theme was not Tind or its files changed (0.1.48: the Minimal
-    # Flat background), so the next boot shows it. The image build does its own rebuild (hook 0110).
+    # priority, and rebuild the initramfs when the theme was not Tind or its files changed (0.1.49: plain colour
+    # and the full logo), so the next boot shows it. The image build does its own rebuild (hook 0110).
     if [ -f /usr/share/plymouth/themes/tind/tind.plymouth ]; then
         update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth \
             /usr/share/plymouth/themes/tind/tind.plymouth 200 >/dev/null 2>&1 || true
@@ -37,7 +37,7 @@ if [ "$1" = "configure" ]; then
     if command -v plymouth-set-default-theme >/dev/null 2>&1; then
         current="$(plymouth-set-default-theme 2>/dev/null || true)"
         if [ -z "${TIND_BUILD_CHROOT:-}" ] && command -v update-initramfs >/dev/null 2>&1 && \
-            { [ "$current" != tind ] || dpkg --compare-versions "${2:-0}" lt 0.1.48; }; then
+            { [ "$current" != tind ] || dpkg --compare-versions "${2:-0}" lt 0.1.49; }; then
             plymouth-set-default-theme -R tind || plymouth-set-default-theme tind || true
         else
             plymouth-set-default-theme tind || true

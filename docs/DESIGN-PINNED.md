@@ -54,6 +54,8 @@ These are logo-weight colours, not for UI text on dark backgrounds.
 - A literal lotus (the warm pink is all that remains of it).
 - A slogan.
 
-## Boot splash (4 Dec 2026)
-- After GRUB, the Plymouth theme `tind` shows the Minimal Flat wallpaper (dark) with its Tind peak in the middle and a thin pink progress line under the peak; the disk passphrase prompt sits under the line. Same screen at shutdown and restart. Nothing from Debian's artwork: Tind's theme is the default and has the highest `default.plymouth` priority.
+## Boot menu and splash (4 Dec 2026)
+- Everything before the login screen is plain Tind near-black `#0C1523` with the full Tind logo (peak and wordmark); nothing from Debian's artwork.
+- Boot menu (GRUB, installed system): the logo centred above a minimal text menu, pink selection. Same look as the live USB's menu.
+- Loading, startup and shutdown (Plymouth theme `tind`): the logo centred, a thin pink progress line under it, the disk passphrase prompt under the line. Tind's theme is the default and has the highest `default.plymouth` priority; `splash` is on the kernel command line.
 - The wallpaper picker holds nine pairs: Stetind (default), Segla, Abstrakt Fjord, Ekstrem Tind, Tranquil, Minimal Flat, Minimal Corner, Minimal Glow, Minimal Peak. The "Tind" pair was removed on 4 Dec 2026.

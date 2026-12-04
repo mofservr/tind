@@ -1,26 +1,20 @@
-# Tind Plymouth theme (script module): the Minimal Flat wallpaper (dark), whose Tind peak sits in the
-# middle, a thin pink progress line under the peak, and the disk passphrase prompt under the line.
-# The picture is 1920x1080; it is scaled to cover the screen (cropped on the long side, never stretched).
-Window.SetBackgroundTopColor(0.047, 0.082, 0.141);
-Window.SetBackgroundBottomColor(0.047, 0.082, 0.141);
+# Tind Plymouth theme (script module): plain Tind near-black (#0C1523), the full Tind logo in the middle,
+# a thin pink progress line under it, and the disk passphrase prompt under the line.
+Window.SetBackgroundTopColor(0.047, 0.082, 0.137);
+Window.SetBackgroundBottomColor(0.047, 0.082, 0.137);
 
 screen_w = Window.GetWidth();
 screen_h = Window.GetHeight();
 
-bg.src = Image("background.png");
-scale = Math.Max(screen_w / bg.src.GetWidth(), screen_h / bg.src.GetHeight());
-bg_w = Math.Int(bg.src.GetWidth() * scale);
-bg_h = Math.Int(bg.src.GetHeight() * scale);
-bg_x = Math.Int((screen_w - bg_w) / 2);
-bg_y = Math.Int((screen_h - bg_h) / 2);
-bg.sprite = Sprite(bg.src.Scale(bg_w, bg_h));
-bg.sprite.SetPosition(bg_x, bg_y, -10);
+logo.image = Image("logo.png");
+logo.sprite = Sprite(logo.image);
+logo.sprite.SetX(Math.Int(screen_w / 2 - logo.image.GetWidth() / 2));
+logo.sprite.SetY(Math.Int(screen_h / 2 - logo.image.GetHeight() / 2 - 30));
 
-# the peak in the picture ends at y=716 of 1080; the line sits 40 px (at 1080p) below it
 bar_w = 260;
 bar_h = 3;
 bar_x = Math.Int(screen_w / 2 - bar_w / 2);
-bar_y = Math.Int(bg_y + 756 * scale);
+bar_y = Math.Int(screen_h / 2 + logo.image.GetHeight() / 2 + 10);
 
 track.image = Image("bar-bg.png").Scale(bar_w, bar_h);
 track.sprite = Sprite(track.image);

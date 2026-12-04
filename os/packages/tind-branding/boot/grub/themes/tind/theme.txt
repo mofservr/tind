@@ -1,5 +1,4 @@
-# Tind GRUB theme: Minimal Peak (dark) background, minimal text menu, pink selection.
-desktop-image: "background.png"
+# Tind GRUB theme: plain Tind near-black, the full Tind logo above a minimal text menu, pink selection (4 Dec 2026).
 desktop-color: "#0C1523"
 title-text: ""
 terminal-font: "Unifont Regular 16"
@@ -22,4 +21,10 @@ terminal-border: "0"
   item_padding = 8
   item_spacing = 6
   scrollbar = false
+}
+
++ image {
+  left = 50%-108
+  top = 36%-298
+  file = "logo.png"
 }
