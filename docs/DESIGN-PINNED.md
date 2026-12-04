@@ -43,8 +43,8 @@ These are logo-weight colours, not for UI text on dark backgrounds.
 
 ## Accents
 
-- The default accent matches the logo: teal `#138677` on dark, pink `#EC5179` on light.
-- GNOME's accent picker is narrowed to two ramps, teal and alpenglow (9 shades): Spruce, Teal, Aurora, Seafoam, Frost, Blush, Alpenglow, Coral, Rose.
+- The default accent on the dark theme is Aurora `#138677` (the logo colour, GNOME's "teal" slot, second in the picker); on the light theme it is Alpenglow `#CA7D9D` (the "pink" slot, seventh). The logo itself stays `#138677` / `#EC5179`.
+- GNOME's accent picker holds nine muted colours (4 Dec 2026), one per GNOME slot: Fjord `#5B8DB9`, Aurora `#138677`, Spruce `#549665`, Ochre `#C49645`, Copper `#D37945`, Rose `#C25D59`, Alpenglow `#CA7D9D`, Heather `#A474B4`, Mist `#77879C`. Text on any accent is black (`#000000`; 4.7:1 on Aurora, better on the rest).
 - Set in: the `00-tind` dconf defaults, the accent table in `tind-ice` `extension.js`, the GTK 3 and GTK 4 accent css in `etc/skel`, `tind-accent.js` in `tind-mozilla-config`, the GRUB themes and Calamares `branding.desc`.
 
 ## Not coming back

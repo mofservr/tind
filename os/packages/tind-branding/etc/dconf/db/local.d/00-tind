@@ -2,8 +2,8 @@
 
 [org/gnome/desktop/interface]
 color-scheme='prefer-dark'
-# Tind teal is the 'green' slot of GNOME's accent list (all nine slots are re-coloured, see tind-ice)
-accent-color='green'
+# Aurora is the 'teal' slot of GNOME's accent list (all nine slots are re-coloured, see tind-ice); the light theme's default is the 'pink' slot (alpenglow)
+accent-color='teal'
 icon-theme='Papirus'
 font-name='Nunito Sans 11'
 document-font-name='Nunito Sans 11'

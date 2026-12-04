@@ -5,7 +5,8 @@
 // A style class updates live; loading and unloading stylesheets at runtime does not (Dash to Dock makes
 // GNOME Shell replace the theme object).
 //
-// Default accent: Tind teal ("green" slot) in the dark theme, alpenglow ("pink" slot) in the light theme.
+// Default accent: Aurora ("teal" slot) in the dark theme, alpenglow ("pink" slot) in the light theme.
+// 2026-12-04: new nine-colour set (muted, black text on every accent); Aurora moved from the "green" slot to "teal".
 // When the theme changes and the accent is still the other theme's default, it is swapped; any other
 // accent the user picked is left alone.
 //
@@ -41,7 +42,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import { Extension } from 'resource:///org/gnome/shell/extensions/extension.js';
 
 const LIGHT = 'tind-light';
-const DARK_DEFAULT = 'green';
+const DARK_DEFAULT = 'teal';
 const LIGHT_DEFAULT = 'pink';
 // GTK 4 / libadwaita apps (Settings included) take their accent from libadwaita's own fixed colour table,
 // not from the --accent-<slot> variables, so the ring around the Light/Dark preview, switches, checkboxes
@@ -50,10 +51,11 @@ const LIGHT_DEFAULT = 'pink';
 // in by an @import line at the top of ~/.config/gtk-4.0/gtk.css. Apps started after a change pick it up;
 // an app that is already open keeps the colour it started with.
 const ACCENT_HEX = {
-    blue: '#19685F', teal: '#21857A', green: '#138677', yellow: '#68C4B7', orange: '#A2DBD2',
-    red: '#FED2CB', pink: '#EC5179', purple: '#E27E75', slate: '#C25D59',
+    blue: '#5B8DB9', teal: '#138677', green: '#549665', yellow: '#C49645', orange: '#D37945',
+    red: '#C25D59', pink: '#CA7D9D', purple: '#A474B4', slate: '#77879C',
 };
-const ACCENT_FG_WHITE = ['blue', 'teal', 'green'];
+// Text on any accent is black (4.7:1 on the darkest, Aurora, and better on the rest).
+const ACCENT_FG = '#000000';
 const GTK_IMPORT = '@import url("tind-accent.css");';
 const MOZ_PROFILE_ROOTS = ['.mozilla/firefox', '.thunderbird', '.config/mozilla/firefox', '.config/thunderbird'];
 const MOZ_BEGIN = '// BEGIN tind-accent (managed by the Tind shell theme; rewritten at login and when the accent changes)';
@@ -62,8 +64,25 @@ const D2D_UUID = 'dash-to-dock@micxgx.gmail.com';
 const SLOTS = ['blue', 'teal', 'green', 'yellow', 'orange', 'red', 'pink', 'purple', 'slate'];
 
 export default class TindIce extends Extension {
+    // One-time move for machines that had Aurora on the old "green" slot as their default accent.
+    _migrateAccentSet() {
+        try {
+            const dir = GLib.build_filenamev([GLib.get_user_config_dir(), 'tind']);
+            const marker = GLib.build_filenamev([dir, 'accent-set-2']);
+            if (GLib.file_test(marker, GLib.FileTest.EXISTS))
+                return;
+            if (this._settings.get_string('accent-color') === 'green')
+                this._settings.set_string('accent-color', this._dark() ? DARK_DEFAULT : LIGHT_DEFAULT);
+            GLib.mkdir_with_parents(dir, 0o755);
+            GLib.file_set_contents(marker, '1\n');
+        } catch (e) {
+            console.warn(`tind-ice: accent migration: ${e.message}`);
+        }
+    }
+
     enable() {
         this._settings = new Gio.Settings({ schema_id: 'org.gnome.desktop.interface' });
+        this._migrateAccentSet();
         this._sigScheme = this._settings.connect('changed::color-scheme', () => { this._swapDefault(); this._sync(); });
         this._sigAccent = this._settings.connect('changed::accent-color', () => this._sync());
         this._sync();
@@ -354,7 +373,7 @@ export default class TindIce extends Extension {
     }
 
     _writeGtkAccent(slot) {
-        const fg = ACCENT_FG_WHITE.includes(slot) ? '#FFFFFF' : '#14110F';
+        const fg = ACCENT_FG;
         const hex = ACCENT_HEX[slot];
         const link = this._dark() ? this._lighten(hex, 0.35) : this._darken(hex, 0.25);
         // GTK 4 / libadwaita: accent_* colours. GTK 3 (Firefox, Thunderbird, Terminal, LibreOffice, ...):
