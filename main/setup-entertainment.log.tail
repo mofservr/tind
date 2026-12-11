@@ -115,7 +115,7 @@ Setting up gstreamer1.0-plugins-ugly:amd64 (1.26.3-4+deb13u1) ...
 Setting up libonnx1t64:amd64 (1.17.0-3+b1) ...
 Setting up libxss1:amd64 (1:1.2.3-1+b3) ...
 Setting up libmpeg2encpp-2.1-0t64:amd64 (1:2.1.0+debian-8.1+b1) ...
-Setting up libde265-0:amd64 (1.0.15-1+deb13u2) ...
+Setting up libde265-0:amd64 (1.1.3-0+deb13u1) ...
 Setting up libsdl2-2.0-0:amd64 (2.32.4+dfsg-1) ...
 Setting up timgm6mb-soundfont (1.3-5) ...
 update-alternatives: using /usr/share/sounds/sf2/TimGM6mb.sf2 to provide /usr/share/sounds/sf2/default-GM.sf2 (default-GM.sf2) in auto mode
@@ -133,7 +133,7 @@ Setting up liblrdf0:amd64 (0.6.1-4+b2) ...
 Setting up libnice10:amd64 (0.1.22-1) ...
 Setting up libgstreamer-plugins-bad1.0-0:amd64 (1.26.2-3+deb13u3) ...
 Setting up gstreamer1.0-plugins-bad:amd64 (1.26.2-3+deb13u3) ...
-Processing triggers for libc-bin (2.41-12+deb13u5) ...
+Processing triggers for libc-bin (2.41-12+deb13u6) ...
 Reading package lists...
 Building dependency tree...
 Reading state information...
@@ -193,9 +193,9 @@ Get:29 http://deb.debian.org/debian trixie/main amd64 vlc-plugin-base amd64 3.0.
 Get:30 http://deb.debian.org/debian trixie/main amd64 vlc-plugin-qt amd64 3.0.24-0+deb13u1 [1206 kB]
 Get:31 http://deb.debian.org/debian trixie/main amd64 vlc-plugin-video-output amd64 3.0.24-0+deb13u1 [235 kB]
 Get:32 http://deb.debian.org/debian trixie/main amd64 vlc amd64 3.0.24-0+deb13u1 [115 kB]
-Fetched 7738 kB in 1s (15.4 MB/s)
+Fetched 7738 kB in 0s (49.7 MB/s)
 Selecting previously unselected package libaribb24-0t64:amd64.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 47887 files and directories currently installed.)
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 48115 files and directories currently installed.)
 Preparing to unpack .../00-libaribb24-0t64_1.0.3-2.1+b2_amd64.deb ...
 Unpacking libaribb24-0t64:amd64 (1.0.3-2.1+b2) ...
 Selecting previously unselected package libcddb2.
@@ -324,7 +324,7 @@ Setting up vlc-plugin-base:amd64 (3.0.24-0+deb13u1) ...
 Setting up vlc-bin (3.0.24-0+deb13u1) ...
 Setting up vlc (3.0.24-0+deb13u1) ...
 Processing triggers for hicolor-icon-theme (0.18-2) ...
-Processing triggers for libc-bin (2.41-12+deb13u5) ...
+Processing triggers for libc-bin (2.41-12+deb13u6) ...
 Processing triggers for udev (257.13-1~deb13u1) ...
 Processing triggers for desktop-file-utils (0.28-1) ...
 Processing triggers for libvlc-bin:amd64 (3.0.24-0+deb13u1) ...
@@ -355,9 +355,9 @@ Get:6 http://deb.debian.org/debian trixie/main amd64 libkdsingleapplication-qt6-
 Get:7 http://deb.debian.org/debian trixie/main amd64 libqt6concurrent6 amd64 6.8.2+dfsg-9+deb13u2 [41.1 kB]
 Get:8 http://deb.debian.org/debian trixie/main amd64 sqlite3 amd64 3.46.1-7+deb13u2 [384 kB]
 Get:9 http://deb.debian.org/debian trixie/main amd64 strawberry amd64 1.2.10-2 [5913 kB]
-Fetched 6817 kB in 0s (43.4 MB/s)
+Fetched 6817 kB in 0s (76.5 MB/s)
 Selecting previously unselected package libplist-2.0-4:amd64.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 48721 files and directories currently installed.)
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 48949 files and directories currently installed.)
 Preparing to unpack .../0-libplist-2.0-4_2.6.0-2+b1_amd64.deb ...
 Unpacking libplist-2.0-4:amd64 (2.6.0-2+b1) ...
 Selecting previously unselected package libimobiledevice-glue-1.0-0.
@@ -394,7 +394,7 @@ Setting up libimobiledevice-1.0-6:amd64 (1.3.0+git20250228-2) ...
 Setting up libgpod4t64:amd64 (0.8.3-22+deb13u1) ...
 Setting up strawberry (1.2.10-2) ...
 Processing triggers for hicolor-icon-theme (0.18-2) ...
-Processing triggers for libc-bin (2.41-12+deb13u5) ...
+Processing triggers for libc-bin (2.41-12+deb13u6) ...
 Processing triggers for desktop-file-utils (0.28-1) ...
 NOTE: Spotify skipped, user namespaces are not available here (expected in CI, not on real hardware)
 == Tind: entertainment setup done

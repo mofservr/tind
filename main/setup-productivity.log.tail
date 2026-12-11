@@ -300,7 +300,7 @@ Setting up libreoffice-impress (4:26.8.3.1-0+deb13u1) ...
 Setting up libreoffice-base-core (4:26.8.3.1-0+deb13u1) ...
 Setting up libreoffice-calc (4:26.8.3.1-0+deb13u1) ...
 Setting up libreoffice-writer (4:26.8.3.1-0+deb13u1) ...
-Processing triggers for libc-bin (2.41-12+deb13u5) ...
+Processing triggers for libc-bin (2.41-12+deb13u6) ...
 Processing triggers for shared-mime-info (2.4-5+b2) ...
 Processing triggers for fontconfig (2.15.0-2.3) ...
 Processing triggers for desktop-file-utils (0.28-1) ...
@@ -328,8 +328,8 @@ The following NEW packages will be installed:
 0 upgraded, 9 newly installed, 0 to remove and 0 not upgraded.
 Need to get 13.6 MB of archives.
 After this operation, 81.2 MB of additional disk space will be used.
-Get:1 http://deb.debian.org/debian trixie/main amd64 libc-l10n all 2.41-12+deb13u5 [742 kB]
-Get:2 http://deb.debian.org/debian trixie/main amd64 locales all 2.41-12+deb13u5 [3930 kB]
+Get:1 http://deb.debian.org/debian-security trixie-security/main amd64 libc-l10n all 2.41-12+deb13u6 [742 kB]
+Get:2 http://deb.debian.org/debian-security trixie-security/main amd64 locales all 2.41-12+deb13u6 [3926 kB]
 Get:3 http://deb.debian.org/debian trixie/main amd64 node-normalize.css all 8.0.1-5 [12.7 kB]
 Get:4 http://deb.debian.org/debian trixie/main amd64 node-clipboard all 2.0.11+ds+~cs9.6.11-1 [21.0 kB]
 Get:5 http://deb.debian.org/debian trixie/main amd64 node-prismjs all 1.29.0+dfsg+~1.26.0-1 [430 kB]
@@ -338,14 +338,14 @@ Get:7 http://deb.debian.org/debian-security trixie-security/main amd64 libreoffi
 Get:8 http://deb.debian.org/debian-security trixie-security/main amd64 libreoffice-l10n-nb all 4:26.8.3.1-0+deb13u1 [842 kB]
 Get:9 http://deb.debian.org/debian-security trixie-security/main amd64 libreoffice-l10n-nn all 4:26.8.3.1-0+deb13u1 [844 kB]
 Preconfiguring packages ...
-Fetched 13.6 MB in 0s (49.6 MB/s)
+Fetched 13.6 MB in 0s (161 MB/s)
 Selecting previously unselected package libc-l10n.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 53256 files and directories currently installed.)
-Preparing to unpack .../0-libc-l10n_2.41-12+deb13u5_all.deb ...
-Unpacking libc-l10n (2.41-12+deb13u5) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 53484 files and directories currently installed.)
+Preparing to unpack .../0-libc-l10n_2.41-12+deb13u6_all.deb ...
+Unpacking libc-l10n (2.41-12+deb13u6) ...
 Selecting previously unselected package locales.
-Preparing to unpack .../1-locales_2.41-12+deb13u5_all.deb ...
-Unpacking locales (2.41-12+deb13u5) ...
+Preparing to unpack .../1-locales_2.41-12+deb13u6_all.deb ...
+Unpacking locales (2.41-12+deb13u6) ...
 Selecting previously unselected package node-normalize.css.
 Preparing to unpack .../2-node-normalize.css_8.0.1-5_all.deb ...
 Unpacking node-normalize.css (8.0.1-5) ...
@@ -367,8 +367,8 @@ Unpacking libreoffice-l10n-nb (4:26.8.3.1-0+deb13u1) ...
 Selecting previously unselected package libreoffice-l10n-nn.
 Preparing to unpack .../8-libreoffice-l10n-nn_4%3a26.8.3.1-0+deb13u1_all.deb ...
 Unpacking libreoffice-l10n-nn (4:26.8.3.1-0+deb13u1) ...
-Setting up libc-l10n (2.41-12+deb13u5) ...
-Setting up locales (2.41-12+deb13u5) ...
+Setting up libc-l10n (2.41-12+deb13u6) ...
+Setting up locales (2.41-12+deb13u6) ...
 Generating locales (this might take a while)...
 Generation complete.
 Setting up libreoffice-l10n-nn (4:26.8.3.1-0+deb13u1) ...
@@ -390,9 +390,9 @@ The following NEW packages will be installed:
 Need to get 3812 kB of archives.
 After this operation, 15.1 MB of additional disk space will be used.
 Get:1 http://deb.debian.org/debian trixie/main amd64 hunspell-no all 1:25.2.3-1 [3812 kB]
-Fetched 3812 kB in 0s (45.1 MB/s)
+Fetched 3812 kB in 0s (124 MB/s)
 Selecting previously unselected package hunspell-no.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 63172 files and directories currently installed.)
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 63400 files and directories currently installed.)
 Preparing to unpack .../hunspell-no_1%3a25.2.3-1_all.deb ...
 Unpacking hunspell-no (1:25.2.3-1) ...
 Setting up hunspell-no (1:25.2.3-1) ...
