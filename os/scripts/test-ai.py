@@ -524,6 +524,8 @@ check(all(lb[c].startswith(local.SYSTEM_PROMPT) for c in lb), 'language: the res
 check([x[0] for x in ask.LANGUAGES] == ['en', 'nb', 'yue'] and all(x[0] in local.LANGUAGES for x in ask.LANGUAGES),
       'language: English, Norsk and Cantonese in the window, each known to the local service')
 check(ask.language('') == ask.language('zz') == ask.LANGUAGES[0], 'language: an old chat without one is English')
+check(ask.input_max_height(300) == ask.INPUT_MIN_MAX and ask.input_max_height(1000) == 400,
+      'composer: the message field grows to 40% of the window height, never under the minimum')
 # the loader never breaks the window
 junk = os.path.join(tmp, 'junk.json')
 check(ask.load_templates(os.path.join(tmp, 'missing.json')) == [], 'templates: a missing file gives no chips')

@@ -534,6 +534,12 @@ def language(code):
 
 FIELD_TYPES = ('text', 'number', 'choice', 'checks', 'check')
 GROUPS = (('computer', 'Computer'), ('everyday', 'Everyday'))
+INPUT_MIN_MAX = 180          # the message field scrolls past 40% of the window height, never below this (11 Dec)
+
+
+def input_max_height(window_height):
+    """How tall the message field may grow before it scrolls, for a window this tall."""
+    return max(INPUT_MIN_MAX, int(window_height * 0.4))
 
 
 def _field(f):
@@ -1755,19 +1761,28 @@ def main(open_target=None):
             self.tpl_row = self.build_template_chips()
             self.rawnote = label('Unredacted: the next message is sent exactly as typed, nothing is hidden.',
                                  ['error', 'caption'], visible=False)
-            box = Gtk.Box(spacing=6, css_classes=['tind-composer'])
+            # the text field has the composer's full width; the buttons sit on a row under it (11 Dec, Morten: the
+            # buttons beside the field left it a third of the row). A click anywhere else in the box puts the cursor
+            # in the field, and the field grows to 40% of the window height before it scrolls.
+            box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, css_classes=['tind-composer'])
             add = Gtk.MenuButton(icon_name='list-add-symbolic', tooltip_text='Attach system data or files',
-                                 valign=Gtk.Align.END, css_classes=['flat', 'circular'])
+                                 valign=Gtk.Align.CENTER, css_classes=['flat', 'circular'])
             add.set_popover(self.build_attach_popover())
             self.input = Gtk.TextView(wrap_mode=Gtk.WrapMode.WORD_CHAR, top_margin=8, bottom_margin=8,
                                       left_margin=6, right_margin=6, hexpand=True, accepts_tab=False)
             keys = Gtk.EventControllerKey()
             keys.connect('key-pressed', self.on_input_key)
             self.input.add_controller(keys)
-            isw = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER, propagate_natural_height=True,
-                                     max_content_height=180, hexpand=True)
+            self.isw = isw = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER, propagate_natural_height=True,
+                                                max_content_height=INPUT_MIN_MAX, hexpand=True)
             isw.set_child(self.input)
-            self.lbtn = Gtk.MenuButton(valign=Gtk.Align.END, css_classes=['flat'],
+            for prop in ('notify::default-height', 'notify::maximized', 'notify::fullscreened'):
+                self.connect(prop, lambda *_: GLib.idle_add(self.fit_input_height))
+            GLib.idle_add(self.fit_input_height)
+            click = Gtk.GestureClick()
+            click.connect('released', self.on_composer_click)
+            box.add_controller(click)
+            self.lbtn = Gtk.MenuButton(valign=Gtk.Align.CENTER, css_classes=['flat'],
                                        tooltip_text='Answer language for this chat')
             if hasattr(self.lbtn, 'set_always_show_arrow'):     # GTK 4.4+
                 self.lbtn.set_always_show_arrow(True)
@@ -1779,7 +1794,7 @@ def main(open_target=None):
             lbox.append(self.llabel)
             self.lbtn.set_child(lbox)
             self.lbtn.set_popover(self.build_language_popover())
-            self.rbtn = Gtk.MenuButton(valign=Gtk.Align.END, css_classes=['flat'], visible=False,
+            self.rbtn = Gtk.MenuButton(valign=Gtk.Align.CENTER, css_classes=['flat'], visible=False,
                                        tooltip_text='How long the model thinks before it answers (this chat)')
             if hasattr(self.rbtn, 'set_always_show_arrow'):     # GTK 4.4+
                 self.rbtn.set_always_show_arrow(True)
@@ -1790,20 +1805,37 @@ def main(open_target=None):
             self.rlabel = Gtk.Label(label='Auto')
             rbox.append(self.rlabel)
             self.rbtn.set_child(rbox)
-            self.rawbtn = Gtk.ToggleButton(label='Unredacted', valign=Gtk.Align.END, css_classes=['flat'],
+            self.rawbtn = Gtk.ToggleButton(label='Unredacted', valign=Gtk.Align.CENTER, css_classes=['flat'],
                                            tooltip_text='Send the next message exactly as typed (nothing hidden)')
             self.rawbtn.connect('toggled', lambda b: self.rawnote.set_visible(b.get_active()))
-            self.sendbtn = Gtk.Button(icon_name='go-up-symbolic', valign=Gtk.Align.END, tooltip_text='Send (Enter)',
+            self.sendbtn = Gtk.Button(icon_name='go-up-symbolic', valign=Gtk.Align.CENTER, tooltip_text='Send (Enter)',
                                       css_classes=['suggested-action', 'circular'])
             self.sendbtn.connect('clicked', lambda *_: self.on_send())
-            for w in (add, isw, self.lbtn, self.rbtn, self.rawbtn, self.sendbtn):
-                box.append(w)
+            row = Gtk.Box(spacing=6)
+            for w in (add, self.lbtn, self.rbtn, self.rawbtn, Gtk.Box(hexpand=True), self.sendbtn):
+                row.append(w)
+            box.append(isw)
+            box.append(row)
             for w in (self.tpl_row, self.chips, self.rawnote, box):
                 outer.append(w)
             hint = label('Enter sends, Shift+Enter adds a line. Attaching system data shows you the text first.',
                          ['dim-label', 'caption'])
             outer.append(hint)
             return Adw.Clamp(maximum_size=812, child=outer)
+
+        def fit_input_height(self):
+            h = self.get_height() or self.get_default_size()[1]
+            if h > 0:
+                self.isw.set_max_content_height(input_max_height(h))
+            return False
+
+        def on_composer_click(self, gesture, _n, _x, _y):
+            # a click in the composer that no button or the field itself took: put the cursor at the end of the text
+            if self.input.has_focus():
+                return
+            buf = self.input.get_buffer()
+            buf.place_cursor(buf.get_end_iter())
+            self.input.grab_focus()
 
         # ---- task templates (static text, no model call) ---------------------------------------------------------
         def build_template_chips(self):
