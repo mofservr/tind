@@ -185,7 +185,7 @@ def ss_call(conn, sender, path, iface, method, params, inv):
 def login_call(conn, sender, path, iface, method, params, inv):
     if method == 'CanSuspend':
         blocked = any(f & 4 for _, _, f in locks())
-        inv.return_value(GLib.Variant('(s)', ('challenge' if blocked else 'yes',)))
+        inv.return_value(GLib.Variant('(s)', ('challenge' if blocked else state().get('can', 'yes'),)))
     elif method == 'CanHibernate':
         inv.return_value(GLib.Variant('(s)', ('no',)))
     elif method == 'GetUser':
@@ -364,6 +364,18 @@ def part2(py, work):
         p = ts('--dry-run')
         check('e2e --dry-run', 'would close: Steam' in p.stdout and len(json.load(open(state))['locks']) == 1 and lines() == [],
               p.stdout + p.stderr)
+        # 4b. logind answers "challenge" although no lock is left (a caller outside the session, seen in CI):
+        #     after Steam's lock is gone, Suspend is tried anyway and logind's answer decides
+        open(calls, 'w').close()
+        if os.path.exists(os.path.join(marks, 'steam')):
+            os.remove(os.path.join(marks, 'steam'))
+        set_state(locks=[STEAM], idle_ms=0, can='challenge')
+        t0 = time.monotonic()
+        p = ts()
+        check('e2e CanSuspend says challenge: suspend tried anyway', p.returncode == 0 and lines() == ['Suspend']
+              and time.monotonic() - t0 < 20 and os.path.exists(os.path.join(marks, 'steam')), (lines(), p.stderr))
+        set_state(locks=[STEAM], idle_ms=0)
+        open(calls, 'w').close()
         # 5. the button follows power-button-action (suspend here)
         p = ts('--button')
         check('e2e --button suspends past Steam', lines() == ['Suspend'] and os.path.exists(os.path.join(marks, 'steam')),

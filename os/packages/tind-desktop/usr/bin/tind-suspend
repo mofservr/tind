@@ -326,16 +326,23 @@ class Guard:
         return plan(self.s.locks(), self.entries, running, mask)
 
     def close_and_wait(self, close):
-        """Close the apps, wait for sleep to be allowed. Returns True when CanSuspend says yes."""
+        """Close the apps and wait until GNOME holds no sleep lock any more. Returns True when it is time to
+        ask logind to suspend. logind may still answer "challenge" for a process outside the login session
+        (seen in CI from a service), so CanSuspend gets a few seconds to say yes and then logind's own
+        answer to Suspend decides."""
         for e in close:
             log('closing %s so the computer can sleep' % e.name)
             run_cmd(e.close)
         deadline = time.monotonic() + WAIT_LOCKS
+        clear_since = None
         while time.monotonic() < deadline:
             time.sleep(1)
-            # Their sleep locks gone and logind agrees. A leftover screen-blank lock does not stop a suspend.
-            still = [l for l in self.s.locks() if l[2] & FLAG_SUSPEND and any(e.matches(l[0], l[1]) for e in close)]
-            if not still and self.s.can('Suspend') == 'yes':
+            # No GNOME sleep lock left (a leftover screen-blank lock does not stop a suspend).
+            if [l for l in self.s.locks() if l[2] & FLAG_SUSPEND]:
+                clear_since = None
+                continue
+            clear_since = clear_since or time.monotonic()
+            if self.s.can('Suspend') == 'yes' or time.monotonic() - clear_since >= 5:
                 return True
         log('sleep still blocked after %d s (%s; logind says %s); not suspending' % (
             WAIT_LOCKS, '; '.join(describe(l, self.entries) for l in self.s.locks() if l[2] & BLOCKING) or 'no GNOME lock',
