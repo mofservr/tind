@@ -2,28 +2,22 @@
 /usr/share/OVMF/OVMF_CODE_4M.secboot.fd
 /usr/share/OVMF/OVMF_VARS_4M.ms.fd
 KVM: yes
-total 6580
--rw-r--r-- 1 runner runner   7006 Dec  4 13:32 secboot-s01.png
--rw-r--r-- 1 runner runner   3153 Dec  4 13:32 secboot-s02.png
--rw-r--r-- 1 runner runner 845511 Dec  4 13:33 secboot-s03.png
--rw-r--r-- 1 runner runner 845511 Dec  4 13:33 secboot-s04.png
--rw-r--r-- 1 runner runner 846745 Dec  4 13:34 secboot-s05.png
--rw-r--r-- 1 runner runner 826047 Dec  4 13:34 secboot-s06.png
--rw-r--r-- 1 runner runner 825558 Dec  4 13:35 secboot-s07.png
--rw-r--r-- 1 runner runner 825558 Dec  4 13:35 secboot-s08.png
--rw-r--r-- 1 runner runner 825192 Dec  4 13:36 secboot-s09.png
--rw-r--r-- 1 runner runner 825192 Dec  4 13:36 secboot-s10.png
--rw-r--r-- 1 runner runner    119 Dec  4 13:32 secureboot-boot.log
--rw-r--r-- 1 runner runner   3286 Dec  4 13:32 secureboot-inspect.log
--rw-r----- 1 runner runner  34652 Dec  4 13:34 serial-secboot.log
-Dec 04 14:33:10 tind gnome-shell[1757]: Using public X11 display :0, (using :1 for managed services)
-Dec 04 14:33:10 tind gnome-shell[1757]: Using Wayland display name 'wayland-0'
-Dec 04 14:33:10 tind gnome-shell[1757]: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW cursor
-Dec 04 14:33:11 tind gnome-shell[1757]: Unset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.
-Dec 04 14:33:13 tind gnome-shell[1757]: Will monitor session 1
-Dec 04 14:33:13 tind gnome-shell[1757]: Error looking up permission: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for geolocation
-Dec 04 14:33:15 tind gnome-shell[1757]: GNOME Shell started at Fri Dec 04 2026 14:33:11 GMT+0100 (Central European Standard Time)
-Dec 04 14:33:15 tind gnome-shell[1757]: Registering session with GDM
+total 3840
+-rw-r--r-- 1 runner runner   7006 Dec 12 23:07 secboot-s01.png
+-rw-r--r-- 1 runner runner   3153 Dec 12 23:08 secboot-s02.png
+-rw-r--r-- 1 runner runner   8720 Dec 12 23:08 secboot-s03.png
+-rw-r--r-- 1 runner runner 545109 Dec 12 23:09 secboot-s04.png
+-rw-r--r-- 1 runner runner 545675 Dec 12 23:09 secboot-s05.png
+-rw-r--r-- 1 runner runner 550938 Dec 12 23:10 secboot-s06.png
+-rw-r--r-- 1 runner runner 550498 Dec 12 23:10 secboot-s07.png
+-rw-r--r-- 1 runner runner 550491 Dec 12 23:11 secboot-s08.png
+-rw-r--r-- 1 runner runner 549928 Dec 12 23:11 secboot-s09.png
+-rw-r--r-- 1 runner runner 550089 Dec 12 23:12 secboot-s10.png
+-rw-r--r-- 1 runner runner    119 Dec 12 23:07 secureboot-boot.log
+-rw-r--r-- 1 runner runner   3286 Dec 12 23:07 secureboot-inspect.log
+-rw-r----- 1 runner runner  35196 Dec 12 23:10 serial-secboot.log
+Dec 13 00:08:46 tind gnome-shell[1726]: GNOME Shell started at Sun Dec 13 2026 00:08:38 GMT+0100 (Central European Standard Time)
+Dec 13 00:08:46 tind gnome-shell[1726]: Registering session with GDM
 
 ##### daily machine checks
 DAILY failed-units ok
@@ -43,6 +37,12 @@ wired-profiles: ok: every saved wired profile matches a card here (wired cards: 
 DAILY wired-profiles ok
 caffeine: package not known, unit enabled, stamp yes
 DAILY no-caffeine ok
+sleep-guard: global enabled, user service active, power key 'XF86PowerOff', power-static @as []
+sleep-guard check: Sleep allowed by logind: challenge
+sleep-guard check: Sleep guard: on
+sleep-guard check: No app holds a lock.
+sleep-guard check: Automatic suspend: after 15 min
+DAILY sleep-guard ok
 DAILY info autostart-update-entries: none
 INFO vulkan-nvidia-icd: tind diversions=1 nvidia icd files=/usr/share/vulkan/icd.d/nvidia_icd.json.tind-no-nvidia  vulkaninfo loader errors=0
 =====TIND-SELFTEST-END=====
