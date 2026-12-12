@@ -1,7 +1,3 @@
-ls: cannot access '/usr/share/calamares/branding/tind': No such file or directory
-
-##### installer launcher
-ls: cannot access '/usr/share/applications/tind-install.desktop': No such file or directory
 grep: /usr/share/applications/tind-install.desktop: No such file or directory
 -- original:
 grep: /usr/share/applications/calamares-install-debian.desktop: No such file or directory
@@ -10,8 +6,8 @@ grep: /usr/share/applications/calamares-install-debian.desktop: No such file or 
 ai.optin	     developer.optin	  gaming.optin	      security.optin
 communication.optin  entertainment.optin  hardware.optin
 creative.optin	     feeds.optin	  productivity.optin
--rwxr-xr-x 1 root root 6106 Dec  4 13:53 /usr/bin/tind-optins
--rwxr-xr-x 1 root root 2551 Dec  4 13:53 /usr/lib/tind/optin-install
+-rwxr-xr-x 1 root root 6106 Dec 12 23:32 /usr/bin/tind-optins
+-rwxr-xr-x 1 root root 2551 Dec 12 23:32 /usr/lib/tind/optin-install
 -- tind-optins --list (what Tind Apps shows as installed):
 
 ai               [missing]  AI assistant (0/1 installed)
@@ -82,7 +78,7 @@ overrideServerUrl=https://lagrr.servr.no
 tind
 bgrt ceratopsian debian-theme details emerald fade-in futureprototype glow homeworld joy lines moonlight script softwaves solar spacefun spinfinity spinner text tind tribar 
 default.plymouth: /usr/share/plymouth/themes/default.plymouth
-cmdline: BOOT_IMAGE=/boot/vmlinuz-6.12.118+deb13-amd64 root=UUID=0f9dbdfa-c7e6-4809-b258-cd7fa705d772 ro quiet splash resume=UUID=f8bbf678-03fd-44c0-88ae-3f4d74eb26e9
+cmdline: BOOT_IMAGE=/boot/vmlinuz-6.12.121+deb13-amd64 root=UUID=70b157fb-0620-43ad-86d9-5889535e0bf4 ro quiet splash resume=UUID=f752aa65-6199-4f0b-b7a9-5d513e2448a3
 
 ##### grub defaults
 90-tind.cfg
@@ -140,7 +136,7 @@ The following NEW packages will be installed:
 Need to get 3,812 kB of archives.
 After this operation, 6,112 kB of additional disk space will be used.
 Get:1 http://deb.debian.org/debian trixie/main amd64 hunspell-no all 1:25.2.3-1 [3,812 kB]
-Fetched 3,812 kB in 0s (12.2 MB/s)
+Fetched 3,812 kB in 0s (109 MB/s)
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading
 Removing myspell-nb (2.2-4) ...
 Removing myspell-nn (2.2-4) ...
@@ -188,7 +184,7 @@ no NVIDIA GPU
 	deviceName         = llvmpipe (LLVM 19.1.7, 256 bits)
 	driverName         = llvmpipe
 vm.max_map_count=1048576
-nvidia-current/550.163.01, 6.12.118+deb13-amd64, x86_64: installed
+nvidia-current/550.163.01, 6.12.121+deb13-amd64, x86_64: installed
 550.163.01
 nvidia-current-drm.ko.xz
 nvidia-current.ko.xz
@@ -218,18 +214,18 @@ NTPSynchronized=yes
 enabled
 static
 inactive
--rw-r--r-- 1 root root 0 Dec  4 14:55 /var/lib/tind/apt-refreshed
+-rw-r--r-- 1 root root 0 Dec 13 00:32 /var/lib/tind/apt-refreshed
 52
 APT::Periodic::Update-Package-Lists "1";
 APT::Periodic::Unattended-Upgrade "1";
 APT::Periodic::AutocleanInterval "7";
 enabled
 enabled
+Status: 	Starting
+Status: 	Loading cache
 Percentage:	100
 Status: 	Querying
 Status: 	Loading cache
-Percentage:	10
-Percentage:	100
 Status: 	Finished
 Results:
 There are no updates available at this time.
@@ -240,12 +236,12 @@ lsm: lockdown,capability,landlock,yama,apparmor,tomoyo,bpf,ipe,ima,evm
 Y
 ● apparmor.service - Load AppArmor profiles
      Loaded: loaded (/usr/lib/systemd/system/apparmor.service; enabled; preset: enabled)
-     Active: active (exited) since Fri 2026-12-04 15:05:22 CET; 1min 42s ago
- Invocation: 06c040b981814b86b559907c60cdbf1d
+     Active: active (exited) since Sun 2026-12-13 00:42:28 CET; 1min 37s ago
+ Invocation: 76fc2cbcda7643e998762e6cbbd3d9d6
        Docs: man:apparmor(7)
              https://gitlab.com/apparmor/apparmor/wikis/home/
-    Process: 561 ExecStart=/lib/apparmor/apparmor.systemd reload (code=exited, status=0/SUCCESS)
-   Main PID: 561 (code=exited, status=0/SUCCESS)
+    Process: 587 ExecStart=/lib/apparmor/apparmor.systemd reload (code=exited, status=0/SUCCESS)
+   Main PID: 587 (code=exited, status=0/SUCCESS)
 apparmor module is loaded.
 142 profiles are loaded.
 20 profiles are in enforce mode.
@@ -262,12 +258,12 @@ tcp 127.0.0.1:631
 tcp 127.0.0.53%lo:53
 tcp 127.0.0.54:53
 tcp [::1]:631
-udp 0.0.0.0:41635
 udp 0.0.0.0:5353
+udp 0.0.0.0:59445
 udp 127.0.0.53%lo:53
 udp 127.0.0.54:53
+udp [::]:42913
 udp [::]:5353
-udp [::]:58158
 
 ##### hardware basics
 active
@@ -284,7 +280,7 @@ intel-microcode 3.20260925.1~deb13u1 ii
 microcode	: 0xffffffff
 Report written to: /tmp/tind-report-test.txt
 Attach that file when you ask for help.
-706 /tmp/tind-report-test.txt
+715 /tmp/tind-report-test.txt
 18
 tind.sources
 proton in the base image (expected: none, it is the Security box): 
@@ -313,8 +309,8 @@ Name=Thunderbird | thunderbird | thunderbird.desktop
 Name=Tind Apps | tind-optins | tind-optins.desktop
 
 ##### largest installed packages
-310255	thunderbird
-301524	firefox-esr
+309662	thunderbird
+300995	firefox-esr
 187357	papirus-icon-theme
 186162	libqt6webenginecore6
 143940	firmware-netronome
@@ -322,7 +318,7 @@ Name=Tind Apps | tind-optins | tind-optins.desktop
 129266	libreoffice-core
 126696	libllvm19
 114123	firmware-iwlwifi
-108957	linux-image-6.12.118+deb13-amd64
+109159	linux-image-6.12.121+deb13-amd64
 97481	libwebkit2gtk-4.1-0
 97239	firmware-atheros
 91908	firmware-amd-graphics
@@ -332,7 +328,7 @@ Name=Tind Apps | tind-optins | tind-optins.desktop
 71212	nvidia-kernel-dkms
 68460	gcc-14-x86-64-linux-gnu
 64591	firmware-nvidia-graphics
-61590	linux-headers-6.12.118+deb13-common
+61736	linux-headers-6.12.121+deb13-common
 60869	firmware-nvidia-tesla-535-gsp
 60698	firmware-nvidia-gsp
 60463	firmware-marvell-prestera
@@ -341,31 +337,29 @@ Name=Tind Apps | tind-optins | tind-optins.desktop
 installed packages: 1615
 
 ##### journal errors (this boot)
-Dec 04 15:05:23 tindtest gdm-autologin][915]: gkr-pam: couldn't unlock the login keyring.
-Dec 04 15:05:23 tindtest systemd[924]: Failed to start app-gnome-gnome\x2dkeyring\x2dpkcs11-1181.scope - Application launched by gnome-session-binary.
-Dec 04 15:05:23 tindtest systemd[924]: Failed to start app-gnome-xdg\x2duser\x2ddirs-1197.scope - Application launched by gnome-session-binary.
-Dec 04 15:05:25 tindtest systemd[924]: Failed to start app-gnome-tind\x2dextras\x2dnotify-1340.scope - Application launched by gnome-session-binary.
+Dec 13 00:42:29 tindtest gdm-autologin][940]: gkr-pam: couldn't unlock the login keyring.
+Dec 13 00:42:29 tindtest systemd[949]: Failed to start app-gnome-gnome\x2dkeyring\x2dpkcs11-1097.scope - Application launched by gnome-session-binary.
 
 ##### gnome-shell journal
-Dec 04 15:05:23 tindtest gnome-shell[1198]: Running GNOME Shell (using mutter 48.7) as a Wayland display server
-Dec 04 15:05:24 tindtest gnome-shell[1198]: Enabling experimental feature 'scale-monitor-framebuffer'
-Dec 04 15:05:24 tindtest gnome-shell[1198]: Enabling experimental feature 'xwayland-native-scaling'
-Dec 04 15:05:24 tindtest gnome-shell[1198]: Thread 'KMS thread' will be using high priority scheduling
-Dec 04 15:05:24 tindtest gnome-shell[1198]: pci id for fd 12: 1234:1111, driver (null)
-Dec 04 15:05:24 tindtest gnome-shell[1198]: pci id for fd 13: 1234:1111, driver (null)
-Dec 04 15:05:24 tindtest gnome-shell[1198]: kmsro: driver missing
-Dec 04 15:05:24 tindtest gnome-shell[1198]: Added device '/dev/dri/card0' (bochs-drm) using atomic mode setting.
-Dec 04 15:05:24 tindtest gnome-shell[1198]: Failed to initialize accelerated iGPU/dGPU framebuffer sharing: Not hardware accelerated
-Dec 04 15:05:24 tindtest gnome-shell[1198]: Created gbm renderer for '/dev/dri/card0'
-Dec 04 15:05:24 tindtest gnome-shell[1198]: Boot VGA GPU /dev/dri/card0 selected as primary
-Dec 04 15:05:24 tindtest gnome-shell[1198]: Using public X11 display :0, (using :1 for managed services)
-Dec 04 15:05:24 tindtest gnome-shell[1198]: Using Wayland display name 'wayland-0'
-Dec 04 15:05:24 tindtest gnome-shell[1198]: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW cursor
-Dec 04 15:05:24 tindtest gnome-shell[1198]: Unset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.
-Dec 04 15:05:25 tindtest gnome-shell[1198]: Will monitor session 1
-Dec 04 15:05:25 tindtest gnome-shell[1198]: Error looking up permission: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for geolocation
-Dec 04 15:05:28 tindtest gnome-shell[1198]: GNOME Shell started at Fri Dec 04 2026 15:05:25 GMT+0100 (Central European Standard Time)
-Dec 04 15:05:28 tindtest gnome-shell[1198]: Registering session with GDM
+Dec 13 00:42:30 tindtest gnome-shell[1113]: Running GNOME Shell (using mutter 48.7) as a Wayland display server
+Dec 13 00:42:30 tindtest gnome-shell[1113]: Enabling experimental feature 'scale-monitor-framebuffer'
+Dec 13 00:42:30 tindtest gnome-shell[1113]: Enabling experimental feature 'xwayland-native-scaling'
+Dec 13 00:42:30 tindtest gnome-shell[1113]: Thread 'KMS thread' will be using high priority scheduling
+Dec 13 00:42:30 tindtest gnome-shell[1113]: pci id for fd 12: 1234:1111, driver (null)
+Dec 13 00:42:30 tindtest gnome-shell[1113]: pci id for fd 13: 1234:1111, driver (null)
+Dec 13 00:42:30 tindtest gnome-shell[1113]: kmsro: driver missing
+Dec 13 00:42:30 tindtest gnome-shell[1113]: Added device '/dev/dri/card0' (bochs-drm) using atomic mode setting.
+Dec 13 00:42:30 tindtest gnome-shell[1113]: Failed to initialize accelerated iGPU/dGPU framebuffer sharing: Not hardware accelerated
+Dec 13 00:42:30 tindtest gnome-shell[1113]: Created gbm renderer for '/dev/dri/card0'
+Dec 13 00:42:30 tindtest gnome-shell[1113]: Boot VGA GPU /dev/dri/card0 selected as primary
+Dec 13 00:42:30 tindtest gnome-shell[1113]: Using public X11 display :0, (using :1 for managed services)
+Dec 13 00:42:30 tindtest gnome-shell[1113]: Using Wayland display name 'wayland-0'
+Dec 13 00:42:30 tindtest gnome-shell[1113]: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW cursor
+Dec 13 00:42:30 tindtest gnome-shell[1113]: Unset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.
+Dec 13 00:42:31 tindtest gnome-shell[1113]: Will monitor session 1
+Dec 13 00:42:31 tindtest gnome-shell[1113]: Error looking up permission: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for geolocation
+Dec 13 00:42:32 tindtest gnome-shell[1113]: GNOME Shell started at Sun Dec 13 2026 00:42:30 GMT+0100 (Central European Standard Time)
+Dec 13 00:42:32 tindtest gnome-shell[1113]: Registering session with GDM
 
 ##### daily machine checks
 DAILY failed-units ok
@@ -382,19 +376,25 @@ DAILY debian-non-free ok
 uplink-dns: enp2s0: 10.0.2.3
 DAILY uplink-dns ok
 wired-profiles: ok: every saved wired profile matches a card here (wired cards: enp2s0)
-wired-profiles: moved earlier: 2026-12-04 15:05 'Wired connection 1' moved from enp1s0 to enp2s0 (now tied to the card's MAC address)
+wired-profiles: moved earlier: 2026-12-13 00:42 'Wired connection 1' moved from enp1s0 to enp2s0 (now tied to the card's MAC address)
 DAILY wired-profiles ok
 caffeine: package not known, unit enabled, stamp yes
 DAILY no-caffeine ok
+sleep-guard: global enabled, user service active, power key 'XF86PowerOff', power-static @as []
+sleep-guard check: Sleep allowed by logind: challenge
+sleep-guard check: Sleep guard: on
+sleep-guard check: No app holds a lock.
+sleep-guard check: Automatic suspend: after 15 min
+DAILY sleep-guard ok
 DAILY info autostart-update-entries: none
 INFO vulkan-nvidia-icd: tind diversions=1 nvidia icd files=/usr/share/vulkan/icd.d/nvidia_icd.json.tind-no-nvidia  vulkaninfo loader errors=0
 
 ##### wired profile rename test
-[32mWired connection 1[0m:[32m3d7f1900-dd64-3324-aaac-7c022bfd76ea[0m:[32m802-3-ethernet[0m:[32menp2s0[0m:[32m/etc/NetworkManager/system-connections/Wired connection 1.nmconnection[0m
-[32;2mlo[0m:[32;2mbbbeba8e-ee32-49d3-9ea0-ba5df3ceeb2f[0m:[32;2mloopback[0m:[32;2mlo[0m:[32;2m/run/NetworkManager/system-connections/lo.nmconnection[0m
-Wired connection 2:9abdea37-c511-3721-9b30-462733f3fe3e:802-3-ethernet::/run/NetworkManager/system-connections/Wired connection 2.nmconnection
-saved profile 3d7f1900-dd64-3324-aaac-7c022bfd76ea was on enp1s0, active now on: enp2s0
-Dec 04 15:05:23 tindtest tind-wired-profiles[1156]: moved 'Wired connection 1' from enp1s0 to enp2s0: the card got a new name; the settings are now tied to its MAC address
-2026-12-04 15:05 'Wired connection 1' moved from enp1s0 to enp2s0 (now tied to the card's MAC address)
+[32mWired connection 1[0m:[32m7d045466-5a56-3691-91fb-da4e308e4fe8[0m:[32m802-3-ethernet[0m:[32menp2s0[0m:[32m/etc/NetworkManager/system-connections/Wired connection 1.nmconnection[0m
+[32;2mlo[0m:[32;2mf7282b83-307a-4ddc-a297-935f93cfb103[0m:[32;2mloopback[0m:[32;2mlo[0m:[32;2m/run/NetworkManager/system-connections/lo.nmconnection[0m
+Wired connection 2:5801abea-1c56-3722-a045-5740474da501:802-3-ethernet::/run/NetworkManager/system-connections/Wired connection 2.nmconnection
+saved profile 7d045466-5a56-3691-91fb-da4e308e4fe8 was on enp1s0, active now on: enp2s0
+Dec 13 00:42:30 tindtest tind-wired-profiles[1237]: moved 'Wired connection 1' from enp1s0 to enp2s0: the card got a new name; the settings are now tied to its MAC address
+2026-12-13 00:42 'Wired connection 1' moved from enp1s0 to enp2s0 (now tied to the card's MAC address)
 RENAME-TEST ok enp1s0 -> enp2s0, saved settings moved and active
 =====TIND-SELFTEST-END=====

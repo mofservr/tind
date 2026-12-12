@@ -8,4 +8,5 @@ DAILY debian-non-free ok
 DAILY uplink-dns ok
 DAILY wired-profiles ok
 DAILY no-caffeine ok
+DAILY sleep-guard ok
 DAILY info autostart-update-entries: none
