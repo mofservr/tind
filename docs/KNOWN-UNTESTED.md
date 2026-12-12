@@ -64,6 +64,12 @@ installer setup, boot fixes, the NVIDIA setup and the update channels.
   nothing else is removed with it), and it leaves the default extension list. Checked with faked commands and on a fresh
   install in the build's virtual machine, not yet on an upgraded real machine. Claude Desktop on Linux can also block
   suspend while a chat is linked to the computer; that is the app's own bug, not Tind's.
+- **The sleep guard** (12 Dec, `tind-suspend`): when the automatic-suspend timer runs out or the power button is
+  pressed and only Steam's stuck video lock or Claude Desktop's lock is in the way, Tind closes those apps, suspends,
+  and starts them again after waking. Any other lock wins, as in stock GNOME. See `docs/SLEEP-GUARD.md`. Checked with
+  fake GNOME and logind services in the build and in the build's virtual machine (the service runs, the check reads
+  the real session). Not yet run on a real machine: the timer and the power button (now a Tind shortcut, also on the
+  lock screen), Steam closing and coming back, Claude Desktop coming back, and a user's own shortcut list.
 - **32-bit and ARM machines**: not supported.
 
 When a friend with one of these setups reports that it works, the line moves up to "tested".

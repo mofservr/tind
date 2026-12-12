@@ -1,0 +1,579 @@
+#!/usr/bin/python3
+"""tind-suspend: let the computer sleep when an app's lock is the only thing in the way.
+
+Some apps keep a lock that stops GNOME from suspending long after they need it: Steam after its store has
+played a video, Claude Desktop whenever it runs (seen on Tind, 16 Nov 2026). GNOME then skips the
+automatic-suspend timer and the power button does not suspend either. Tind closes those apps first, waits
+for their locks to go, suspends, and starts them again after waking (only the ones it closed).
+
+The apps it may close are listed in /etc/tind/sleep-guard.conf (and ~/.config/tind/sleep-guard.conf).
+Any other lock that blocks sleep wins: then Tind closes nothing, the same as stock GNOME.
+
+    tind-suspend              close the listed apps if their locks block sleep, then suspend
+    tind-suspend --check      show what blocks sleep right now (changes nothing)
+    tind-suspend --dry-run    show what it would close, change nothing
+    tind-suspend --button     the power button (Tind binds it here): follows Settings > Power
+    tind-suspend --watch      the background service (tind-sleep-guard.service): the automatic-suspend timer
+"""
+import configparser
+import fcntl
+import os
+import shlex
+import subprocess
+import sys
+import time
+
+SYSTEM_CONF = os.environ.get('TIND_SLEEP_GUARD_SYSTEM_CONF', '/etc/tind/sleep-guard.conf')   # env: tests only
+FLAG_LOGOUT, FLAG_SWITCH, FLAG_SUSPEND, FLAG_IDLE = 1, 2, 4, 8
+BLOCKING = FLAG_SUSPEND | FLAG_IDLE
+WINDOW_LOCK = ('mutter', 'idle-inhibit')     # a Wayland window's screen-blank lock; GNOME does not say whose
+WAIT_LOCKS = 30           # seconds to wait for the locks to go after closing the apps
+POLL = 30                 # seconds between checks in --watch while a listed lock is present
+POLL_QUIET = 120          # seconds between checks in --watch while nothing listed holds a lock
+if os.environ.get('TIND_SLEEP_GUARD_POLL'):     # tests only
+    POLL = POLL_QUIET = int(os.environ['TIND_SLEEP_GUARD_POLL'])
+TRUTHY = {'1', 'yes', 'true', 'on'}
+
+
+# ------------------------------------------------------------------------------------------- config (pure)
+
+class Entry:
+    def __init__(self, key, sec):
+        self.key = key
+        self.name = sec.get('name', key).strip() or key
+        self.app = sec.get('app', '').strip()
+        self.reason = sec.get('reason', '').strip()
+        self.process = sec.get('process', '').strip()
+        self.busy = sec.get('busy', '').strip()
+        self.window_lock = sec.get('window_lock', 'no').strip().lower() in TRUTHY
+        self.close = sec.get('close', '').strip()
+        self.restart = sec.get('restart', '').strip()
+
+    def matches(self, app_id, reason):
+        if not self.app or not app_id:
+            return False
+        if os.path.basename(self.app.rstrip('/')) != os.path.basename(app_id.rstrip('/')):
+            return False
+        return not self.reason or self.reason == reason
+
+
+def read_config(paths=None, home=None):
+    """Return (enabled, [Entry]). The user's file adds sections and replaces same-named ones."""
+    if paths is None:
+        home = home or os.path.expanduser('~')
+        user = os.path.join(os.environ.get('XDG_CONFIG_HOME') or os.path.join(home, '.config'),
+                            'tind', 'sleep-guard.conf')
+        paths = [SYSTEM_CONF, user]
+    cp = configparser.ConfigParser(interpolation=None, inline_comment_prefixes=None)
+    for p in paths:
+        try:
+            part = configparser.ConfigParser(interpolation=None)
+            part.read(p, encoding='utf-8')
+        except (configparser.Error, OSError, UnicodeDecodeError) as e:
+            log('ignoring %s: %s' % (p, str(e).splitlines()[0]))
+            continue
+        for s in part.sections():
+            if s != 'general' and cp.has_section(s):
+                cp.remove_section(s)
+            if not cp.has_section(s):
+                cp.add_section(s)
+            for k, v in part.items(s, raw=True):
+                cp.set(s, k, v)
+    enabled = cp.get('general', 'enabled', fallback='yes').strip().lower() in TRUTHY
+    entries = []
+    for s in cp.sections():
+        if s == 'general':
+            continue
+        e = Entry(s, cp[s])
+        if e.app and e.close and cp[s].get('enabled', 'yes').strip().lower() in TRUTHY:
+            entries.append(e)
+    return enabled, entries
+
+
+# --------------------------------------------------------------------------------------- the decision (pure)
+
+def plan(locks, entries, running, mask=BLOCKING):
+    """locks: [(app_id, reason, flags)]; running(pattern) -> bool. mask: the lock flags that matter, BLOCKING for
+    the automatic-suspend timer (a screen-blank lock stops it too), FLAG_SUSPEND for the power button and a
+    manual suspend (in stock GNOME only sleep locks stop those).
+
+    Returns (close, blockers, held): the entries to close, the locks that matter and that Tind may not close
+    (any of them means: close nothing), and entries that would be closed but are busy."""
+    close, blockers, held = [], [], []
+    window = []
+    for lock in locks:
+        app, reason, flags = lock
+        if not flags & mask:
+            continue
+        e = next((x for x in entries if x.matches(app, reason)), None)
+        if e:
+            if e not in close:
+                close.append(e)
+        elif (app, reason) == WINDOW_LOCK:
+            window.append(lock)
+        else:
+            blockers.append(lock)
+    if window:
+        # A window lock is explained only by a listed app that is known to hold one and is running, one each.
+        owners = [e for e in entries if e.window_lock and running(e.process or e.app)]
+        if len(window) > len(owners):
+            blockers.extend(window[len(owners):])
+        for e in owners[:len(window)]:
+            if e not in close:
+                close.append(e)
+    for e in list(close):
+        if e.busy and running(e.busy):
+            close.remove(e)
+            held.append(e)
+    return close, blockers, held
+
+
+def idle_wants_suspend(sleep_type, timeout, idle_s, since_resume_s, since_start_s):
+    """True when GNOME's automatic-suspend timer would have suspended by now (if no lock were in the way)."""
+    if sleep_type != 'suspend' or timeout <= 0:
+        return False
+    return min(idle_s, since_resume_s, since_start_s) >= timeout
+
+
+def describe(lock, entries):
+    app, reason, flags = lock
+    what = []
+    if flags & FLAG_SUSPEND:
+        what.append('sleep')
+    if flags & FLAG_IDLE:
+        what.append('screen blank and timer')
+    if flags & FLAG_LOGOUT:
+        what.append('log out')
+    e = next((x for x in entries if x.matches(app, reason)), None)
+    who = '%s (%s, "%s")' % (e.name, app, reason) if e else '%s, "%s"' % (app, reason)
+    if (app, reason) == WINDOW_LOCK:
+        who += ' (an app window; GNOME does not say which)'
+    return '%s blocks %s' % (who, ', '.join(what) or 'nothing (flags %d)' % flags)
+
+
+# --------------------------------------------------------------------------------------------- the system
+
+def log(msg):
+    """To stderr (a terminal, or the journal for the service); the power button's run also goes to the journal
+    through logger, so journalctl --user -t tind-suspend shows both."""
+    print(msg, file=sys.stderr, flush=True)
+    if not sys.stderr.isatty() and not os.environ.get('INVOCATION_ID'):
+        try:
+            subprocess.run(['logger', '-t', 'tind-suspend', '--', msg], timeout=5, check=False,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except (OSError, subprocess.SubprocessError):
+            pass
+
+
+def running(pattern):
+    if not pattern:
+        return False
+    try:
+        return subprocess.run(['pgrep', '-u', str(os.getuid()), '-f', '--', pattern],
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=5).returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
+class System:
+    """D-Bus access through Gio. Imported lazily, so the pure parts above run without GNOME (CI)."""
+
+    def __init__(self):
+        from gi.repository import Gio, GLib
+        self.Gio, self.GLib = Gio, GLib
+        self.session = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+        self.system = Gio.bus_get_sync(Gio.BusType.SYSTEM, None)
+        self.power = self._settings('org.gnome.settings-daemon.plugins.power')
+
+    def _settings(self, schema):
+        src = self.Gio.SettingsSchemaSource.get_default()
+        return self.Gio.Settings.new(schema) if src and src.lookup(schema, True) else None
+
+    def call(self, bus, name, path, iface, method, args=None, reply=None, timeout=5000):
+        return bus.call_sync(name, path, iface, method, args,
+                             self.GLib.VariantType.new(reply) if reply else None,
+                             self.Gio.DBusCallFlags.NONE, timeout, None).unpack()
+
+    def locks(self):
+        out = []
+        paths = self.call(self.session, 'org.gnome.SessionManager', '/org/gnome/SessionManager',
+                          'org.gnome.SessionManager', 'GetInhibitors', reply='(ao)')[0]
+        for p in paths:
+            try:
+                get = lambda m, t: self.call(self.session, 'org.gnome.SessionManager', p,
+                                             'org.gnome.SessionManager.Inhibitor', m, reply=t)[0]
+                out.append((get('GetAppId', '(s)'), get('GetReason', '(s)'), get('GetFlags', '(u)')))
+            except self.GLib.Error:
+                continue            # went away while we looked
+        return out
+
+    def logind(self, method, args=None, reply=None, timeout=5000):
+        return self.call(self.system, 'org.freedesktop.login1', '/org/freedesktop/login1',
+                         'org.freedesktop.login1.Manager', method, args, reply, timeout)
+
+    def can(self, what):
+        try:
+            return self.logind('Can' + what, reply='(s)')[0]
+        except self.GLib.Error as e:
+            return 'unknown (%s)' % e.message
+
+    def sleep_settings(self):
+        if not self.power:
+            return 'nothing', 0
+        side = 'battery' if self.on_battery() else 'ac'
+        return self.power.get_string('sleep-inactive-%s-type' % side), self.power.get_int('sleep-inactive-%s-timeout' % side)
+
+    def on_battery(self):
+        try:
+            v = self.call(self.system, 'org.freedesktop.UPower', '/org/freedesktop/UPower',
+                          'org.freedesktop.DBus.Properties', 'Get',
+                          self.GLib.Variant('(ss)', ('org.freedesktop.UPower', 'OnBattery')), '(v)')[0]
+            return bool(v)
+        except self.GLib.Error:
+            return False
+
+    def idle_seconds(self):
+        ms = self.call(self.session, 'org.gnome.Mutter.IdleMonitor', '/org/gnome/Mutter/IdleMonitor/Core',
+                       'org.gnome.Mutter.IdleMonitor', 'GetIdletime', reply='(t)')[0]
+        return ms / 1000.0
+
+    def session_active(self):
+        """Is this user's graphical session the one in front? Otherwise the timer is not ours to act on."""
+        try:
+            user = self.logind('GetUser', self.GLib.Variant('(u)', (os.getuid(),)), '(o)')[0]
+            prop = lambda path, iface, name: self.call(
+                self.system, 'org.freedesktop.login1', path, 'org.freedesktop.DBus.Properties', 'Get',
+                self.GLib.Variant('(ss)', (iface, name)), '(v)')[0]
+            display = prop(user, 'org.freedesktop.login1.User', 'Display')[1]
+            if display == '/':
+                return False
+            return bool(prop(display, 'org.freedesktop.login1.Session', 'Active'))
+        except self.GLib.Error:
+            return True
+
+    def screen_locked(self):
+        try:
+            return bool(self.call(self.session, 'org.gnome.ScreenSaver', '/org/gnome/ScreenSaver',
+                                  'org.gnome.ScreenSaver', 'GetActive', reply='(b)')[0])
+        except self.GLib.Error:
+            return False
+
+    def on_sleep(self, callback):
+        """callback(going_to_sleep: bool) on logind's PrepareForSleep."""
+        return self.system.signal_subscribe('org.freedesktop.login1', 'org.freedesktop.login1.Manager',
+                                            'PrepareForSleep', '/org/freedesktop/login1', None,
+                                            self.Gio.DBusSignalFlags.NONE,
+                                            lambda *a: callback(bool(a[5].unpack()[0])))
+
+
+def run_cmd(cmd, wait=True):
+    try:
+        args = shlex.split(cmd)
+        if wait:
+            return subprocess.run(args, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                                  stderr=subprocess.DEVNULL, timeout=20).returncode
+        return subprocess.Popen(args, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                                stderr=subprocess.DEVNULL, start_new_session=True)
+    except (OSError, ValueError, subprocess.SubprocessError) as e:
+        log('could not run "%s": %s' % (cmd, e))
+        return None
+
+
+def restart(entries):
+    """Start the apps again in their own scope, so they do not belong to this process or the service."""
+    for e in entries:
+        if not e.restart:
+            continue
+        log('starting %s again' % e.name)
+        unit = 'app-tind-restart-%s-%d' % (''.join(c if c.isalnum() else '_' for c in e.key), time.time())
+        # systemd-run --scope becomes the app; if it fails, it fails at once (no user manager): start it plainly.
+        # Finished children are reaped by subprocess on its next call.
+        p = run_cmd('systemd-run --user --scope --collect --quiet --unit=%s -- %s' % (unit, e.restart), wait=False)
+        try:
+            rc = p.wait(timeout=2) if p else 1
+        except subprocess.TimeoutExpired:
+            rc = 0
+        if rc != 0:
+            run_cmd(e.restart, wait=False)
+
+
+def single_instance():
+    """One suspend at a time (the power button pressed twice, or the button while the timer acts).
+    Returns the open lock file (keep it to hold the lock; close it to release), or None if taken."""
+    d = os.environ.get('XDG_RUNTIME_DIR') or '/tmp'
+    f = None
+    try:
+        f = open(os.path.join(d, 'tind-suspend.lock'), 'w')
+        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return f
+    except OSError:
+        if f:
+            f.close()
+        return None
+
+
+# ------------------------------------------------------------------------------------------------- actions
+
+class Guard:
+    def __init__(self, sysd):
+        self.s = sysd
+        self.enabled, self.entries = read_config()
+
+    def reload(self):
+        self.enabled, self.entries = read_config()
+
+    def current_plan(self, mask=BLOCKING):
+        return plan(self.s.locks(), self.entries, running, mask)
+
+    def close_and_wait(self, close):
+        """Close the apps, wait for sleep to be allowed. Returns True when CanSuspend says yes."""
+        for e in close:
+            log('closing %s so the computer can sleep' % e.name)
+            run_cmd(e.close)
+        deadline = time.monotonic() + WAIT_LOCKS
+        while time.monotonic() < deadline:
+            time.sleep(1)
+            # Their sleep locks gone and logind agrees. A leftover screen-blank lock does not stop a suspend.
+            still = [l for l in self.s.locks() if l[2] & FLAG_SUSPEND and any(e.matches(l[0], l[1]) for e in close)]
+            if not still and self.s.can('Suspend') == 'yes':
+                return True
+        log('sleep still blocked after %d s (%s; logind says %s); not suspending' % (
+            WAIT_LOCKS, '; '.join(describe(l, self.entries) for l in self.s.locks() if l[2] & BLOCKING) or 'no GNOME lock',
+            self.s.can('Suspend')))
+        return False
+
+    def suspend_and_restart(self, closed, interactive=False):
+        """Suspend through logind; after waking, start what was closed. Returns True if the computer slept.
+        interactive: logind may ask for a password (GNOME allows that except on the lock screen)."""
+        GLib = self.s.GLib
+        loop = GLib.MainLoop()
+        state = {'slept': False}
+
+        def sleep_cb(going):
+            if going:
+                state['slept'] = True
+            elif state['slept']:
+                GLib.timeout_add_seconds(3, loop.quit)
+
+        sub = self.s.on_sleep(sleep_cb)
+        try:
+            self.s.logind('Suspend', GLib.Variant('(b)', (interactive,)), timeout=-1 if interactive else 5000)
+        except GLib.Error as e:
+            log('suspend refused: %s' % e.message)
+            self.s.system.signal_unsubscribe(sub)
+            restart(closed)
+            return False
+        # If sleep never starts (refused later, or a delay lock holds too long), give up after a minute.
+        GLib.timeout_add_seconds(60, lambda: (loop.quit() if not state['slept'] else None) or False)
+        loop.run()
+        self.s.system.signal_unsubscribe(sub)
+        restart(closed)
+        return state['slept']
+
+    def suspend(self, dry_run=False, interactive=False):
+        """The flow behind tind-suspend and the power button: only sleep locks matter here, as in GNOME.
+        Returns 0 slept, 1 blocked."""
+        close, blockers, held = self.current_plan(FLAG_SUSPEND) if self.enabled else ([], [], [])
+        can = self.s.can('Suspend')
+        if blockers or held:
+            for l in blockers:
+                log('not closing anything: %s' % describe(l, self.entries))
+            for e in held:
+                log('not closing %s: it is busy (%s is running)' % (e.name, e.busy))
+            close = []
+        if dry_run:
+            print('would close: %s' % (', '.join(e.name for e in close) or 'nothing'))
+            print('then suspend: %s' % ('yes' if close or can == 'yes' else 'no (logind says %s)' % can))
+            return 0
+        if close:
+            if not self.close_and_wait(close):
+                restart(close)
+                return 1
+            return 0 if self.suspend_and_restart(close, interactive) else 1
+        if can == 'yes':
+            return 0 if self.suspend_and_restart([], interactive) else 1
+        log('sleep is blocked (logind says %s); run tind-suspend --check to see by what' % can)
+        return 1
+
+
+def cmd_check(short=False):
+    try:
+        s = System()
+        enabled, entries = read_config()
+        locks = s.locks()
+        can = s.can('Suspend')
+    except Exception as e:      # no desktop session (a root shell, CI): say so, never a traceback
+        print('unknown (no desktop session: %s)' % (str(e).splitlines() or [type(e).__name__])[0])
+        return 0
+    close, blockers, held = plan(locks, entries, running)
+    bclose, bblockers, bheld = plan(locks, entries, running, FLAG_SUSPEND)
+    blocking = [l for l in locks if l[2] & BLOCKING]
+    if short:
+        if not blocking:
+            print('nothing (logind: %s)' % can)
+        else:
+            ok = enabled and close and not blockers and not held
+            print('; '.join('%s "%s" (%d)' % l for l in blocking) + '; logind: %s; Tind closes: %s' % (
+                can, ', '.join(e.name for e in close) if ok else 'nothing'))
+        return 0
+    print('Sleep allowed by logind: %s' % can)
+    print('Sleep guard: %s' % ('on' if enabled else 'off (enabled = no in sleep-guard.conf)'))
+    if not locks:
+        print('No app holds a lock.')
+    for l in locks:
+        print('  ' + describe(l, entries))
+    def verdict(c, b, h):
+        if not enabled and c:
+            return 'closes nothing (the guard is off)'
+        if b:
+            return 'closes nothing: a lock not in sleep-guard.conf is in the way'
+        if h:
+            return 'closes nothing: %s is busy' % ', '.join(e.name for e in h)
+        if c:
+            return 'closes %s first, starts it again after waking' % ', '.join(e.name for e in c)
+        return 'closes nothing (nothing listed in the way)'
+    if blocking:
+        print('Automatic suspend timer: %s.' % verdict(close, blockers, held))
+        print('Power button and tind-suspend: %s.' % verdict(bclose, bblockers, bheld))
+    stype, timeout = s.sleep_settings()
+    print('Automatic suspend: %s' % ('after %d min' % (timeout // 60) if stype == 'suspend' and timeout > 0 else 'off'))
+    return 0
+
+
+def cmd_button():
+    """The power button, as GNOME's own handling (gsd-media-keys), but through the sleep guard."""
+    s = System()
+    action = s.power.get_string('power-button-action') if s.power else 'suspend'
+    try:
+        vm = subprocess.run(['systemd-detect-virt', '--vm', '--quiet'], timeout=5).returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        vm = False
+    vm = {'0': False, '1': True}.get(os.environ.get('TIND_SLEEP_GUARD_VM', ''), vm)     # env: tests only
+    if action == 'nothing':
+        return 0
+    if vm:       # GNOME powers virtual machines off on the power button
+        s.logind('PowerOff', s.GLib.Variant('(b)', (False,)))
+        return 0
+    locked = s.screen_locked()
+    if action == 'suspend':
+        if Guard(s).suspend(interactive=not locked) == 0:
+            return 0
+    elif action == 'hibernate' and s.can('Hibernate') == 'yes':
+        s.logind('Hibernate', s.GLib.Variant('(b)', (False,)))
+        return 0
+    # GNOME's fallback when the action cannot run: the power-off dialog (not on the lock screen)
+    if not locked:
+        run_cmd('gnome-session-quit --power-off', wait=False)
+    return 0
+
+
+def cmd_watch():
+    """The automatic-suspend timer, while a listed app's lock keeps GNOME's own timer from running."""
+    s = System()
+    GLib = s.GLib
+    g = Guard(s)
+    try:
+        ensure_power_key(s)
+    except Exception as e:
+        log('power key check: %s: %s' % (type(e).__name__, e))
+    start = time.monotonic()
+    st = {'resume': start, 'armed': True, 'busy': False}
+
+    def sleep_cb(going):
+        if not going:
+            st['resume'] = time.monotonic()
+
+    s.on_sleep(sleep_cb)
+    loop = GLib.MainLoop()
+
+    def tick():
+        delay = POLL_QUIET
+        try:
+            g.reload()
+            if g.enabled and not st['busy']:
+                close, blockers, held = g.current_plan()
+                if close:
+                    delay = POLL
+                stype, timeout = s.sleep_settings()
+                now = time.monotonic()
+                wants = idle_wants_suspend(stype, timeout, s.idle_seconds(), now - st['resume'], now - start)
+                if not wants:
+                    st['armed'] = True
+                elif close and not blockers and not held and st['armed'] and s.session_active():
+                    st['armed'] = False         # one try per idle stretch
+                    lockf = single_instance()
+                    if lockf is None:
+                        raise RuntimeError('another tind-suspend is running; skipping this round')
+                    st['busy'] = True
+                    log('idle for %d min with only %s in the way' % (timeout // 60, ', '.join(e.name for e in close)))
+                    try:
+                        if g.close_and_wait(close):
+                            g.suspend_and_restart(close)
+                        else:
+                            restart(close)
+                    finally:
+                        lockf.close()
+                        st['busy'] = False
+                        st['resume'] = time.monotonic()
+        except Exception as e:      # keep watching; one bad round must not stop the service
+            log('watch: %s: %s' % (type(e).__name__, e))
+        GLib.timeout_add_seconds(delay, tick)
+        return False
+
+    GLib.timeout_add_seconds(POLL, tick)
+    loop.run()
+
+
+def ensure_power_key(s):
+    """Tind binds the power button to tind-suspend (tind-branding). A user with an own shortcut list gets
+    Tind's entry added once; if they later remove it, the power button goes back to GNOME."""
+    path = '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-power/'
+    mk = s._settings('org.gnome.settings-daemon.plugins.media-keys')
+    if not mk:
+        return
+    state = os.path.join(os.environ.get('XDG_STATE_HOME') or os.path.expanduser('~/.local/state'), 'tind')
+    stamp = os.path.join(state, 'power-key-seen')
+    lst = list(mk.get_strv('custom-keybindings'))
+    try:
+        if path in lst:
+            if not os.path.exists(stamp):
+                os.makedirs(state, exist_ok=True)
+                open(stamp, 'w').close()
+            return
+        if not os.path.exists(stamp):
+            mk.set_strv('custom-keybindings', lst + [path])
+            os.makedirs(state, exist_ok=True)
+            open(stamp, 'w').close()
+            log('added the Tind power button shortcut to your own shortcut list')
+        elif not [k for k in mk.get_strv('power-static') if k]:
+            mk.reset('power-static')
+            if not [k for k in mk.get_strv('power-static') if k]:
+                mk.set_strv('power-static', ['XF86PowerOff'])
+            log('Tind power button shortcut removed: the power button is GNOME\'s again')
+    except OSError as e:
+        log('power key check: %s' % e)
+
+
+def main(argv=None):
+    a = (argv if argv is not None else sys.argv[1:])
+    if a[:1] in (['-h'], ['--help']):
+        print(__doc__.strip())
+        return 0
+    if a[:1] == ['--check']:
+        return cmd_check(short='--short' in a)
+    if a[:1] == ['--watch']:
+        return cmd_watch()
+    lock = single_instance()
+    if lock is None:
+        log('tind-suspend is already running')
+        return 1
+    if a[:1] == ['--button']:
+        return cmd_button()
+    if a and a[0] not in ('--dry-run',):
+        print('unknown option %s; see tind-suspend --help' % a[0], file=sys.stderr)
+        return 2
+    return Guard(System()).suspend(dry_run=bool(a))
+
+
+if __name__ == '__main__':
+    sys.exit(main())

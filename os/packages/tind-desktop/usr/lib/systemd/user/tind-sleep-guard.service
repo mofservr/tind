@@ -1,0 +1,14 @@
+[Unit]
+Description=Tind sleep guard: automatic suspend past Steam's and Claude Desktop's stuck locks
+Documentation=file:/etc/tind/sleep-guard.conf
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/tind-suspend --watch
+Restart=on-failure
+RestartSec=30
+Nice=10
+
+[Install]
+WantedBy=graphical-session.target
