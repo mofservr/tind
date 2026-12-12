@@ -1,4 +1,3 @@
-    cabextract:i386
   Depends: curl
     curl:i386
   Depends: fluid-soundfont-gs
@@ -320,6 +319,7 @@ ok       passwd
 ok       pciutils
 ok       pipewire-audio
 ok       pkexec
+ok       procps
 ok       python3
 ok       python3-gi
 ok       system-config-printer
