@@ -1,4 +1,3 @@
-
 ##### accent names, Mozilla accent defaults, Spotify frame override
 /usr/share/locale/en_US/LC_MESSAGES/gnome-control-center-2.0.mo: present
 /usr/lib/firefox-esr/defaults/pref/tind-accent.js: present
@@ -31,7 +30,7 @@ tind-enroll apply: no shell errors
 tind-enroll apply: temp dir removed
   persistent keepalive: every 25 seconds
 Link 3 (tind-servr): ~servr.no
-Connection 'tind-servr' (320ba3e8-91ca-451b-8c93-dee27392264d) successfully deleted.
+Connection 'tind-servr' (d242910f-b452-40f6-a8e5-03833f9ad35c) successfully deleted.
 Removed this device's private key.
 
 ##### wireguard watchdog
@@ -50,7 +49,7 @@ show.qml
 welcome.png
 
 ##### installer launcher
--rw-r--r-- 1 root root 227 Dec 12 23:32 /usr/share/applications/tind-install.desktop
+-rw-r--r-- 1 root root 227 Dec 13 22:29 /usr/share/applications/tind-install.desktop
 Name=Install Tind
 Exec=/usr/lib/tind/install-launcher
 Icon=tind-logo
@@ -62,8 +61,8 @@ NoDisplay=true
 ai.optin	     developer.optin	  gaming.optin	      security.optin
 communication.optin  entertainment.optin  hardware.optin
 creative.optin	     feeds.optin	  productivity.optin
--rwxr-xr-x 1 root root 6106 Dec 12 23:32 /usr/bin/tind-optins
--rwxr-xr-x 1 root root 2551 Dec 12 23:32 /usr/lib/tind/optin-install
+-rwxr-xr-x 1 root root 6106 Dec 13 22:29 /usr/bin/tind-optins
+-rwxr-xr-x 1 root root 2551 Dec 13 22:29 /usr/lib/tind/optin-install
 -- tind-optins --list (what Tind Apps shows as installed):
 
 ai               [missing]  AI assistant (0/1 installed)
@@ -228,7 +227,7 @@ NTPSynchronized=yes
 enabled
 static
 inactive
--rw-r--r-- 1 root root 0 Dec 13 00:08 /var/lib/tind/apt-refreshed
+-rw-r--r-- 1 root root 0 Dec 13 23:04 /var/lib/tind/apt-refreshed
 57
 APT::Periodic::Update-Package-Lists "1";
 APT::Periodic::Unattended-Upgrade "1";
@@ -251,7 +250,7 @@ Y
 ○ apparmor.service - Load AppArmor profiles
      Loaded: loaded (/usr/lib/systemd/system/apparmor.service; enabled; preset: enabled)
      Active: inactive (dead)
-  Condition: start condition unmet at Sun 2026-12-13 00:08:22 CET; 1min 54s ago
+  Condition: start condition unmet at Sun 2026-12-13 23:04:32 CET; 1min 50s ago
              └─ ConditionPathExists=!/run/live/overlay/work was not met
        Docs: man:apparmor(7)
              https://gitlab.com/apparmor/apparmor/wikis/home/
@@ -270,11 +269,11 @@ tcp 127.0.0.1:631
 tcp 127.0.0.53%lo:53
 tcp 127.0.0.54:53
 tcp [::1]:631
+udp 0.0.0.0:39153
 udp 0.0.0.0:5353
-udp 0.0.0.0:58571
 udp 127.0.0.53%lo:53
 udp 127.0.0.54:53
-udp [::]:45058
+udp [::]:36145
 udp [::]:5353
 
 ##### hardware basics
@@ -292,7 +291,7 @@ intel-microcode 3.20260925.1~deb13u1 ii
 microcode	: 0xffffffff
 Report written to: /tmp/tind-report-test.txt
 Attach that file when you ask for help.
-651 /tmp/tind-report-test.txt
+652 /tmp/tind-report-test.txt
 18
 tind.sources
 proton in the base image (expected: none, it is the Security box): 
@@ -344,32 +343,32 @@ Name=Thunderbird | thunderbird | thunderbird.desktop
 installed packages: 1645
 
 ##### journal errors (this boot)
-Dec 13 00:08:25 tind adduser[1087]: The group `powerdev' does not exist.
-Dec 13 00:08:25 tind adduser[1103]: The group `debian-tor' does not exist.
-Dec 13 00:08:31 tind gdm-autologin][1489]: gkr-pam: couldn't unlock the login keyring.
-Dec 13 00:08:32 tind systemd[1498]: Failed to start app-gnome-gnome\x2dkeyring\x2dsecrets-1713.scope - Application launched by gnome-session-binary.
-Dec 13 00:08:39 tind systemd[1498]: Failed to start app-gnome-user\x2ddirs\x2dupdate\x2dgtk-1877.scope - Application launched by gnome-session-binary.
+Dec 13 23:04:34 tind adduser[1116]: The group `powerdev' does not exist.
+Dec 13 23:04:35 tind adduser[1132]: The group `debian-tor' does not exist.
+Dec 13 23:04:39 tind gdm-autologin][1517]: gkr-pam: couldn't unlock the login keyring.
+Dec 13 23:04:40 tind systemd[1525]: Failed to start app-gnome-xdg\x2duser\x2ddirs-1755.scope - Application launched by gnome-session-binary.
+Dec 13 23:04:46 tind systemd[1525]: Failed to start app-gnome-tind\x2dlive\x2ddock-1922.scope - Application launched by gnome-session-binary.
 
 ##### gnome-shell journal
-Dec 13 00:08:33 tind gnome-shell[1726]: Running GNOME Shell (using mutter 48.7) as a Wayland display server
-Dec 13 00:08:33 tind gnome-shell[1726]: Enabling experimental feature 'scale-monitor-framebuffer'
-Dec 13 00:08:33 tind gnome-shell[1726]: Enabling experimental feature 'xwayland-native-scaling'
-Dec 13 00:08:36 tind gnome-shell[1726]: Thread 'KMS thread' will be using high priority scheduling
-Dec 13 00:08:36 tind gnome-shell[1726]: pci id for fd 15: 1234:1111, driver (null)
-Dec 13 00:08:36 tind gnome-shell[1726]: pci id for fd 12: 1234:1111, driver (null)
-Dec 13 00:08:36 tind gnome-shell[1726]: kmsro: driver missing
-Dec 13 00:08:36 tind gnome-shell[1726]: Added device '/dev/dri/card0' (bochs-drm) using atomic mode setting.
-Dec 13 00:08:36 tind gnome-shell[1726]: Failed to initialize accelerated iGPU/dGPU framebuffer sharing: Not hardware accelerated
-Dec 13 00:08:36 tind gnome-shell[1726]: Created gbm renderer for '/dev/dri/card0'
-Dec 13 00:08:36 tind gnome-shell[1726]: Boot VGA GPU /dev/dri/card0 selected as primary
-Dec 13 00:08:36 tind gnome-shell[1726]: Using public X11 display :0, (using :1 for managed services)
-Dec 13 00:08:36 tind gnome-shell[1726]: Using Wayland display name 'wayland-0'
-Dec 13 00:08:36 tind gnome-shell[1726]: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW cursor
-Dec 13 00:08:37 tind gnome-shell[1726]: Unset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.
-Dec 13 00:08:40 tind gnome-shell[1726]: Will monitor session 1
-Dec 13 00:08:41 tind gnome-shell[1726]: Error looking up permission: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for geolocation
-Dec 13 00:08:46 tind gnome-shell[1726]: GNOME Shell started at Sun Dec 13 2026 00:08:38 GMT+0100 (Central European Standard Time)
-Dec 13 00:08:46 tind gnome-shell[1726]: Registering session with GDM
+Dec 13 23:04:41 tind gnome-shell[1753]: Running GNOME Shell (using mutter 48.7) as a Wayland display server
+Dec 13 23:04:41 tind gnome-shell[1753]: Enabling experimental feature 'scale-monitor-framebuffer'
+Dec 13 23:04:41 tind gnome-shell[1753]: Enabling experimental feature 'xwayland-native-scaling'
+Dec 13 23:04:43 tind gnome-shell[1753]: Thread 'KMS thread' will be using high priority scheduling
+Dec 13 23:04:43 tind gnome-shell[1753]: pci id for fd 12: 1234:1111, driver (null)
+Dec 13 23:04:43 tind gnome-shell[1753]: pci id for fd 13: 1234:1111, driver (null)
+Dec 13 23:04:43 tind gnome-shell[1753]: kmsro: driver missing
+Dec 13 23:04:43 tind gnome-shell[1753]: Added device '/dev/dri/card0' (bochs-drm) using atomic mode setting.
+Dec 13 23:04:43 tind gnome-shell[1753]: Failed to initialize accelerated iGPU/dGPU framebuffer sharing: Not hardware accelerated
+Dec 13 23:04:43 tind gnome-shell[1753]: Created gbm renderer for '/dev/dri/card0'
+Dec 13 23:04:43 tind gnome-shell[1753]: Boot VGA GPU /dev/dri/card0 selected as primary
+Dec 13 23:04:43 tind gnome-shell[1753]: Using public X11 display :0, (using :1 for managed services)
+Dec 13 23:04:43 tind gnome-shell[1753]: Using Wayland display name 'wayland-0'
+Dec 13 23:04:43 tind gnome-shell[1753]: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW cursor
+Dec 13 23:04:44 tind gnome-shell[1753]: Unset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.
+Dec 13 23:04:45 tind gnome-shell[1753]: Will monitor session 1
+Dec 13 23:04:46 tind gnome-shell[1753]: Error looking up permission: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for geolocation
+Dec 13 23:04:51 tind gnome-shell[1753]: GNOME Shell started at Sun Dec 13 2026 23:04:45 GMT+0100 (Central European Standard Time)
+Dec 13 23:04:51 tind gnome-shell[1753]: Registering session with GDM
 
 ##### daily machine checks
 DAILY failed-units ok
@@ -394,6 +393,7 @@ sleep-guard check: Sleep allowed by logind: challenge
 sleep-guard check: Sleep guard: on
 sleep-guard check: No app holds a lock.
 sleep-guard check: Automatic suspend: after 15 min
+sleep-guard menu: tind-ice  Version: 10  State: ACTIVE, warnings: none
 DAILY sleep-guard ok
 DAILY info autostart-update-entries: none
 INFO vulkan-nvidia-icd: tind diversions=1 nvidia icd files=/usr/share/vulkan/icd.d/nvidia_icd.json.tind-no-nvidia  vulkaninfo loader errors=0
