@@ -132,6 +132,9 @@ def part1(ts, work):
     check('dconf: tind-power section', "[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-power]" in d
           and "binding='XF86PowerOff'" in d and 'enable-in-lockscreen=true' in d and 'tind-suspend --button' in d)
     check('dconf: GNOME\'s own power key binding cleared', 'power-static=@as []' in d)
+    ext = open(os.path.join(ROOT, 'packages/tind-branding/usr/share/gnome-shell/extensions/tind-ice@tind.no/extension.js')).read()
+    check('tind-ice sends the menu\'s Suspend to tind-suspend --menu', "'--menu'" in ext and '_enableSuspendGuard()' in ext
+          and '_disableSuspendGuard()' in ext and 'delete this._suspendActions.activateSuspend' in ext)
     for p_ in eval(lst[0].split('=', 1)[1]):
         check('dconf: section for %s' % p_.rstrip('/').rsplit('/', 1)[-1], '[%s]' % p_.strip('/') in d)
 
@@ -380,6 +383,20 @@ def part2(py, work):
         p = ts('--button')
         check('e2e --button suspends past Steam', lines() == ['Suspend'] and os.path.exists(os.path.join(marks, 'steam')),
               (lines(), p.stderr))
+        # 5b. Suspend in the top-right menu (tind-ice): through the guard past Steam; with another lock in the way,
+        #     GNOME's own interactive Suspend (refused here, as logind would without a password) and nothing closed
+        open(calls, 'w').close()
+        if os.path.exists(os.path.join(marks, 'steam')):
+            os.remove(os.path.join(marks, 'steam'))
+        set_state(locks=[STEAM], idle_ms=0)
+        p = ts('--menu')
+        check('e2e --menu suspends past Steam', p.returncode == 0 and lines() == ['Suspend']
+              and os.path.exists(os.path.join(marks, 'steam')), (lines(), p.stderr))
+        open(calls, 'w').close()
+        set_state(locks=[STEAM, ['backup-tool', 'Backing up', 4]], idle_ms=0)
+        p = ts('--menu')
+        check('e2e --menu with another lock: GNOME\'s own suspend, nothing closed', lines() == ['Suspend refused']
+              and len(json.load(open(state))['locks']) == 2 and 'GNOME' in p.stderr, (lines(), p.stderr))
         # 6. the watcher: idle past the timer with Claude Desktop's two locks -> close, sleep, start again;
         #    after waking (idle still high, as after a wake-up without input) no second round
         open(calls, 'w').close()

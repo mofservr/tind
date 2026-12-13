@@ -1,6 +1,7 @@
 # The sleep guard (`tind-suspend`)
 
-*Since tind-desktop 0.1.24 and tind-branding 0.1.50, 12 December 2026. On by default.*
+*Since tind-desktop 0.1.24 and tind-branding 0.1.50, 12 December 2026; Suspend in the top-right menu since
+tind-desktop 0.1.26 and tind-branding 0.1.51, 13 December 2026. On by default.*
 
 ## Why
 
@@ -17,8 +18,8 @@ app, so Tind works around them.
 
 ## What it does
 
-When the automatic-suspend timer runs out (Settings > Power > Automatic Suspend) or the power button is pressed,
-and **only** the apps listed in `/etc/tind/sleep-guard.conf` hold locks that block sleep:
+When the automatic-suspend timer runs out (Settings > Power > Automatic Suspend), the power button is pressed, or
+Suspend is chosen in the top-right menu, and **only** the apps listed in `/etc/tind/sleep-guard.conf` hold locks that block sleep:
 
 1. Tind closes those apps (`steam -shutdown`; Claude Desktop is ended).
 2. It waits up to 30 seconds for their locks to go, then suspends.
@@ -33,6 +34,8 @@ It stays out of the way in every other case:
   for you to come back before trying again. After waking it waits a full timer before the next try.
 - **The power button follows Settings > Power** ("Power Button Behaviour": suspend, power off, or nothing), on the
   lock screen too, as GNOME does. Virtual machines power off, as in GNOME.
+- **Suspend in the top-right menu** looks the same as before. Tind's shell extension (tind-ice) sends it through
+  `tind-suspend --menu`; when the guard cannot help, it does what GNOME's menu does (which may ask for a password).
 
 The timer side is a small user service (`tind-sleep-guard.service`) that looks every two minutes, and every 30
 seconds while a listed app holds a lock. It does nothing else.
@@ -64,6 +67,6 @@ entirely: `systemctl --user mask --now tind-sleep-guard.service`. To give the po
 
 Everything is in two packages and can be undone in one update: drop `tind-suspend`, `tind-sleep-guard.service` and
 `/etc/tind/sleep-guard.conf` from tind-desktop, and the `tind-power` shortcut and `power-static=@as []` from
-tind-branding's `00-tind`. Nothing is written outside the user's own settings, except one stamp file
+tind-branding's `00-tind`, and `_enableSuspendGuard` from tind-ice's `extension.js`. Nothing is written outside the user's own settings, except one stamp file
 (`~/.local/state/tind/power-key-seen`). The decision and its reasoning are recorded in the project's decision log
 (12 Dec 2026).

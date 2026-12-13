@@ -21,6 +21,12 @@
 // light); before, they fell back to white because the stylesheet targeted a dot class GNOME 48 no longer uses.
 // All of (2) and (3) reach into Dash to Dock's private code, so everything is in try/catch and logs "tind-ice:".
 //
+// 2026-12-13: Suspend in the top-right menu goes through the sleep guard (`tind-suspend --menu`, tind-desktop
+// 0.1.26), like the power button and the automatic-suspend timer: when only the stuck locks listed in
+// /etc/tind/sleep-guard.conf (Steam, Claude Desktop) are in the way, those apps are closed first. GNOME 48's menu
+// calls SystemActions.getDefault().activateSuspend(); the class is not exported, so the singleton gets an own
+// activateSuspend that shadows the class method, and disable() deletes it. Without tind-suspend, GNOME's own runs.
+//
 // 2026-10-19: the GTK accent file is now written for GTK 3 as well (~/.config/gtk-3.0), and the shell
 // stylesheet overrides the tile preview, text selection in shell entries, switches etc. (ACCENTS part 2).
 //
@@ -41,6 +47,7 @@ import Meta from 'gi://Meta';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import * as SystemActions from 'resource:///org/gnome/shell/misc/systemActions.js';
 import { Extension } from 'resource:///org/gnome/shell/extensions/extension.js';
 
 const LIGHT = 'tind-light';
@@ -108,6 +115,39 @@ export default class TindIce extends Extension {
         this._enableWorkspaceNumbers();
         this._enableDockHotkeys();
         this._enableDockNumbers();
+        this._enableSuspendGuard();
+    }
+
+    // ---- Suspend in the system menu through the sleep guard (13 Dec 2026) ------------------------------
+    _enableSuspendGuard() {
+        try {
+            const actions = SystemActions.getDefault();
+            const stock = Object.getPrototypeOf(actions).activateSuspend;
+            if (typeof stock !== 'function')
+                return;
+            actions.activateSuspend = function () {
+                const bin = GLib.find_program_in_path('tind-suspend');
+                if (!bin || !this.canSuspend) {
+                    stock.call(this);
+                    return;
+                }
+                try {
+                    Gio.Subprocess.new([bin, '--menu'], Gio.SubprocessFlags.NONE);
+                } catch (e) {
+                    console.warn(`tind-ice: tind-suspend --menu: ${e.message}`);
+                    stock.call(this);
+                }
+            };
+            this._suspendActions = actions;
+        } catch (e) {
+            console.warn(`tind-ice: suspend guard: ${e.message}`);
+        }
+    }
+
+    _disableSuspendGuard() {
+        if (this._suspendActions)
+            delete this._suspendActions.activateSuspend;
+        this._suspendActions = null;
     }
 
     _dark() {
@@ -512,6 +552,7 @@ export default class TindIce extends Extension {
     }
 
     disable() {
+        this._disableSuspendGuard();
         this._disableWorkspaceNumbers();
         this._disableDock();
         delete global._tindAccentText;

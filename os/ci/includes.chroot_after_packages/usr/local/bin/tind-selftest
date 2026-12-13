@@ -466,10 +466,15 @@ case "$cf" in ii*) daily no-caffeine "FAIL (gnome-shell-extension-caffeine is in
 sgg="$(systemctl --global is-enabled tind-sleep-guard.service 2>&1)"; sgu="$(asuser systemctl --user is-active tind-sleep-guard.service 2>&1)"
 echo "sleep-guard: global $sgg, user service $sgu, power key $(asuser gsettings get org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-power/ binding 2>&1), power-static $(asuser gsettings get org.gnome.settings-daemon.plugins.media-keys power-static 2>&1)"
 sgc="$(asuser timeout 20 tind-suspend --check 2>&1)"; echo "$sgc" | sed 's/^/sleep-guard check: /'
-if [ "$sgg" = enabled ] && [ "$sgu" = active ] && echo "$sgc" | grep -q '^Sleep allowed by logind:' && ! echo "$sgc" | grep -q Traceback; then
+# the menu's Suspend (tind-ice 10, 13 Dec): the extension is active and logged no warning about the patch
+sgi="$(asuser gnome-extensions info tind-ice@tind.no 2>&1 | grep -E '^ *(State|Version):' | tr -s ' ' | paste -sd' ' -)"
+sgw="$(asuser journalctl --user -b --no-pager 2>/dev/null | grep -E 'tind-ice: (suspend guard|tind-suspend)' | tail -n 3)"
+echo "sleep-guard menu: tind-ice $sgi, warnings: ${sgw:-none}"
+if [ "$sgg" = enabled ] && [ "$sgu" = active ] && echo "$sgc" | grep -q '^Sleep allowed by logind:' && ! echo "$sgc" | grep -q Traceback \
+   && echo "$sgi" | grep -q 'State: ACTIVE' && [ -z "$sgw" ]; then
     daily sleep-guard ok
 else
-    daily sleep-guard "FAIL (global $sgg, user $sgu, check: $(echo "$sgc" | head -1))"
+    daily sleep-guard "FAIL (global $sgg, user $sgu, tind-ice $sgi, check: $(echo "$sgc" | head -1))"
 fi
 nag="$(find /etc/xdg/autostart -maxdepth 1 -type f 2>/dev/null | grep -iE 'update-notifier|gnome-software|packagekit' | tr '\n' ' ')"
 echo "DAILY info autostart-update-entries: ${nag:-none}"

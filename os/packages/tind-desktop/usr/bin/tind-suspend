@@ -13,6 +13,7 @@ Any other lock that blocks sleep wins: then Tind closes nothing, the same as sto
     tind-suspend --check      show what blocks sleep right now (changes nothing)
     tind-suspend --dry-run    show what it would close, change nothing
     tind-suspend --button     the power button (Tind binds it here): follows Settings > Power
+    tind-suspend --menu       Suspend in the top-right menu (tind-ice sends it here)
     tind-suspend --watch      the background service (tind-sleep-guard.service): the automatic-suspend timer
 """
 import configparser
@@ -474,6 +475,22 @@ def cmd_button():
     return 0
 
 
+def cmd_menu():
+    """Suspend in the top-right menu (tind-ice, 13 Dec). Through the guard; when the guard cannot help,
+    what GNOME's menu does itself: logind Suspend, interactive (logind may ask for a password)."""
+    s = System()
+    locked = s.screen_locked()
+    if Guard(s).suspend(interactive=not locked) == 0:
+        return 0
+    log('falling back to GNOME\'s own suspend')
+    try:
+        s.logind('Suspend', s.GLib.Variant('(b)', (True,)), timeout=-1)
+    except s.GLib.Error as e:
+        log('suspend refused: %s' % e.message)
+        return 1
+    return 0
+
+
 def cmd_watch():
     """The automatic-suspend timer, while a listed app's lock keeps GNOME's own timer from running."""
     s = System()
@@ -576,6 +593,8 @@ def main(argv=None):
         return 1
     if a[:1] == ['--button']:
         return cmd_button()
+    if a[:1] == ['--menu']:
+        return cmd_menu()
     if a and a[0] not in ('--dry-run',):
         print('unknown option %s; see tind-suspend --help' % a[0], file=sys.stderr)
         return 2
