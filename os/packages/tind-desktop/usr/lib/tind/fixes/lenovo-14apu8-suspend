@@ -1,0 +1,263 @@
+#!/bin/bash
+# Lenovo Yoga Slim 7 14APU8 (machine type 83AA): the laptop wakes about 2 seconds after it goes to sleep.
+# The BIOS table SSDT "LENOVO" "UPEP" sends a Device Wake to the NVMe drive (Notify GPP8.NVME, 0x02)
+# in function 7 (Modern Standby entry) of \_SB.PEP._DSM. This fix takes the machine's own table, removes
+# only that line, raises the table's OEM revision and loads the result at boot as an ACPI table upgrade
+# (an uncompressed cpio that GRUB loads before the initrd). Background: drm/amd issue 2812 (AMD's
+# developer, Jan 2024: BIOS bug, fix by a custom SSDT). Read /usr/share/tind/fixes/lenovo-14apu8-suspend/README.md.
+# Subcommands: match, describe, status [--short], apply, remove.
+# Test hooks: TIND_FIX_ROOT (prefix for /sys, /boot, /etc, /var), TIND_FIX_UPDATE_GRUB, TIND_FIX_KCONFIG,
+# TIND_FIX_KLOG (a file holding the kernel log).
+set -u
+ID=lenovo-14apu8-suspend
+R="${TIND_FIX_ROOT:-}"
+DMI="$R/sys/class/dmi/id"
+TABLES="$R/sys/firmware/acpi/tables"
+LOCKDOWN="$R/sys/kernel/security/lockdown"
+HWSLEEP="$R/sys/power/suspend_stats/last_hw_sleep"
+STATE_DIR="$R/var/lib/tind/fixes"
+STATE="$STATE_DIR/$ID"
+BOOT="$R/boot"
+CPIO="$BOOT/tind-acpi-$ID.cpio"
+GRUBCFG="$R/etc/default/grub.d/tind-acpi-override.cfg"
+UPDATE_GRUB="${TIND_FIX_UPDATE_GRUB:-update-grub}"
+KCONFIG="${TIND_FIX_KCONFIG:-$BOOT/config-$(uname -r)}"
+MS_UUID="11e00d56-ce64-47ce-837b-1f898f9aa461"
+NOTIFY='Notify (\_SB.PCI0.GPP8.NVME, 0x02)'
+
+dmi() { tr -d '\n' < "$DMI/$1" 2>/dev/null; }
+machine() { echo "$(dmi sys_vendor) $(dmi product_name) ($(dmi product_version))"; }
+match() {
+    [ "$(dmi sys_vendor)" = "LENOVO" ] || return 1
+    case "$(dmi product_name)" in 83AA*) return 0 ;; esac
+    case "$(dmi product_version)" in *14APU8*) return 0 ;; esac
+    return 1
+}
+state_get() { sed -n "s/^$1=//p" "$STATE" 2>/dev/null | head -n 1; }
+klog() { dmesg 2>/dev/null || journalctl -k -b --no-pager 2>/dev/null; }
+# 0 = an override of the UPEP table was loaded at this boot, 1 = none, 2 = cannot tell (no access to the kernel log)
+override_loaded() {
+    if [ -n "${TIND_FIX_KLOG:-}" ]; then
+        grep -qE 'Table Upgrade: override \[SSDT-LENOVO-[[:space:]]*UPEP' "$TIND_FIX_KLOG"; return
+    fi
+    local log; log="$(klog)"
+    [ -n "$log" ] || return 2
+    grep -qE 'Table Upgrade: override \[SSDT-LENOVO-[[:space:]]*UPEP' <<< "$log"
+}
+# The live UPEP table in /sys/firmware/acpi/tables (readable by root only).
+find_table() {
+    local f
+    for f in "$TABLES"/SSDT*; do
+        [ -r "$f" ] || continue
+        if [ "$(dd if="$f" bs=1 skip=10 count=6 2>/dev/null)" = "LENOVO" ] &&
+           [ "$(dd if="$f" bs=1 skip=16 count=8 2>/dev/null | tr -d ' ')" = "UPEP" ]; then
+            echo "$f"; return 0
+        fi
+    done
+    return 1
+}
+# Write the GRUB setting that loads every Tind ACPI override (one cpio per fix) before the initrd.
+grub_cfg() {
+    local list="" f
+    for f in "$BOOT"/tind-acpi-*.cpio; do
+        [ -e "$f" ] && list="${list:+$list }$(basename "$f")"
+    done
+    if [ -n "$list" ]; then
+        mkdir -p "$(dirname "$GRUBCFG")"
+        printf '# Written by tind-fix: ACPI table fixes loaded before the initrd. See: tind-fix status\nGRUB_EARLY_INITRD_LINUX_CUSTOM="%s"\n' "$list" > "$GRUBCFG"
+    else
+        rm -f "$GRUBCFG"
+    fi
+}
+run_update_grub() {
+    if ! "$UPDATE_GRUB" >/dev/null 2>&1; then
+        echo "update-grub failed. Run it by hand to see why: sudo update-grub" >&2
+        return 1
+    fi
+}
+need_root() {
+    if [ "$(id -u)" -ne 0 ] && [ -z "$R" ]; then
+        echo "This needs administrator rights. Run: sudo tind-fix $1 $ID" >&2
+        exit 1
+    fi
+}
+
+# Print the line number of the one Notify that is allowed to go: inside the Modern Standby _DSM
+# (UUID 11e00d56-…), in Case (0x07). Exit 1 if there is none at all, 2 if the table looks different.
+find_line() {
+    local dsl="$1" total
+    total="$(grep -cF "$NOTIFY" "$dsl")"
+    [ "$total" = 0 ] && return 1
+    [ "$total" = 1 ] || return 2
+    awk -v uuid="$MS_UUID" -v pat="$NOTIFY" '
+        index($0, "ToUUID (\"" uuid "\")") { ms = 1; next }
+        ms && /ToUUID \(/ { ms = 0 }
+        ms && /Case \(/ { c7 = ($0 ~ /Case \((0x07|0x7|7)\)/) }
+        ms && /Default/ { c7 = 0 }
+        ms && c7 && index($0, pat) { print NR; found = 1 }
+        END { exit found ? 0 : 1 }
+    ' "$dsl" || return 2
+}
+
+apply() {
+    need_root apply
+    if ! match; then
+        echo "This fix is only for the Lenovo Yoga Slim 7 14APU8 (machine type 83AA)."
+        echo "This computer is: $(machine)"
+        exit 1
+    fi
+    if [ -e "$STATE" ] && [ -e "$CPIO" ]; then
+        echo "Already applied. Check it with: tind-fix status $ID"
+        exit 0
+    fi
+    if override_loaded; then
+        echo "Another ACPI override of this table is already loaded (set up by hand, not by tind-fix)."
+        [ -e "$BOOT/acpi-override.cpio" ] && echo "It is probably $BOOT/acpi-override.cpio with a line in /etc/default/grub.d/."
+        echo "Remove that override, run sudo update-grub, restart, then run this again."
+        exit 1
+    fi
+    if [ -r "$LOCKDOWN" ] && ! grep -q '\[none\]' "$LOCKDOWN"; then
+        echo "Secure Boot is on, and Linux does not load changed ACPI tables while it is on."
+        echo "Turn Secure Boot off in the BIOS setup (as when you installed Tind), then run this again."
+        exit 1
+    fi
+    if ! grep -q '^CONFIG_ACPI_TABLE_UPGRADE=y' "$KCONFIG" 2>/dev/null; then
+        echo "This kernel cannot load changed ACPI tables (CONFIG_ACPI_TABLE_UPGRADE is not set in $KCONFIG)."
+        exit 1
+    fi
+    local t
+    for t in iasl cpio; do
+        if ! command -v "$t" >/dev/null 2>&1; then
+            echo "The tool '$t' is missing. Install it with: sudo apt install $([ "$t" = iasl ] && echo acpica-tools || echo cpio)"
+            exit 1
+        fi
+    done
+    local table
+    if ! table="$(find_table)"; then
+        echo "The BIOS table SSDT LENOVO UPEP was not found in $TABLES. Nothing was changed."
+        exit 1
+    fi
+
+    local work; work="$(mktemp -d)"
+    # shellcheck disable=SC2064
+    trap "rm -rf '$work'" EXIT
+    cp "$table" "$work/upep.aml"
+    if ! (cd "$work" && iasl -d upep.aml >iasl-d.log 2>&1) || [ ! -s "$work/upep.dsl" ]; then
+        echo "Could not read the BIOS table (iasl failed). Nothing was changed."; exit 1
+    fi
+    local line rc=0
+    line="$(find_line "$work/upep.dsl")" || rc=$?
+    if [ "$rc" = 1 ]; then
+        echo "This BIOS does not have the faulty line, so there is nothing to fix. Nothing was changed."
+        exit 0
+    elif [ "$rc" != 0 ] || [ -z "$line" ]; then
+        echo "This BIOS table looks different from the one this fix was made for. Nothing was changed."
+        echo "BIOS: $(dmi bios_version) ($(dmi bios_date)). Please report it."
+        exit 1
+    fi
+    local old new
+    old="$(sed -nE 's/^DefinitionBlock \("", "SSDT", [0-9]+, "LENOVO", "UPEP", (0x[0-9A-Fa-f]+)\).*/\1/p' "$work/upep.dsl" | head -n 1)"
+    if [ -z "$old" ]; then
+        echo "Could not read the table's revision. Nothing was changed."; exit 1
+    fi
+    new="$(printf '0x%08X' $((old + 1)))"
+    sed -e "${line}d" \
+        -e "s/^\(DefinitionBlock (\"\", \"SSDT\", [0-9]*, \"LENOVO\", \"UPEP\", \)$old)/\1$new)/" \
+        "$work/upep.dsl" > "$work/fixed.dsl"
+    if ! (cd "$work" && iasl -oa -p fixed fixed.dsl >iasl-c.log 2>&1) || [ ! -s "$work/fixed.aml" ]; then
+        echo "Could not build the fixed table (iasl failed). Nothing was changed."
+        tail -n 20 "$work/iasl-c.log"
+        exit 1
+    fi
+    # Read the result back: the line must be gone and the revision raised, and nothing else may differ.
+    mkdir -p "$work/check"
+    cp "$work/fixed.aml" "$work/check/fixed.aml"
+    (cd "$work/check" && iasl -d fixed.aml >/dev/null 2>&1)
+    if grep -qF "$NOTIFY" "$work/check/fixed.dsl" 2>/dev/null ||
+       ! grep -q "\"UPEP\", $new)" "$work/check/fixed.dsl" 2>/dev/null ||
+       [ "$(diff <(grep -v '^ \*\|^/\*\|^$' "$work/upep.dsl") <(grep -v '^ \*\|^/\*\|^$' "$work/check/fixed.dsl") | grep -c '^[<>]')" != 3 ]; then
+        echo "The fixed table did not check out. Nothing was changed."; exit 1
+    fi
+
+    mkdir -p "$work/cpio/kernel/firmware/acpi" "$STATE_DIR" "$BOOT"
+    cp "$work/fixed.aml" "$work/cpio/kernel/firmware/acpi/tind-$ID.aml"
+    (cd "$work/cpio" && find kernel | cpio -o -H newc --owner=0:0 --quiet) > "$work/out.cpio" || {
+        echo "Could not pack the table (cpio failed). Nothing was changed."; exit 1; }
+    install -m 0644 "$work/out.cpio" "$CPIO"
+    grub_cfg
+    if ! run_update_grub; then
+        rm -f "$CPIO"; grub_cfg
+        echo "Nothing was changed."; exit 1
+    fi
+    {
+        echo "applied=$(date -u +%FT%TZ)"
+        echo "bios_version=$(dmi bios_version)"
+        echo "bios_date=$(dmi bios_date)"
+        echo "table_revision=$old->$new"
+        echo "table_sha256=$(sha256sum < "$table" | cut -d' ' -f1)"
+        echo "fixed_sha256=$(sha256sum < "$work/fixed.aml" | cut -d' ' -f1)"
+    } > "$STATE"
+    echo "Done. The fixed table loads from the next start."
+    echo "Restart the computer, then check it with: tind-fix status $ID"
+}
+
+remove() {
+    need_root remove
+    if [ ! -e "$STATE" ] && [ ! -e "$CPIO" ]; then
+        echo "Not applied; nothing to remove."
+        exit 0
+    fi
+    rm -f "$CPIO"
+    grub_cfg
+    run_update_grub || exit 1
+    rm -f "$STATE"
+    echo "Removed. Restart the computer to go back to the BIOS's own table."
+}
+
+status() {
+    local short=0 applied=0 loaded rc
+    [ "${1:-}" = "--short" ] && short=1
+    [ -e "$STATE" ] && [ -e "$CPIO" ] && applied=1
+    override_loaded; rc=$?
+    case "$rc" in 0) loaded=yes ;; 1) loaded=no ;; *) loaded=unknown ;; esac
+    local bios_now bios_then hw=""
+    bios_now="$(dmi bios_version)"; bios_then="$(state_get bios_version)"
+    [ -r "$HWSLEEP" ] && hw="$(cat "$HWSLEEP" 2>/dev/null)"
+    if [ "$short" = 1 ]; then
+        if [ "$applied" = 0 ]; then
+            if match; then echo "fits this computer, not applied (sudo tind-fix apply $ID)"; else echo "not applied"; fi
+        elif [ -n "$bios_then" ] && [ "$bios_now" != "$bios_then" ]; then
+            echo "applied on BIOS $bios_then, BIOS is now $bios_now: remove and apply again"
+        else
+            echo "applied, loaded this boot: $loaded${hw:+, last hardware sleep ${hw} µs}"
+        fi
+        return 0
+    fi
+    echo "Computer:     $(machine), BIOS $bios_now"
+    if match; then echo "Fits:         yes"; else echo "Fits:         no (this fix is for the Yoga Slim 7 14APU8, 83AA)"; fi
+    if [ "$applied" = 1 ]; then
+        echo "Applied:      yes, $(state_get applied), on BIOS $bios_then (table revision $(state_get table_revision))"
+    else
+        echo "Applied:      no"
+    fi
+    case "$loaded" in
+        yes) echo "Loaded now:   yes (the kernel log shows the table override at this boot)" ;;
+        no) echo "Loaded now:   no$([ "$applied" = 1 ] && echo ' (restart to load it)')" ;;
+        *) echo "Loaded now:   unknown (run with sudo to read the kernel log)" ;;
+    esac
+    [ -n "$hw" ] && echo "Last sleep:   ${hw} µs in the deepest hardware sleep (0 means it never got there)"
+    if [ "$applied" = 1 ] && [ -n "$bios_then" ] && [ "$bios_now" != "$bios_then" ]; then
+        echo "Warning:      the BIOS changed since the fix was applied ($bios_then -> $bios_now)."
+        echo "              Run: sudo tind-fix remove $ID, restart, then sudo tind-fix apply $ID"
+    fi
+    return 0
+}
+
+case "${1:-}" in
+    match) match ;;
+    describe) echo "Lenovo Yoga Slim 7 14APU8: wakes up 2 seconds after going to sleep (BIOS bug, ACPI table fix)" ;;
+    status) shift; status "${1:-}" ;;
+    apply) apply ;;
+    remove) remove ;;
+    *) echo "Usage: $0 match|describe|status [--short]|apply|remove" >&2; exit 2 ;;
+esac

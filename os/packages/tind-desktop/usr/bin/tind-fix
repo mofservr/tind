@@ -1,0 +1,86 @@
+#!/bin/bash
+# tind-fix: known hardware fixes for single computer models that Tind does not apply on its own.
+# Each fix is one script in /usr/lib/tind/fixes/<id> with the same subcommands (match, describe,
+# status, apply, remove) and a README in /usr/share/tind/fixes/<id>/README.md.
+#   tind-fix list                 the fixes, and which ones fit this computer
+#   tind-fix status [id]          state of the fixes that fit this computer (or one fix)
+#   tind-fix status --short       one line, for tind-report
+#   sudo tind-fix apply <id>      apply a fix (most need a restart afterwards)
+#   sudo tind-fix remove <id>     undo a fix
+set -u
+LIB="${TIND_FIX_LIB:-/usr/lib/tind/fixes}"
+DOCS="${TIND_FIX_DOCS:-/usr/share/tind/fixes}"
+
+usage() {
+    cat <<EOF
+Usage: tind-fix list
+       tind-fix status [<fix>]
+       sudo tind-fix apply <fix>
+       sudo tind-fix remove <fix>
+
+Fixes for single computer models. Read about each one in $DOCS/<fix>/README.md.
+EOF
+}
+
+ids() {
+    local f
+    for f in "$LIB"/*; do
+        [ -f "$f" ] && [ -x "$f" ] && basename "$f"
+    done
+}
+
+valid() { [ -n "${1:-}" ] && [ -x "$LIB/$1" ] && [ "${1#*/}" = "$1" ]; }
+
+need_id() {
+    if ! valid "${1:-}"; then
+        [ -n "${1:-}" ] && echo "Unknown fix: $1" >&2
+        echo "Known fixes: $(ids | paste -sd' ' -)" >&2
+        echo "Run: tind-fix list" >&2
+        exit 2
+    fi
+}
+
+cmd="${1:-list}"; shift || true
+case "$cmd" in
+    list)
+        found=0
+        for id in $(ids); do
+            found=1
+            if "$LIB/$id" match >/dev/null 2>&1; then fits="fits this computer"; else fits="not for this computer"; fi
+            printf '%s\n    %s\n    %s; read %s/%s/README.md\n' "$id" "$("$LIB/$id" describe 2>&1)" "$fits" "$DOCS" "$id"
+        done
+        [ "$found" = 1 ] || echo "No fixes installed."
+        ;;
+    status)
+        if [ "${1:-}" = "--short" ]; then
+            out=""
+            for id in $(ids); do
+                "$LIB/$id" match >/dev/null 2>&1 || [ -e "${TIND_FIX_ROOT:-}/var/lib/tind/fixes/$id" ] || continue
+                out="${out:+$out; }$id: $("$LIB/$id" status --short 2>&1 | head -n 1)"
+            done
+            echo "${out:-none for this computer}"
+        elif [ -n "${1:-}" ]; then
+            need_id "$1"
+            "$LIB/$1" status
+        else
+            shown=0
+            for id in $(ids); do
+                "$LIB/$id" match >/dev/null 2>&1 || [ -e "${TIND_FIX_ROOT:-}/var/lib/tind/fixes/$id" ] || continue
+                shown=1
+                echo "== $id"
+                "$LIB/$id" status
+            done
+            [ "$shown" = 1 ] || echo "No fix applies to this computer. See: tind-fix list"
+        fi
+        ;;
+    apply|remove)
+        need_id "${1:-}"
+        if [ "$(id -u)" -ne 0 ] && [ -z "${TIND_FIX_ROOT:-}" ]; then
+            echo "This needs administrator rights. Run: sudo tind-fix $cmd $1" >&2
+            exit 1
+        fi
+        exec "$LIB/$1" "$cmd"
+        ;;
+    -h|--help|help) usage ;;
+    *) usage >&2; exit 2 ;;
+esac

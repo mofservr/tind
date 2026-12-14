@@ -68,6 +68,7 @@ summary() {
     echo "DNS:       $(/usr/lib/tind/uplink-dns 2>&1 | paste -sd';' -)"
     echo "Wired:     $(/usr/lib/tind/wired-profiles check 2>&1 | paste -sd';' -)"
     echo "Sleep:     $(timeout 10 tind-suspend --check --short 2>&1 | head -n 1)"
+    echo "Fixes:     $(timeout 10 tind-fix status --short 2>&1 | head -n 1)"
     echo "Boot:      $([ -d /sys/firmware/efi ] && echo UEFI || echo BIOS); Secure Boot: $(command -v mokutil >/dev/null && mokutil --sb-state 2>&1 | head -n 1 || echo unknown)"
 }
 {
@@ -114,6 +115,7 @@ summary() {
     printf '$ tind-suspend --check\n'; timeout 10 tind-suspend --check 2>&1 | head -n 30
     printf '$ journalctl --user -t tind-suspend (this boot)\n'; journalctl --user -b -t tind-suspend --no-pager 2>&1 | tail -n 20
     run systemctl --user is-active tind-sleep-guard.service
+    printf '$ tind-fix status\n'; timeout 10 tind-fix status 2>&1 | head -n 20
     sec "Time"; run timedatectl; run timedatectl timesync-status
     printf '$ journalctl -u systemd-timesyncd (this boot)\n'; jctl -u systemd-timesyncd -b --no-pager | tail -n 15
     sec "Services"; run systemctl --failed --no-legend; run systemctl is-active ufw apparmor NetworkManager gdm tind-extras.service

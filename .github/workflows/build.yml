@@ -17,7 +17,7 @@ jobs:
       - name: Install tools
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends git ca-certificates dpkg-dev apt-utils gnupg shellcheck libxml2-utils jq xz-utils sudo curl pciutils pci.ids python3 python3-gi gir1.2-glib-2.0 dbus-daemon libglib2.0-bin procps
+          apt-get install -y --no-install-recommends git ca-certificates dpkg-dev apt-utils gnupg shellcheck libxml2-utils jq xz-utils sudo curl pciutils pci.ids python3 python3-gi gir1.2-glib-2.0 dbus-daemon libglib2.0-bin procps acpica-tools cpio
       - uses: actions/checkout@v4
       - name: Lint, build packages, check package names
         run: |
@@ -59,6 +59,8 @@ jobs:
             os/scripts/test-drop-caffeine.sh || rc=1
             echo "== sleep guard: which apps tind-suspend closes, and end to end against fake GNOME and logind (test-sleep-guard)"
             python3 -B os/scripts/test-sleep-guard.py || rc=1
+            echo "== tind-fix: the Lenovo 14APU8 suspend fix against a made-up BIOS table in a fake root (test-tind-fix)"
+            os/scripts/test-tind-fix.sh || rc=1
             echo "== package names exist in trixie (with contrib, non-free, non-free-firmware)"
             for f in /etc/apt/sources.list.d/*.sources; do
               sed -i 's/^Components: .*/Components: main contrib non-free non-free-firmware/' "$f"
