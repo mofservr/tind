@@ -30,8 +30,9 @@ fake_root() {
     echo 02/17/2025 > "$R/sys/class/dmi/id/bios_date"
     echo "$lock" > "$R/sys/kernel/security/lockdown"
     echo 0 > "$R/sys/power/suspend_stats/last_hw_sleep"
+    echo 0 > "$R/sys/power/suspend_stats/success"
     echo "$kc" > "$R/kconfig"
-    printf '%s\n' "$kl" > "$R/klog"
+    printf '[    0.000000] Linux version 7.3.4+deb13-amd64\n%s\n' "$kl" > "$R/klog"
     local here="" wrong="" c8="" n="Notify (\\_SB.PCI0.GPP8.NVME, 0x02)"
     case "$mode" in real) here="$n" ;; wrong) wrong="$n" ;; case8) c8="$n" ;; esac
     sed -e "s/NOTIFY_HERE/$(printf '%s' "$here" | sed 's/[\\&/]/\\&/g')/" \
@@ -86,11 +87,17 @@ if grep -qx 'bios_version=M6CN44WW' "$R/var/lib/tind/fixes/$ID" && grep -q '^tab
 out="$(fx "$R" apply)"
 if grep -q 'Already applied' <<< "$out" && [ "$(grep -c . "$R/grub.log")" = 1 ]; then ok "apply again: says so, changes nothing"; else bad "apply again: $out"; fi
 out="$(tf "$R" status --short)"
-if grep -q "^$ID: applied, loaded this boot: no" <<< "$out"; then ok "status --short: applied, not loaded before a restart"; else bad "status --short: $out"; fi
-printf 'ACPI: Table Upgrade: override [SSDT-LENOVO-    UPEP]\n' > "$R/klog"
-echo 148692047 > "$R/sys/power/suspend_stats/last_hw_sleep"
+if grep -q "^$ID: applied, loaded this boot: no, no sleep yet since this start" <<< "$out"; then ok "status --short: applied, not loaded before a restart"; else bad "status --short: $out"; fi
+printf '[    0.000000] Linux version 7.3.4+deb13-amd64\n[    0.003728] ACPI: Table Upgrade: override [SSDT-LENOVO-    UPEP]\n' > "$R/klog"
 out="$(tf "$R" status)"
-if grep -q 'Loaded now:   yes' <<< "$out" && grep -q '148692047' <<< "$out"; then ok "status: loaded after the restart, shows the last hardware sleep"; else bad "status after restart: $out"; fi
+if grep -q 'Loaded now:   yes' <<< "$out" && grep -q 'Last sleep:   no sleep yet since this start' <<< "$out"; then ok "status: loaded after the restart, no sleep yet (not a 0)"; else bad "status after restart: $out"; fi
+echo 1 > "$R/sys/power/suspend_stats/success"; echo 148692047 > "$R/sys/power/suspend_stats/last_hw_sleep"
+out="$(tf "$R" status)"
+if grep -q 'Last sleep:   148692047' <<< "$out"; then ok "status: shows the last hardware sleep after a suspend"; else bad "status after suspend: $out"; fi
+: > "$R/klog"
+out="$(tf "$R" status --short)"
+if grep -q "loaded this boot: unknown" <<< "$out"; then ok "status: kernel log unreadable (normal user) gives unknown, not no"; else bad "status unreadable log: $out"; fi
+printf '[    0.000000] Linux version 7.3.4+deb13-amd64\n[    0.003728] ACPI: Table Upgrade: override [SSDT-LENOVO-    UPEP]\n' > "$R/klog"
 out="$(tf "$R" list)"
 if grep -q "^$ID" <<< "$out" && grep -q 'fits this computer' <<< "$out"; then ok "list: shows the fix and that it fits"; else bad "list: $out"; fi
 echo M6CN45WW > "$R/sys/class/dmi/id/bios_version"

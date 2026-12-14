@@ -15,6 +15,7 @@ DMI="$R/sys/class/dmi/id"
 TABLES="$R/sys/firmware/acpi/tables"
 LOCKDOWN="$R/sys/kernel/security/lockdown"
 HWSLEEP="$R/sys/power/suspend_stats/last_hw_sleep"
+SLEEPS="$R/sys/power/suspend_stats/success"
 STATE_DIR="$R/var/lib/tind/fixes"
 STATE="$STATE_DIR/$ID"
 BOOT="$R/boot"
@@ -34,14 +35,20 @@ match() {
     return 1
 }
 state_get() { sed -n "s/^$1=//p" "$STATE" 2>/dev/null | head -n 1; }
-klog() { dmesg 2>/dev/null || journalctl -k -b --no-pager 2>/dev/null; }
-# 0 = an override of the UPEP table was loaded at this boot, 1 = none, 2 = cannot tell (no access to the kernel log)
-override_loaded() {
-    if [ -n "${TIND_FIX_KLOG:-}" ]; then
-        grep -qE 'Table Upgrade: override \[SSDT-LENOVO-[[:space:]]*UPEP' "$TIND_FIX_KLOG"; return
+klog() {
+    if [ -n "${TIND_FIX_KLOG:-}" ]; then cat "$TIND_FIX_KLOG" 2>/dev/null
+    else
+        # dmesg's ring buffer may have dropped the boot lines on a long-running machine; the journal keeps them.
+        local l; l="$(dmesg 2>/dev/null)"
+        if grep -q 'Linux version' <<< "$l"; then printf '%s\n' "$l"; else journalctl -k -b -q --no-pager 2>/dev/null; fi
     fi
+}
+# 0 = an override of the UPEP table was loaded at this boot, 1 = none, 2 = cannot tell. A normal user usually
+# cannot read the kernel log (dmesg_restrict, journal groups); journalctl then prints nothing of the kernel's,
+# so a log without the kernel's first line counts as unreadable, not as "no override".
+override_loaded() {
     local log; log="$(klog)"
-    [ -n "$log" ] || return 2
+    grep -q 'Linux version' <<< "$log" || return 2
     grep -qE 'Table Upgrade: override \[SSDT-LENOVO-[[:space:]]*UPEP' <<< "$log"
 }
 # The live UPEP table in /sys/firmware/acpi/tables (readable by root only).
@@ -222,14 +229,15 @@ status() {
     case "$rc" in 0) loaded=yes ;; 1) loaded=no ;; *) loaded=unknown ;; esac
     local bios_now bios_then hw=""
     bios_now="$(dmi bios_version)"; bios_then="$(state_get bios_version)"
-    [ -r "$HWSLEEP" ] && hw="$(cat "$HWSLEEP" 2>/dev/null)"
+    # last_hw_sleep is 0 until the first suspend after boot; only read it once a suspend has happened.
+    if [ "$(cat "$SLEEPS" 2>/dev/null || echo 0)" != 0 ] && [ -r "$HWSLEEP" ]; then hw="$(cat "$HWSLEEP" 2>/dev/null)"; fi
     if [ "$short" = 1 ]; then
         if [ "$applied" = 0 ]; then
             if match; then echo "fits this computer, not applied (sudo tind-fix apply $ID)"; else echo "not applied"; fi
         elif [ -n "$bios_then" ] && [ "$bios_now" != "$bios_then" ]; then
             echo "applied on BIOS $bios_then, BIOS is now $bios_now: remove and apply again"
         else
-            echo "applied, loaded this boot: $loaded${hw:+, last hardware sleep ${hw} µs}"
+            echo "applied, loaded this boot: $loaded${hw:+, last hardware sleep ${hw} µs}${hw:-, no sleep yet since this start}"
         fi
         return 0
     fi
@@ -243,9 +251,10 @@ status() {
     case "$loaded" in
         yes) echo "Loaded now:   yes (the kernel log shows the table override at this boot)" ;;
         no) echo "Loaded now:   no$([ "$applied" = 1 ] && echo ' (restart to load it)')" ;;
-        *) echo "Loaded now:   unknown (run with sudo to read the kernel log)" ;;
+        *) echo "Loaded now:   unknown (run it with sudo to read the kernel log)" ;;
     esac
-    [ -n "$hw" ] && echo "Last sleep:   ${hw} µs in the deepest hardware sleep (0 means it never got there)"
+    if [ -n "$hw" ]; then echo "Last sleep:   ${hw} µs in the deepest hardware sleep (0 means it never got there)"
+    else echo "Last sleep:   no sleep yet since this start"; fi
     if [ "$applied" = 1 ] && [ -n "$bios_then" ] && [ "$bios_now" != "$bios_then" ]; then
         echo "Warning:      the BIOS changed since the fix was applied ($bios_then -> $bios_now)."
         echo "              Run: sudo tind-fix remove $ID, restart, then sudo tind-fix apply $ID"
