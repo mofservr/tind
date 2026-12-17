@@ -1,5 +1,5 @@
 #!/bin/bash
-# tind-feeds: open the news reader (Super+W). Without NewsFlash it opens Tind Apps, where the News reader box is.
+# tind-feeds: open the news reader (Super+J). Without NewsFlash it opens Tind Apps, where the News reader box is.
 # The first time, a notice gives the address of nyhet'r for NewsFlash's FreshRSS login (NewsFlash cannot be preset).
 APP="io.gitlab.news_flash.NewsFlash"
 SERVER="https://nyhetr.servr.no/api/greader.php"

@@ -1,5 +1,5 @@
 NAME="News reader"
-DESC="NewsFlash reads nyhet'r, the household news server on servr.no, and follows the light and dark theme. Opens on Super+W. Needs the home network or the Tind-VPN, and an account on the server (needs internet)"
+DESC="NewsFlash reads nyhet'r, the household news server on servr.no, and follows the light and dark theme. Opens on Super+J. Needs the home network or the Tind-VPN, and an account on the server (needs internet)"
 STATUS="ready"
 SCRIPT="/usr/lib/tind/setup-feeds"
 # APPS: one line per app the user can tick: id|name|about|check (Tind Apps, 10 Nov 2026).

@@ -160,9 +160,11 @@ name='Files'
 command='nautilus --new-window'
 binding='<Super>f'
 
+# Super+G: Lutris, the game portal (it also shows the Steam library; 17 Dec 2026, was Steam). The entry keeps the id
+# tind-steam so lists that users edited by hand keep working. Does nothing until Lutris is installed (Games box).
 [org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-steam]
-name='Steam'
-command='/usr/games/steam'
+name='Lutris'
+command='sh -c "exec $(command -v lutris || echo /usr/games/lutris)"'
 binding='<Super>g'
 
 [org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-help]
@@ -186,11 +188,12 @@ name='AI assistant'
 command='sh -c "command -v tind-ai-ask >/dev/null && exec tind-ai-ask || exec tind-optins"'
 binding='<Super>k'
 
-# Super+W: the feed reader (NewsFlash, from the News reader box in Tind Apps); without it tind-feeds opens Tind Apps
+# Super+J: the news reader (NewsFlash, from the News reader box in Tind Apps; was Super+W until 17 Dec 2026);
+# without it tind-feeds opens Tind Apps
 [org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-feeds]
 name='News reader'
 command='tind-feeds'
-binding='<Super>w'
+binding='<Super>j'
 
 # The power button (sleep guard, 12 Dec 2026). Works on the lock screen too, as GNOME's own binding does.
 [org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-power]

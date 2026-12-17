@@ -2,9 +2,9 @@
 # The News reader box (NewsFlash and nyhet'r, 22 Nov 2026), with faked commands:
 #  1. the NRK list (imported once on the server's web page): five https feeds, no duplicates;
 #  2. setup-feeds: installs NewsFlash from Flathub; an unknown app id installs nothing;
-#  3. tind-feeds (Super+W): Tind Apps without NewsFlash; NewsFlash otherwise, with the server address shown the first
+#  3. tind-feeds (Super+J): Tind Apps without NewsFlash; NewsFlash otherwise, with the server address shown the first
 #     time only;
-#  4. Super+W in the dconf defaults and the Hotkey overview, no refresh timer left, package versions.
+#  4. Super+J in the dconf defaults and the Hotkey overview, no refresh timer left, package versions.
 set -u
 cd "$(dirname "$0")/.." || exit 1
 repo="$PWD"
@@ -53,7 +53,7 @@ expect "the single app id works" "$(cat "$work/calls")" "install .*$app"
 run nosuchapp && fail "an unknown app id was accepted"
 expect "unknown app id installs nothing" "$(cat "$work/calls")" '^$'
 
-echo "-- tind-feeds (Super+W)"
+echo "-- tind-feeds (Super+J)"
 fk="$work/fk"; mkdir -p "$fk"
 cat > "$fk/flatpak" <<'F'
 #!/bin/bash
@@ -83,13 +83,13 @@ mkdir -p "$home/.var/app/$app"
 expect "later runs: NewsFlash only, no notice" "$(launch)" "^run $app\$"
 expect "arguments pass through" "$(launch --foo)" "^run $app --foo\$"
 
-echo "-- Super+W, leftovers, versions"
+echo "-- Super+J, leftovers, versions"
 dconf="$repo/packages/tind-branding/etc/dconf/db/local.d/00-tind"
 expect "tind-feeds in the custom keybinding list" "$(grep '^custom-keybindings=' "$dconf")" 'custom-keybindings/tind-feeds/'
 sect="$(awk '/^\[org\/gnome\/settings-daemon\/plugins\/media-keys\/custom-keybindings\/tind-feeds\]/{on=1;next} /^\[/{on=0} on' "$dconf")"
-expect "Super+W runs tind-feeds" "$sect" "command='tind-feeds'"
-expect "Super+W binding" "$sect" "binding='<Super>w'"
-expect "Super+W is bound once" "$(grep -ci "binding='<Super>w'" "$dconf")" '^1$'
+expect "Super+J runs tind-feeds" "$sect" "command='tind-feeds'"
+expect "Super+J binding" "$sect" "binding='<Super>j'"
+expect "Super+J is bound once" "$(grep -ci "binding='<Super>j'" "$dconf")" '^1$'
 expect "Hotkey overview lists the news reader" "$(grep -c "'tind-feeds', 'News reader'" "$repo/packages/tind-desktop/usr/bin/tind-hotkeys")" '^1$'
 if [ -e "$extras/usr/lib/systemd/user/tind-feeds-refresh.timer" ]; then fail "the refresh timer is still shipped"; else ok "no refresh timer shipped"; fi
 expect "postinst drops the old timer link" "$(cat "$extras/DEBIAN/postinst")" 'rm -f /etc/systemd/user/timers.target.wants/tind-feeds-refresh.timer'
