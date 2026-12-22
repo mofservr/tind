@@ -1,5 +1,3 @@
-/usr/lib/firefox-esr/defaults/pref/tind-accent.js: present
-/usr/lib/thunderbird/defaults/pref/tind-accent.js: present
 /var/lib/flatpak/overrides/com.spotify.Client: present
 accent tooltip for the teal slot (Aurora): Aurora
 
@@ -28,7 +26,7 @@ tind-enroll apply: no shell errors
 tind-enroll apply: temp dir removed
   persistent keepalive: every 25 seconds
 Link 3 (tind-servr): ~servr.no
-Connection 'tind-servr' (be455a58-372c-418e-b799-ce624ccf102f) successfully deleted.
+Connection 'tind-servr' (81e312a5-a082-41e3-a2fc-7eb9621b2474) successfully deleted.
 Removed this device's private key.
 
 ##### wireguard watchdog
@@ -47,7 +45,7 @@ show.qml
 welcome.png
 
 ##### installer launcher
--rw-r--r-- 1 root root 227 Dec 22 21:19 /usr/share/applications/tind-install.desktop
+-rw-r--r-- 1 root root 227 Dec 22 22:57 /usr/share/applications/tind-install.desktop
 Name=Install Tind
 Exec=/usr/lib/tind/install-launcher
 Icon=tind-logo
@@ -59,8 +57,8 @@ NoDisplay=true
 ai.optin	     developer.optin	  gaming.optin	      security.optin
 communication.optin  entertainment.optin  hardware.optin
 creative.optin	     feeds.optin	  productivity.optin
--rwxr-xr-x 1 root root 6106 Dec 22 21:19 /usr/bin/tind-optins
--rwxr-xr-x 1 root root 2551 Dec 22 21:19 /usr/lib/tind/optin-install
+-rwxr-xr-x 1 root root 6106 Dec 22 22:57 /usr/bin/tind-optins
+-rwxr-xr-x 1 root root 2551 Dec 22 22:57 /usr/lib/tind/optin-install
 -- tind-optins --list (what Tind Apps shows as installed):
 
 ai               [missing]  AI assistant (0/1 installed)
@@ -226,7 +224,7 @@ NTPSynchronized=yes
 enabled
 static
 inactive
--rw-r--r-- 1 root root 0 Dec 22 21:57 /var/lib/tind/apt-refreshed
+-rw-r--r-- 1 root root 0 Dec 22 23:40 /var/lib/tind/apt-refreshed
 57
 APT::Periodic::Update-Package-Lists "1";
 APT::Periodic::Unattended-Upgrade "1";
@@ -249,7 +247,7 @@ Y
 ○ apparmor.service - Load AppArmor profiles
      Loaded: loaded (/usr/lib/systemd/system/apparmor.service; enabled; preset: enabled)
      Active: inactive (dead)
-  Condition: start condition unmet at Tue 2026-12-22 21:56:49 CET; 2min 0s ago
+  Condition: start condition unmet at Tue 2026-12-22 23:40:34 CET; 1min 47s ago
              └─ ConditionPathExists=!/run/live/overlay/work was not met
        Docs: man:apparmor(7)
              https://gitlab.com/apparmor/apparmor/wikis/home/
@@ -268,12 +266,12 @@ tcp 127.0.0.1:631
 tcp 127.0.0.53%lo:53
 tcp 127.0.0.54:53
 tcp [::1]:631
-udp 0.0.0.0:48964
+udp 0.0.0.0:52990
 udp 0.0.0.0:5353
 udp 127.0.0.53%lo:53
 udp 127.0.0.54:53
 udp [::]:5353
-udp [::]:59327
+udp [::]:58275
 
 ##### hardware basics
 active
@@ -290,7 +288,7 @@ intel-microcode 3.20260925.1~deb13u1 ii
 microcode	: 0xffffffff
 Report written to: /tmp/tind-report-test.txt
 Attach that file when you ask for help.
-653 /tmp/tind-report-test.txt
+656 /tmp/tind-report-test.txt
 18
 tind.sources
 proton in the base image (expected: none, it is the Security box): 
@@ -339,36 +337,38 @@ Name=Thunderbird | thunderbird | thunderbird.desktop
 43166	libdnnl3.6
 42827	libnvidia-gpucomp
 42551	fonts-noto-core
-installed packages: 1646
+sort: write failed: 'standard output': Broken pipe
+sort: write error
+installed packages: 1647
 
 ##### journal errors (this boot)
-Dec 22 21:56:51 tind adduser[1120]: The group `powerdev' does not exist.
-Dec 22 21:56:51 tind adduser[1136]: The group `debian-tor' does not exist.
-Dec 22 21:56:55 tind gdm-autologin][1523]: gkr-pam: couldn't unlock the login keyring.
-Dec 22 21:56:56 tind systemd[1531]: Failed to start app-gnome-gnome\x2dkeyring\x2dsecrets-1744.scope - Application launched by gnome-session-binary.
-Dec 22 21:57:02 tind systemd[1531]: Failed to start app-gnome-tind\x2dlive\x2ddock-1916.scope - Application launched by gnome-session-binary.
-Dec 22 21:57:02 tind systemd[1531]: Failed to start app-gnome-user\x2ddirs\x2dupdate\x2dgtk-1925.scope - Application launched by gnome-session-binary.
+Dec 22 23:40:36 tind adduser[1112]: The group `powerdev' does not exist.
+Dec 22 23:40:37 tind adduser[1128]: The group `debian-tor' does not exist.
+Dec 22 23:40:41 tind gdm-autologin][1514]: gkr-pam: couldn't unlock the login keyring.
+Dec 22 23:40:42 tind systemd[1523]: Failed to start app-gnome-gnome\x2dkeyring\x2dpkcs11-1733.scope - Application launched by gnome-session-binary.
+Dec 22 23:40:42 tind systemd[1523]: Failed to start app-gnome-xdg\x2duser\x2ddirs-1751.scope - Application launched by gnome-session-binary.
+Dec 22 23:40:47 tind systemd[1523]: Failed to start app-gnome-tind\x2dlive\x2ddock-1918.scope - Application launched by gnome-session-binary.
 
 ##### gnome-shell journal
-Dec 22 21:56:57 tind gnome-shell[1757]: Running GNOME Shell (using mutter 48.7) as a Wayland display server
-Dec 22 21:56:57 tind gnome-shell[1757]: Enabling experimental feature 'scale-monitor-framebuffer'
-Dec 22 21:56:57 tind gnome-shell[1757]: Enabling experimental feature 'xwayland-native-scaling'
-Dec 22 21:56:59 tind gnome-shell[1757]: Thread 'KMS thread' will be using high priority scheduling
-Dec 22 21:56:59 tind gnome-shell[1757]: pci id for fd 12: 1234:1111, driver (null)
-Dec 22 21:56:59 tind gnome-shell[1757]: pci id for fd 13: 1234:1111, driver (null)
-Dec 22 21:56:59 tind gnome-shell[1757]: kmsro: driver missing
-Dec 22 21:57:00 tind gnome-shell[1757]: Added device '/dev/dri/card0' (bochs-drm) using atomic mode setting.
-Dec 22 21:57:00 tind gnome-shell[1757]: Failed to initialize accelerated iGPU/dGPU framebuffer sharing: Not hardware accelerated
-Dec 22 21:57:00 tind gnome-shell[1757]: Created gbm renderer for '/dev/dri/card0'
-Dec 22 21:57:00 tind gnome-shell[1757]: Boot VGA GPU /dev/dri/card0 selected as primary
-Dec 22 21:57:00 tind gnome-shell[1757]: Using public X11 display :0, (using :1 for managed services)
-Dec 22 21:57:00 tind gnome-shell[1757]: Using Wayland display name 'wayland-0'
-Dec 22 21:57:00 tind gnome-shell[1757]: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW cursor
-Dec 22 21:57:01 tind gnome-shell[1757]: Unset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.
-Dec 22 21:57:02 tind gnome-shell[1757]: Will monitor session 1
-Dec 22 21:57:03 tind gnome-shell[1757]: Error looking up permission: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for geolocation
-Dec 22 21:57:07 tind gnome-shell[1757]: GNOME Shell started at Tue Dec 22 2026 21:57:01 GMT+0100 (Central European Standard Time)
-Dec 22 21:57:07 tind gnome-shell[1757]: Registering session with GDM
+Dec 22 23:40:43 tind gnome-shell[1752]: Running GNOME Shell (using mutter 48.7) as a Wayland display server
+Dec 22 23:40:43 tind gnome-shell[1752]: Enabling experimental feature 'scale-monitor-framebuffer'
+Dec 22 23:40:43 tind gnome-shell[1752]: Enabling experimental feature 'xwayland-native-scaling'
+Dec 22 23:40:45 tind gnome-shell[1752]: Thread 'KMS thread' will be using high priority scheduling
+Dec 22 23:40:45 tind gnome-shell[1752]: pci id for fd 12: 1234:1111, driver (null)
+Dec 22 23:40:45 tind gnome-shell[1752]: pci id for fd 13: 1234:1111, driver (null)
+Dec 22 23:40:45 tind gnome-shell[1752]: kmsro: driver missing
+Dec 22 23:40:45 tind gnome-shell[1752]: Added device '/dev/dri/card0' (bochs-drm) using atomic mode setting.
+Dec 22 23:40:45 tind gnome-shell[1752]: Failed to initialize accelerated iGPU/dGPU framebuffer sharing: Not hardware accelerated
+Dec 22 23:40:45 tind gnome-shell[1752]: Created gbm renderer for '/dev/dri/card0'
+Dec 22 23:40:45 tind gnome-shell[1752]: Boot VGA GPU /dev/dri/card0 selected as primary
+Dec 22 23:40:45 tind gnome-shell[1752]: Using public X11 display :0, (using :1 for managed services)
+Dec 22 23:40:45 tind gnome-shell[1752]: Using Wayland display name 'wayland-0'
+Dec 22 23:40:45 tind gnome-shell[1752]: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW cursor
+Dec 22 23:40:46 tind gnome-shell[1752]: Unset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.
+Dec 22 23:40:47 tind gnome-shell[1752]: Will monitor session 1
+Dec 22 23:40:48 tind gnome-shell[1752]: Error looking up permission: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for geolocation
+Dec 22 23:40:53 tind gnome-shell[1752]: GNOME Shell started at Tue Dec 22 2026 23:40:47 GMT+0100 (Central European Standard Time)
+Dec 22 23:40:53 tind gnome-shell[1752]: Registering session with GDM
 
 ##### daily machine checks
 DAILY failed-units ok
