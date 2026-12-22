@@ -155,13 +155,13 @@ nmap 7.95+dfsg-3 ii
 remmina 1.4.39+dfsg-1+deb13u1 ii 
 sane-airscan 0.99.35-1 ii 
 sane-utils 1.3.1-3+b1 ii 
-signal-desktop 8.38.0 ii 
+signal-desktop 8.39.3 ii 
 strawberry 1.2.10-2 ii 
 telegram-desktop 5.7.2+ds-2~bpo13+2 ii 
 virt-manager 1:5.0.0-5+deb13u1 ii 
 vlc 3.0.24-0+deb13u1 ii 
 wireshark 4.4.19-0+deb13u1 ii 
-code 1.151.0-1797318014 ii 
+code 1.151.1-1797643246 ii 
 gamemode 1.8.2-2 ii 
 gh 2.46.0-3 ii 
 git 1:2.47.3-0+deb13u1 ii 
@@ -172,8 +172,8 @@ steam-installer 1:1.0.0.83~ds-3 ii
 wine 10.0~repack-6 ii 
 wine32 10.0~repack-6 ii 
 winetricks 20250102-1 ii 
-1.151.0
-b0a88f1ae0e77a6c2f8c67a67ff4f514ab307a97
+1.151.1
+5333c1dd678257d8b3d71cbd683e0923ad2d3d0d
 bp.list
 claude-desktop.sources
 debian.sources
