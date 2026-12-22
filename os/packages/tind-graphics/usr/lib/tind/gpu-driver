@@ -28,7 +28,7 @@ card() {
     command -v nvidia-detect >/dev/null 2>&1 || { echo unknown; return; }
     rec="$(nvidia-detect 2>/dev/null)"
     if grep -qE '^[[:space:]]+nvidia-driver[[:space:]]*$' <<<"$rec"; then echo supported
-    elif grep -qiE 'not supported|^[[:space:]]+nvidia-.*driver' <<<"$rec"; then echo unsupported
+    elif grep -qiE 'not supported|only supported|legacy driver|^[[:space:]]+nvidia-.*driver' <<<"$rec"; then echo unsupported
     else echo unknown; fi
 }
 
@@ -48,6 +48,10 @@ roots() {
 }
 gone() { awk '$1 == "Remv" || $1 == "Purg" {print $2}' | sort -u; }
 
+# never taken along. Mesa's 32-bit libraries are not in it: they only ever go when nothing but NVIDIA's 32-bit part used
+# them (libnvidia-egl-gbm1:i386 brings mesa-libgallium:i386); what Steam and Wine use stays by itself.
+KEEP='^(tind-|linux-image-|gdm3|gnome-shell|network-manager|systemd|grub-)|^mesa-[^:]*$'
+
 remove() {
     local r before all set sim manual
     mapfile -t r < <(roots)
@@ -58,8 +62,8 @@ remove() {
     all="$(gone <<<"$sim")"
     set="$({ printf '%s\n' "${r[@]}"; comm -23 <(echo "$all") <(echo "$before"); } | sort -u)"
     manual="$(comm -12 <(echo "$set") <(apt-mark showmanual 2>/dev/null | sort -u) | grep -vxF "$(printf '%s\n' "${r[@]}")")"
-    if [ -n "$manual" ] || grep -qE '^(tind-|linux-image-|gdm3|gnome-shell|mesa-|network-manager|systemd|grub-)' <<<"$set"; then
-        log "left in place: removing the driver would also remove $(echo "${manual:-$(grep -E '^(tind-|linux-image-|gdm3|gnome-shell|mesa-|network-manager|systemd|grub-)' <<<"$set")}" | tr '\n' ' ')"
+    if [ -n "$manual" ] || grep -qE "$KEEP" <<<"$set"; then
+        log "left in place: removing the driver would also remove $(echo "${manual:-$(grep -E "$KEEP" <<<"$set")}" | tr '\n' ' ')"
         return 0
     fi
     log "removing $(wc -l <<<"$set") packages: $(tr '\n' ' ' <<<"$set")"

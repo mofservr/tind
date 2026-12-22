@@ -23,9 +23,9 @@ for p in $(sed 's/^[A-Za-z]*://; s/,/ /g' <<<"$dep $(sed 's/^Recommends://' <<<"
 V=550
 for a in amd64 i386; do
     for l in libglx-nvidia0 libnvidia-glcore; do deb "$l" $V $a "Multi-Arch: same"; done
-    deb nvidia-driver-libs $V $a "Multi-Arch: same" "Depends: libglx-nvidia0, libnvidia-glcore"
+    deb nvidia-driver-libs $V $a "Multi-Arch: same" "Depends: libglx-nvidia0, libnvidia-glcore$([ $a = amd64 ] || echo ", mesa-libgallium")"
     deb nvidia-vulkan-icd $V $a "Multi-Arch: same" "Depends: libglx-nvidia0"
-    deb mesa-vulkan-drivers 1 $a "Multi-Arch: same"
+    deb mesa-vulkan-drivers 1 $a "Multi-Arch: same"; deb mesa-libgallium 1 $a "Multi-Arch: same"
 done
 deb nvidia-driver $V amd64 "Depends: nvidia-driver-libs, nvidia-alternative, nvidia-kernel-dkms, xserver-xorg-video-nvidia" "Recommends: nvidia-settings, nvidia-persistenced"
 deb nvidia-kernel-dkms $V amd64 "Depends: dkms, nvidia-kernel-support" "Recommends: firmware-nvidia-gsp"

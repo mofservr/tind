@@ -18,6 +18,7 @@ printf '#!/bin/sh\nexit 101\n' > /usr/sbin/policy-rc.d; chmod +x /usr/sbin/polic
 mkdir -p /opt/fake
 cat > /opt/fake/lspci <<'F'
 #!/bin/sh
+[ "$1" = --version ] && exec /usr/bin/lspci --version   # nvidia-detect asks this first; not together with -F
 exec /usr/bin/lspci -F /opt/fake/computer "$@"
 F
 chmod +x /opt/fake/lspci
