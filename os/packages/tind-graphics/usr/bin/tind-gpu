@@ -2,6 +2,8 @@
 # tind-gpu: show graphics hardware and driver state.
 #   tind-gpu            status
 #   tind-gpu secureboot enroll the key that signs NVIDIA modules (Secure Boot)
+#   tind-gpu remove-driver  after taking an NVIDIA card out for good: remove its driver
+# The driver is installed and removed by itself (/usr/lib/tind/gpu-driver).
 case "${1:-status}" in
     status)
         echo "== GPUs"; lspci -nnk | grep -A3 -iE 'vga|3d controller|display controller' || true
@@ -15,6 +17,7 @@ case "${1:-status}" in
         else
             echo "no NVIDIA GPU"
         fi
+        echo "automatic: $(/usr/lib/tind/gpu-driver status)"
         echo; echo "== Vulkan"; vulkaninfo --summary 2>/dev/null | grep -E 'deviceName|driverName' || echo "vulkaninfo found no device" ;;
     secureboot)
         [ "$(id -u)" -eq 0 ] || exec pkexec "$0" secureboot
@@ -24,5 +27,8 @@ case "${1:-status}" in
         mod="$(dkms status 2>/dev/null | sed -n 's#^\(nvidia-current/[^,:]*\)[,:].*#\1#p' | head -1)"
         if [ -n "$mod" ]; then dkms remove "$mod" --all >/dev/null 2>&1 || true; dkms autoinstall; fi
         echo "Reboot, and in the blue MOK screen choose Enroll MOK with the password you set." ;;
-    *) echo "usage: tind-gpu [status|secureboot]" >&2; exit 1 ;;
+    remove-driver)
+        [ "$(id -u)" -eq 0 ] || exec pkexec "$0" remove-driver
+        exec /usr/lib/tind/gpu-driver forget ;;
+    *) echo "usage: tind-gpu [status|secureboot|remove-driver]" >&2; exit 1 ;;
 esac

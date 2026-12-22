@@ -28,8 +28,14 @@ Eight boxes: Games, Developer tools, Entertainment, Creative, Communication, Pro
 - `/usr/lib/tind/setup-hardware`: hplip, sane-utils, sane-airscan.
 - `/usr/lib/tind/setup-feeds` (the News reader box, in Tind Apps only, not in the installer): NewsFlash from Flathub (`io.gitlab.news_flash.NewsFlash`; GTK 4 and libadwaita, so it follows the light and dark theme). The user picks FreshRSS in NewsFlash and logs in to nyhet'r (`https://nyhetr.servr.no/api/greader.php`) with the FreshRSS username and the separate API password; NewsFlash keeps the login and syncs by itself. `tind-feeds` (Super+J) opens NewsFlash, or Tind Apps when it is not installed, and the first time shows a notice with the server address (NewsFlash cannot be preset). `/usr/share/tind/feeds/nrk.opml` is the preselected feed list, imported once on the server's web page.
 
-## Graphics drivers (always on the ISO)
-`tind-graphics`: NVIDIA 550 (DKMS), Mesa Vulkan/VA-API/VDPAU, AMD graphics firmware, Intel media driver. Old NVIDIA cards fall back to nouveau (`tind-gpu-check.service`). With Secure Boot on, `tind-gpu secureboot` enrolls a per-machine signing key (login prompt offers it).
+## Graphics drivers
+`tind-graphics`: Mesa Vulkan/VA-API/VDPAU, AMD graphics firmware, Intel media driver, and NVIDIA 550 from Debian (DKMS) where it belongs. **NVIDIA's driver follows the hardware by itself** (since Tind 1.1, `/usr/lib/tind/gpu-driver`):
+- The ISO carries the driver, so an install on an NVIDIA computer needs no internet. The installer removes it, with the tools that build its kernel module, when there is no card that Debian's driver supports.
+- Computers installed before 1.1 without such a card lose the driver at the first boot after the update (`tind-gpu-driver.service`).
+- A supported card that is added later gets the driver at the next boot, in the background (needs internet, then a restart; a notice at login says so). If it cannot be built, it is taken out again and the open driver stays.
+- Once a card has been seen the driver stays, also while the card is away (external cards). `sudo tind-gpu remove-driver` removes it for good. A driver from somewhere else, and anything installed by hand that needs NVIDIA's libraries, is left alone.
+- Cards too old for the driver use the open nouveau driver (`tind-gpu-check.service`). With Secure Boot on, `tind-gpu secureboot` enrolls a per-machine signing key (a login prompt offers it).
+- `tind-gpu` shows the card, the driver and the last change; `journalctl -u tind-gpu-driver` shows why.
 
 ## Flatpak
 Used for small apps only: Discord, ProtonUp-Qt, Spotify, Bitwarden, Upscayl, NewsFlash, Tor Browser (and Telegram or Strawberry if Debian lacks them), plus the GNOME everyday apps and utilities opt-ins.

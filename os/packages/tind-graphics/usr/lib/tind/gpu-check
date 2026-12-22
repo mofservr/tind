@@ -1,7 +1,7 @@
 #!/bin/bash
 # Runs every boot before the display manager.
 # 1. Vulkan: hide NVIDIA's Vulkan ICD file when the machine has no NVIDIA GPU that the packaged driver
-#    supports. Debian's nvidia-vulkan-icd is installed on every Tind machine, and its ICD file makes
+#    supports. nvidia-vulkan-icd can still be installed there (the live session, or until gpu-driver removed it), and its ICD file makes
 #    vulkaninfo print a loader error ("libGLX_nvidia.so.0") on AMD and Intel machines. The file is hidden with
 #    a local dpkg diversion (survives package upgrades) and put back when a supported NVIDIA GPU is present.
 # 2. If an NVIDIA GPU is present but nvidia-detect does not recommend the packaged driver (card too old),

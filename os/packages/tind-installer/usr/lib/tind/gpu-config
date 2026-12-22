@@ -1,0 +1,8 @@
+#!/bin/bash
+# Installer job: a computer without an NVIDIA card does not keep NVIDIA's driver (tind-graphics, gpu-driver).
+# Everything it needs is on the image. It never fails the installation: if something goes wrong the driver stays, as in
+# older Tind versions, and gpu-driver tries again at the first start.
+CHROOT="$(mount | grep proc | grep calamares | awk '{print $3}' | sed -e 's#/proc##g' | head -1)"
+[ -n "$CHROOT" ] && [ -x "$CHROOT/usr/lib/tind/gpu-driver" ] || { echo " * gpu: no installed system found, skipping"; exit 0; }
+chroot "$CHROOT" /usr/lib/tind/gpu-driver installer || echo " * gpu: could not remove the driver, the first start tries again"
+exit 0

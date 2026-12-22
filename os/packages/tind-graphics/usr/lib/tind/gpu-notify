@@ -1,7 +1,25 @@
 #!/bin/bash
-# At login: if Secure Boot blocks the NVIDIA driver, offer to enroll a key (asks once per boot).
+# At login, on computers with an NVIDIA card: tell how installing its driver goes (gpu-driver does it in the background
+# when a card was added), and if Secure Boot blocks the driver, offer to enroll a key (asks once per boot).
+lspci -nn 2>/dev/null | grep -qiE '(vga|3d|display).*\[10de:' || exit 0
+state=/var/lib/tind/gpu-driver
+last=""; told=""
+booted="$(date -d "$(uptime -s)" +%s)"
+for _ in $(seq 1 240); do
+    cur="$(cat "$state" 2>/dev/null)"
+    [ "$(stat -c %Y "$state" 2>/dev/null || echo 0)" -ge "$booted" ] || cur=""   # an older boot's result is no news
+    if [ "$cur" != "$last" ]; then
+        case "$cur" in
+            installing) [ -n "$told" ] || notify-send -i video-display "NVIDIA graphics" "Installing the driver for your graphics card in the background. This can take a while."; told=1 ;;
+            installed) notify-send -i video-display "NVIDIA graphics" "The driver for your graphics card is installed. Restart to use it."; exit 0 ;;
+            failed) notify-send -i dialog-warning "NVIDIA graphics" "The driver for your graphics card could not be installed. The open driver is used instead."; exit 0 ;;
+        esac
+        last="$cur"
+    fi
+    case "$cur" in installing|offline) sleep 15 ;; *) break ;; esac
+done
+dpkg-query -W -f='${db:Status-Abbrev}' nvidia-kernel-dkms 2>/dev/null | grep -q '^ii' || exit 0
 command -v mokutil >/dev/null 2>&1 || exit 0
-lspci -nn | grep -qiE '(vga|3d|display).*\[10de:' || exit 0
 mokutil --sb-state 2>/dev/null | grep -qi 'SecureBoot enabled' || exit 0
 lsmod | grep -q '^nvidia ' && exit 0
 stamp="/run/user/$(id -u)/tind-gpu-notify"

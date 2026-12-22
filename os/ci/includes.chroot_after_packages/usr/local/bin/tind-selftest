@@ -283,6 +283,14 @@ if [ "$sgg" = enabled ] && [ "$sgu" = active ] && echo "$sgc" | grep -q '^Sleep 
 else
     daily sleep-guard "FAIL (global $sgg, user $sgu, tind-ice $sgi, check: $(echo "$sgc" | head -1))"
 fi
+# NVIDIA's driver follows the hardware (tind-graphics 0.1.10, 22 Dec 2026). This VM has no such card, so the installer
+# must have left the driver out; the first boot finding something to remove means the installer's step did not work.
+if ! grep -qw boot=live /proc/cmdline; then
+    gd="$(journalctl -u tind-gpu-driver -b -o cat --no-pager 2>/dev/null | grep '^gpu-driver:' | cut -c1-300)"
+    gl="$(dpkg-query -W -f='${db:Status-Abbrev} ${binary:Package}\n' | awk '$1 == "ii" {print $2}' | grep -E '^(nvidia-(driver|kernel|vulkan|settings|alternative)|libnvidia|libcuda|xserver-xorg-video-nvidia|dkms|linux-headers|linux-kbuild)' | tr '\n' ' ')"
+    echo "gpu-driver: $(/usr/lib/tind/gpu-driver status); boot: ${gd:-no log}; left: ${gl:-nothing}; root uses $(df -h --output=used / | tail -1)"
+    if [ -z "$gl" ] && grep -q 'nothing to do' <<<"$gd" && ! grep -q removing <<<"$gd"; then daily gpu-driver ok; else daily gpu-driver "FAIL left: ${gl:-nothing}, boot: ${gd:-no log}"; fi
+fi
 # encrypted installs only (the installer test's luks modes): root and swap are unlocked through the packages from the image
 if findmnt -n -o SOURCE / | grep -q '^/dev/mapper/luks'; then
     ci="$(dpkg-query -W -f='${db:Status-Abbrev}' cryptsetup-initramfs 2>/dev/null || true)"

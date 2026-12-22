@@ -1,0 +1,6 @@
+---
+type:       "job"
+name:       "tindgpu"
+interface:  "process"
+command:    "/usr/lib/tind/gpu-config"
+timeout:    900

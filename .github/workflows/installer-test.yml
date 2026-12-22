@@ -156,6 +156,7 @@ jobs:
             tr -d '\r' < logs/serial-installed.log | grep -a '^DAILY ' > logs/daily.log || true
             cat logs/daily.log
             [ "$(grep -ac '^DAILY [a-z-]* ok' logs/daily.log)" -ge 4 ] || { echo "DAILY CHECKS: fewer than four passed (see above)"; touch logs/DAILY_FAILED; }
+            grep -aq '^DAILY gpu-driver ok' logs/daily.log || { echo "GPU DRIVER: the installer left NVIDIA's driver on a computer without such a card"; touch logs/GPU_FAILED; }
             if [ "$LUKS" = yes ]; then
               grep -aq '^DAILY disk-encryption ok' logs/daily.log || { echo "DISK ENCRYPTION: the installed system did not unlock and pass (see 590 and 591 screenshots)"; touch logs/LUKS_FAILED; }
             else
@@ -172,6 +173,7 @@ jobs:
           } 2>&1 | tee logs/installer.log
           for d in shots1 shots2; do for f in $d/*.png; do if [ -e "$f" ]; then cp "$f" "logs/$d-$(basename "$f")"; fi; done; done
           test ! -e logs/INSTALL_FAILED
+          test ! -e logs/GPU_FAILED
           test ! -e logs/DAILY_FAILED
           test ! -e logs/RENAME_FAILED
           test ! -e logs/LUKS_FAILED

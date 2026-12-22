@@ -38,6 +38,8 @@ jobs:
             os/scripts/test-publish-apt.sh || rc=1
             echo "== GPU fallback for old NVIDIA cards"
             os/scripts/test-gpu-check.sh || rc=1
+            echo "== NVIDIA's driver follows the hardware (test-gpu-driver; the gpu job does it with Debian's packages)"
+            os/scripts/test-gpu-driver.sh || rc=1
             echo "== AI box: redaction on a planted log, the local service, both remote adapters against a fake provider"
             python3 -B os/scripts/test-ai.py || rc=1
             echo "== AI box: Python syntax"
@@ -369,6 +371,45 @@ jobs:
           name: boot-logs
           path: logs/
 
+  gpu:
+    # gpu-driver removes and installs Debian's real NVIDIA packages in a container, for made-up computers. Only when
+    # tind-graphics or its test changed, and with every ISO. A failure fails the build, so nothing is published.
+    needs: packages
+    runs-on: ubuntu-24.04
+    container: debian:trixie
+    timeout-minutes: 45
+    steps:
+      - name: Install git
+        run: apt-get update -qq && apt-get install -y -qq --no-install-recommends git ca-certificates >/dev/null
+      - uses: actions/checkout@v4
+      - name: Is there anything to test
+        id: plan
+        env:
+          BEFORE: ${{ github.event.before }}
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          case "$MSG" in *"[skip iso]"*) ;; *) echo "run=yes" >> "$GITHUB_OUTPUT"; exit 0 ;; esac
+          if [ -n "$BEFORE" ] && git fetch -q --depth=1 origin "$BEFORE" 2>/dev/null \
+             && [ -z "$(git diff --name-only "$BEFORE" HEAD -- os/packages/tind-graphics os/scripts/test-gpu-real.sh)" ]; then
+            echo "no change to tind-graphics: nothing to test"
+          else
+            echo "run=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/download-artifact@v4
+        if: steps.plan.outputs.run
+        with:
+          name: tind-debs
+          path: debs
+      - name: Remove and install the real driver
+        if: steps.plan.outputs.run
+        run: mkdir -p logs; TIND_THROWAWAY=1 os/scripts/test-gpu-real.sh debs/tind-graphics_*_all.deb 2>&1 | tee logs/gpu-real.log
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.plan.outputs.run
+        with:
+          name: gpu-logs
+          path: logs/
+
   ai:
     # The AI box is served from apt.servr.no and is not on the ISO, so the boot job never sees it. This job installs this
     # push's tind-ai packages in a booted Tind and tests the walls for real (os/ci/ai-vm). It runs when the push touches
@@ -432,7 +473,7 @@ jobs:
 
   publish-logs:
     # Actions log downloads are not reachable from Claude's workspace, so push the logs to a branch.
-    needs: [packages, iso, boot, ai]
+    needs: [packages, iso, boot, ai, gpu]
     if: always()
     runs-on: ubuntu-24.04
     permissions:
@@ -448,7 +489,7 @@ jobs:
           GH_REF: ${{ github.ref_name }}
           GH_SHA: ${{ github.sha }}
           GH_RUN: ${{ github.run_id }}
-          RESULTS: "packages=${{ needs.packages.result }} iso=${{ needs.iso.result }} boot=${{ needs.boot.result }} ai=${{ needs.ai.result }}"
+          RESULTS: "packages=${{ needs.packages.result }} iso=${{ needs.iso.result }} boot=${{ needs.boot.result }} ai=${{ needs.ai.result }} gpu=${{ needs.gpu.result }}"
         run: |
           set -eu
           git clone --depth 1 --branch ci-logs "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" out 2>/dev/null \

@@ -1,7 +1,7 @@
 # What Tind has and has not been tested on
 
 Plain words, for friends and for the release notes. "Tested" means it ran on a real machine, not only in the
-automatic build tests. Last updated 22 December 2026 (Tind 1, Stetind).
+automatic build tests. Last updated 22 December 2026 (Tind 1.1, Stetind).
 
 Tind is Debian 13 with a thin layer on top. Hardware support itself (graphics, Wi-Fi, Bluetooth, sound, laptops,
 printers) comes from Debian and is not retested here. This list covers only what Tind changes: its packages, the
@@ -27,6 +27,8 @@ installer setup, boot fixes, the NVIDIA setup and the update channels.
 - Installs with **Encrypt system** ticked (22 Dec), on UEFI and legacy BIOS, without internet: the disk is unlocked with
   the passphrase at the start. Use only the letters a to z and digits in the passphrase: the boot menu asks for it with
   an American keyboard layout.
+- NVIDIA's driver following the hardware (22 Dec): removed by the installer without a card, removed and installed with
+  Debian's real packages for made-up computers. No real NVIDIA card has been in a Tind computer yet.
 - Hiding NVIDIA's Vulkan file on machines without an NVIDIA card (the logic is tested with faked commands).
 - The tunnel to servr.no picking its address (31 Oct, tested with faked commands): the server's home-network address at
   home, the public one elsewhere, following you between networks, and staying off when you switch it off.

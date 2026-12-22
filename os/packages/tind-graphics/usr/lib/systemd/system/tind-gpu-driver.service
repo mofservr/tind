@@ -1,0 +1,21 @@
+[Unit]
+Description=NVIDIA's driver follows the hardware (installed with a card, removed without)
+Documentation=file:/usr/lib/tind/gpu-driver
+Wants=network-online.target
+After=network-online.target tind-debian-components.service tind-apt-refresh.service tind-gpu-check.service
+ConditionKernelCommandLine=!boot=live
+# offline or apt busy: up to a day of tries, five minutes apart, then again at the next boot
+StartLimitIntervalSec=1d
+StartLimitBurst=200
+
+[Service]
+# not oneshot: installing the driver takes minutes and must not hold up the boot
+Type=exec
+ExecStart=/usr/lib/tind/gpu-driver auto
+Restart=on-failure
+RestartSec=5min
+KillMode=mixed
+TimeoutStopSec=15min
+
+[Install]
+WantedBy=multi-user.target
