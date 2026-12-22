@@ -55,7 +55,7 @@ hw amd; run auto > /tmp/r.log 2>&1 || { tail -30 /tmp/r.log; fail "removing ende
 list > /tmp/after; echo "removed: $(comm -23 /tmp/full /tmp/after | tr '\n' ' ')"
 echo "size: $full MB, then $(size) MB"
 if [ -z "$(nv)" ]; then ok "nothing of the driver is left"; else fail "left: $(nv | tr '\n' ' ')"; grep '^gpu-driver' /tmp/r.log | cut -c1-600; fi
-for p in tind-graphics nvidia-detect mesa-vulkan-drivers mesa-vulkan-drivers:i386 libgl1-mesa-dri mesa-va-drivers vulkan-tools mokutil firmware-amd-graphics; do
+for p in tind-graphics nvidia-detect mesa-vulkan-drivers mesa-vulkan-drivers:i386 libgl1-mesa-dri mesa-va-drivers sudo xserver-xorg-core keyboard-configuration gcc vulkan-tools mokutil firmware-amd-graphics; do
     dpkg-query -W -f='${db:Status-Abbrev}\n' "$p" 2>/dev/null | grep -q '^ii' || fail "$p went with it"
 done
 if apt-get check -qq; then ok "apt is consistent"; else fail "apt is broken"; fi

@@ -31,9 +31,10 @@ deb nvidia-driver $V amd64 "Depends: nvidia-driver-libs, nvidia-alternative, nvi
 deb nvidia-kernel-dkms $V amd64 "Depends: dkms, nvidia-kernel-support" "Recommends: firmware-nvidia-gsp"
 deb nvidia-settings $V amd64 "Depends: libxnvctrl0"; deb nvidia-detect $V amd64
 for p in nvidia-alternative xserver-xorg-video-nvidia nvidia-persistenced nvidia-kernel-support libxnvctrl0 firmware-nvidia-gsp firmware-nvidia-graphics; do deb $p $V amd64; done
-deb dkms 3 all "Depends: gcc, make, patch" "Recommends: linux-headers-686-pae | linux-headers-amd64"
+deb dkms 3 all "Depends: gcc, make, patch" "Recommends: linux-headers-686-pae | linux-headers-amd64, sudo"
 deb linux-headers-amd64 6.12 amd64 "Depends: linux-headers-6.12, linux-kbuild-6.12"
-for p in linux-headers-6.12 linux-kbuild-6.12 gcc make patch old-orphan leftover steam-installer linux-image-amd64 gnome-shell; do deb $p 1 amd64; done
+deb linux-headers-6.12 1 amd64 "Depends: linux-kbuild-6.12"
+for p in linux-kbuild-6.12 gcc make patch sudo old-orphan leftover steam-installer linux-image-amd64 gnome-shell; do deb $p 1 amd64; done
 deb firmware-misc-nonfree 1 all "Recommends: firmware-nvidia-graphics"; deb xone-dkms 1 all "Depends: dkms"
 deb leftover 1 amd64 "Depends: old-orphan"; deb my-cuda-app 1 amd64 "Depends: nvidia-driver-libs"
 deb tind-graphics 0.1.9 all "Depends: curl, gnupg, dkms, mokutil, linux-headers-amd64, nvidia-driver, nvidia-kernel-dkms, nvidia-vulkan-icd, nvidia-detect, mesa-vulkan-drivers" "Recommends: nvidia-settings"
@@ -90,9 +91,9 @@ hw() {   # amd | new (a supported card) | old | blank
         blank) : > "$w/lspci"; : > "$w/detect" ;;
     esac
 }
-NV="nvidia-driver nvidia-kernel-dkms nvidia-driver-libs nvidia-vulkan-icd nvidia-settings nvidia-alternative nvidia-kernel-support nvidia-persistenced libglx-nvidia0 libnvidia-glcore libxnvctrl0 xserver-xorg-video-nvidia firmware-nvidia-gsp"
-BUILD="dkms gcc make patch linux-headers-amd64 linux-headers-6.12 linux-kbuild-6.12"
-KEEP="tind-graphics nvidia-detect mesa-vulkan-drivers firmware-misc-nonfree firmware-nvidia-graphics gnome-shell linux-image-amd64"
+NV="nvidia-driver nvidia-kernel-dkms nvidia-driver-libs nvidia-vulkan-icd nvidia-settings nvidia-alternative nvidia-kernel-support nvidia-persistenced libglx-nvidia0 libnvidia-glcore xserver-xorg-video-nvidia firmware-nvidia-gsp"
+BUILD="dkms linux-headers-amd64 linux-headers-6.12 linux-kbuild-6.12"
+KEEP="sudo gcc make patch libxnvctrl0 tind-graphics nvidia-detect mesa-vulkan-drivers firmware-misc-nonfree firmware-nvidia-graphics gnome-shell linux-image-amd64"
 (cd "$repo" && apt-ftparchive packages . > Packages 2>/dev/null)
 
 echo "-- upgrade from 0.1.9 on a computer without a card, then the first boot"
@@ -105,7 +106,7 @@ apt-get -s --autoremove dist-upgrade > "$w/out"; grep -qE '^Remv (nvidia-driver|
 apti tind-graphics
 run auto || fail "auto failed: $(tail -3 "$w/out")"
 # shellcheck disable=SC2086
-want "no card: the driver and everything only it needed is gone" none $NV
+want "no card: the driver is gone" none $NV
 # shellcheck disable=SC2086
 want "no card: the module build tools are gone" none $BUILD
 # shellcheck disable=SC2086
@@ -125,7 +126,7 @@ want "card added: the driver and headers are installed" all nvidia-driver nvidia
 [ "$(cat "$TIND_STATE_DIR/gpu-driver")" = installed ] && ok "card added: the login notice asks for a restart" || fail "state is $(cat "$TIND_STATE_DIR/gpu-driver")"
 hw amd; run auto; said "card gone for now: the driver stays" "there has been one"
 want "card gone for now: still installed" all nvidia-driver
-run forget; want "tind-gpu remove-driver: gone" none nvidia-driver nvidia-kernel-dkms
+run forget; want "tind-gpu remove-driver: gone, with the tools" none nvidia-driver nvidia-kernel-dkms $BUILD
 
 echo "-- installer, live session, unreadable hardware"
 index; root inst; hw new; apti tind-graphics gnome-shell
@@ -150,7 +151,8 @@ want "something installed by hand needs it: untouched" all nvidia-driver my-cuda
 root xone; hw amd; apti tind-graphics xone-dkms; run auto; want "another kernel module: the driver goes" none nvidia-driver
 want "another kernel module: the build tools stay" all xone-dkms dkms gcc linux-headers-amd64
 root dev; hw amd; apti tind-graphics gcc make; apt-mark manual gcc make > /dev/null; run auto; want "a compiler installed by hand stays" all gcc make
-want "a compiler installed by hand does not keep the driver" none nvidia-driver patch
+root hdr; hw amd; apti tind-graphics; apt-mark manual linux-headers-6.12 >/dev/null; run auto; want "headers installed by hand: they stay with their tools, the driver goes" all linux-headers-6.12 linux-kbuild-6.12
+want "headers installed by hand: the driver is gone" none nvidia-driver nvidia-kernel-dkms
 
 echo "-- the driver does not build"
 root bad; hw amd; apti tind-graphics; run auto; hw new

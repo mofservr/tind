@@ -289,6 +289,7 @@ if ! grep -qw boot=live /proc/cmdline; then
     gd="$(journalctl -u tind-gpu-driver -b -o cat --no-pager 2>/dev/null | grep '^gpu-driver:' | cut -c1-300)"
     gl="$(dpkg-query -W -f='${db:Status-Abbrev} ${binary:Package}\n' | awk '$1 == "ii" {print $2}' | grep -E '^(nvidia-(driver|kernel|vulkan|settings|alternative)|libnvidia|libcuda|xserver-xorg-video-nvidia|dkms|linux-headers|linux-kbuild)' | tr '\n' ' ')"
     echo "gpu-driver: $(/usr/lib/tind/gpu-driver status); boot: ${gd:-no log}; left: ${gl:-nothing}; root uses $(df -h --output=used / | tail -1)"
+    echo "gpu-driver: unused now, left for apt autoremove: $(apt-get -s autoremove 2>/dev/null | awk '$1 == "Remv" {print $2}' | tr '\n' ' ')"
     if [ -z "$gl" ] && grep -q 'nothing to do' <<<"$gd" && ! grep -q removing <<<"$gd"; then daily gpu-driver ok; else daily gpu-driver "FAIL left: ${gl:-nothing}, boot: ${gd:-no log}"; fi
 fi
 # encrypted installs only (the installer test's luks modes): root and swap are unlocked through the packages from the image

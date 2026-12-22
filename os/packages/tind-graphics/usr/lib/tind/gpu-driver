@@ -7,8 +7,8 @@
 # The ISO carries the driver, so an install on an NVIDIA computer needs no internet. A card that is added later gets the
 # driver from Debian, which needs internet and a restart.
 # Removing is careful: never after a card has been seen on this computer (an external card, or one switched off in the
-# BIOS, may come back), never a driver from somewhere else than Debian, and never when apt would take a package along
-# that somebody installed by hand. When the hardware cannot be read, nothing happens.
+# BIOS, may come back), never a driver from somewhere else than Debian, and never when apt would take
+# anything else along. When the hardware cannot be read, nothing happens.
 set -u
 STATE="${TIND_STATE_DIR:-/var/lib/tind}"
 CMDLINE="${TIND_CMDLINE:-/proc/cmdline}"
@@ -32,40 +32,37 @@ card() {
     else echo unknown; fi
 }
 
-# the packages Tind itself names; everything below them is apt's to work out
-roots() {
-    local p
-    for p in nvidia-driver nvidia-driver-full nvidia-driver-libs nvidia-kernel-dkms nvidia-open-kernel-dkms nvidia-vulkan-icd \
-             nvidia-settings nvidia-driver-libs:i386 nvidia-vulkan-icd:i386; do
-        installed "$p" && echo "$p"
-    done
-    # the tools that build its kernel module, unless another module or the user needs them
-    if ! dpkg-query -W -f='${db:Status-Abbrev} ${Package}\n' '*-dkms' 2>/dev/null | awk '$1 == "ii" && $2 !~ /^nvidia-/ {f = 1} END {exit !f}'; then
-        for p in dkms linux-headers-amd64; do
-            installed "$p" && [ -n "$(apt-mark showauto "$p" 2>/dev/null)" ] && echo "$p"
-        done
-    fi
+# Only NVIDIA's own packages go, by name, and the tools that build its kernel module. Never apt's autoremove: what the
+# driver brought along may be useful otherwise (dkms recommends sudo, the driver the X server). nvidia-detect and
+# nouveau's firmware stay.
+NAMES='^(nvidia-|libnvidia-|lib(gl1|glx|egl|gles)-nvidia|libcuda1|libnvcuvid1|libnvoptix1|xserver-xorg-video-nvidia|glx-(alternative|diversions)|update-glx|firmware-nvidia-gsp)'
+# the ones Tind installs by name, so "installed by hand" says nothing about them
+OURS='^nvidia-(driver|driver-full|driver-libs|kernel-dkms|open-kernel-dkms|vulkan-icd|settings)(:i386)?$'
+
+# installed packages, also half installed ones; the computer's own architecture has no suffix, as in apt's output
+packages() { dpkg-query -W -f='${db:Status-Abbrev} ${binary:Package}\n' 2>/dev/null | awk '$1 !~ /^.[nc]/ {print $2}' | sed "s/:$(dpkg --print-architecture)\$//" | sort -u; }
+nvidia_packages() { packages | grep -E "$NAMES" | grep -v '^nvidia-detect'; }
+# dkms and the kernel headers, unless another module needs them or somebody installed them by hand
+tools() {
+    packages | grep -E -- '-dkms(:|$)' | grep -qv '^nvidia-' && return
+    comm -12 <(packages | grep -E '^(dkms|linux-headers-.*|linux-kbuild-.*)$') <(apt-mark showauto 2>/dev/null | sort -u)
 }
 gone() { awk '$1 == "Remv" || $1 == "Purg" {print $2}' | sort -u; }
 
-# never taken along. Mesa's 32-bit libraries are not in it: they only ever go when nothing but NVIDIA's 32-bit part used
-# them (libnvidia-egl-gbm1:i386 brings mesa-libgallium:i386); what Steam and Wine use stays by itself.
-KEEP='^(tind-|linux-image-|gdm3|gnome-shell|network-manager|systemd|grub-)|^mesa-[^:]*$'
-
 remove() {
-    local r before all set sim manual
-    mapfile -t r < <(roots)
+    local nv manual set sim extra="" ok=""
     installed nvidia-driver || installed nvidia-kernel-dkms || installed nvidia-vulkan-icd || { log "NVIDIA's driver is not installed: nothing to do"; return 0; }
-    # what goes = the named packages and what only they needed; packages that were unused before stay out of it
-    before="$(apt-get -s autoremove 2>/dev/null | gone)"
-    sim="$(apt-get -s --autoremove purge "${r[@]}" 2>&1)" || { log "apt cannot remove the driver: $(grep '^E:' <<<"$sim" | head -2 | tr '\n' ' ')"; return 1; }
-    all="$(gone <<<"$sim")"
-    set="$({ printf '%s\n' "${r[@]}"; comm -23 <(echo "$all") <(echo "$before"); } | sort -u)"
-    manual="$(comm -12 <(echo "$set") <(apt-mark showmanual 2>/dev/null | sort -u) | grep -vxF "$(printf '%s\n' "${r[@]}")")"
-    if [ -n "$manual" ] || grep -qE "$KEEP" <<<"$set"; then
-        log "left in place: removing the driver would also remove $(echo "${manual:-$(grep -E "$KEEP" <<<"$set")}" | tr '\n' ' ')"
-        return 0
-    fi
+    nv="$(nvidia_packages)"
+    manual="$(comm -12 <(echo "$nv") <(apt-mark showmanual 2>/dev/null | sort -u) | grep -vE "$OURS")"
+    if [ -n "$manual" ]; then log "left in place: installed by hand: $(tr '\n' ' ' <<<"$manual")"; return 0; fi
+    # first with the tools, then without; only when apt takes nothing else along and brings nothing new
+    for set in "$(printf '%s\n%s\n' "$nv" "$(tools)" | grep . | sort -u)" "$nv"; do
+        # shellcheck disable=SC2086
+        sim="$(apt-get -s purge $set 2>&1)" || { extra="$(grep '^E:' <<<"$sim" | head -2)"; continue; }
+        extra="$({ comm -13 <(echo "$set") <(gone <<<"$sim"); awk '$1 == "Inst" {print "(new) " $2}' <<<"$sim"; } | grep .)"
+        [ -n "$extra" ] || { ok=1; break; }
+    done
+    if [ -z "$ok" ]; then log "left in place: removing the driver would also change $(tr '\n' ' ' <<<"$extra")"; return 0; fi
     log "removing $(wc -l <<<"$set") packages: $(tr '\n' ' ' <<<"$set")"
     # shellcheck disable=SC2086
     "${APT[@]}" purge $set || { log "removing failed"; return 1; }
@@ -89,13 +86,15 @@ install_driver() {
         say offline; log "could not download the driver, will try again"; return 1
     fi
     if "${APT[@]}" install "${want[@]}"; then
+        # not "installed by hand": tind-graphics recommends them, and they may go again
+        apt-mark auto nvidia-driver nvidia-kernel-dkms nvidia-vulkan-icd nvidia-settings linux-headers-amd64 >/dev/null 2>&1
         rm -f "$STATE/gpu-driver-failed"; say installed; log "NVIDIA's driver installed: it is used after a restart"; return 0
     fi
     # never leave apt broken: take it out again and stay on the open driver
     log "installing failed: removing it again, the open driver stays in use"
     mkdir -p "$STATE"; echo "$try" > "$STATE/gpu-driver-failed"
     # shellcheck disable=SC2046
-    "${APT[@]}" purge $(roots) || true
+    "${APT[@]}" purge $(nvidia_packages) || true
     "${APT[@]}" -f install || true
     say failed; return 0
 }
