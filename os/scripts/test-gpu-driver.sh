@@ -29,8 +29,11 @@ for a in amd64 i386; do
 done
 deb nvidia-driver $V amd64 "Depends: nvidia-driver-libs, nvidia-alternative, nvidia-kernel-dkms, xserver-xorg-video-nvidia" "Recommends: nvidia-settings, nvidia-persistenced"
 deb nvidia-kernel-dkms $V amd64 "Depends: dkms, nvidia-kernel-support" "Recommends: firmware-nvidia-gsp"
+# the X server wants a video driver: on Tind that was NVIDIA's alone, so apt wanted to bring all others (CI, 22 Dec 2026)
+deb xserver-xorg 1 amd64 "Depends: xserver-xorg-video-all | xorg-driver-video"; deb xserver-xorg-video-all 1 amd64
+deb xserver-xorg-video-nvidia $V amd64 "Provides: xorg-driver-video"; deb xserver-xorg-video-fbdev 1 amd64 "Provides: xorg-driver-video"
 deb nvidia-settings $V amd64 "Depends: libxnvctrl0"; deb nvidia-detect $V amd64
-for p in nvidia-alternative xserver-xorg-video-nvidia nvidia-persistenced nvidia-kernel-support libxnvctrl0 firmware-nvidia-gsp firmware-nvidia-graphics; do deb $p $V amd64; done
+for p in nvidia-alternative nvidia-persistenced nvidia-kernel-support libxnvctrl0 firmware-nvidia-gsp firmware-nvidia-graphics; do deb $p $V amd64; done
 deb dkms 3 all "Depends: gcc, make, patch" "Recommends: linux-headers-686-pae | linux-headers-amd64, sudo"
 deb linux-headers-amd64 6.12 amd64 "Depends: linux-headers-6.12, linux-kbuild-6.12"
 deb linux-headers-6.12 1 amd64 "Depends: linux-kbuild-6.12"
@@ -93,12 +96,12 @@ hw() {   # amd | new (a supported card) | old | blank
 }
 NV="nvidia-driver nvidia-kernel-dkms nvidia-driver-libs nvidia-vulkan-icd nvidia-settings nvidia-alternative nvidia-kernel-support nvidia-persistenced libglx-nvidia0 libnvidia-glcore xserver-xorg-video-nvidia firmware-nvidia-gsp"
 BUILD="dkms linux-headers-amd64 linux-headers-6.12 linux-kbuild-6.12"
-KEEP="sudo gcc make patch libxnvctrl0 tind-graphics nvidia-detect mesa-vulkan-drivers firmware-misc-nonfree firmware-nvidia-graphics gnome-shell linux-image-amd64"
+KEEP="xserver-xorg sudo gcc make patch libxnvctrl0 tind-graphics nvidia-detect mesa-vulkan-drivers firmware-misc-nonfree firmware-nvidia-graphics gnome-shell linux-image-amd64"
 (cd "$repo" && apt-ftparchive packages . > Packages 2>/dev/null)
 
 echo "-- upgrade from 0.1.9 on a computer without a card, then the first boot"
 root amd; hw amd
-apti tind-graphics=0.1.9 firmware-misc-nonfree gnome-shell linux-image-amd64 leftover
+apti tind-graphics=0.1.9 firmware-misc-nonfree gnome-shell linux-image-amd64 leftover xserver-xorg
 apt-mark auto leftover >/dev/null; deb tind-graphics "$ver" all "$dep" "$rec"; index
 # shellcheck disable=SC2086
 want "0.1.9 has the driver and the build tools" all $NV $BUILD
@@ -129,7 +132,7 @@ want "card gone for now: still installed" all nvidia-driver
 run forget; want "tind-gpu remove-driver: gone, with the tools" none nvidia-driver nvidia-kernel-dkms $BUILD
 
 echo "-- installer, live session, unreadable hardware"
-index; root inst; hw new; apti tind-graphics gnome-shell
+index; root inst; hw new; apti tind-graphics gnome-shell xserver-xorg
 # shellcheck disable=SC2086
 want "the ISO's install has the driver" all $NV $BUILD
 run installer; want "installer with a card: the driver stays" all nvidia-driver dkms

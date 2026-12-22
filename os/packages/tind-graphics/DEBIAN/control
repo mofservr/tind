@@ -1,10 +1,10 @@
 Package: tind-graphics
-Version: 0.1.10
+Version: 0.1.11
 Architecture: all
 Maintainer: Morten <morten@servr.no>
 Section: metapackages
 Priority: optional
-Depends: curl, gnupg, mokutil, nvidia-detect, mesa-vulkan-drivers, libgl1-mesa-dri, mesa-va-drivers, mesa-vdpau-drivers, firmware-amd-graphics, vulkan-tools, mesa-utils, pciutils
+Depends: curl, gnupg, mokutil, nvidia-detect, mesa-vulkan-drivers, libgl1-mesa-dri, mesa-va-drivers, mesa-vdpau-drivers, firmware-amd-graphics, vulkan-tools, mesa-utils, pciutils, xserver-xorg-video-fbdev
 Recommends: nvidia-driver, nvidia-kernel-dkms, nvidia-vulkan-icd, nvidia-settings, linux-headers-amd64, intel-media-va-driver-non-free
 Installed-Size: 4
 Description: Tind graphics: NVIDIA, Mesa, Vulkan and video drivers
@@ -13,4 +13,5 @@ Description: Tind graphics: NVIDIA, Mesa, Vulkan and video drivers
  with a card it supports. The driver is recommended, not required: the ISO
  carries it, the installer and a boot-time check remove it where there is no
  such card, and install it when one is added. Cards too old for it use the open
- nouveau driver. Games and developer tools are separate: see tind-extras.
+ nouveau driver. The X server wants one video driver package; fbdev is it (tiny,
+ only used when the built-in modesetting driver cannot be), so NVIDIA's may go. Games and developer tools are separate: see tind-extras.

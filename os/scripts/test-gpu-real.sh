@@ -40,7 +40,7 @@ list() { dpkg-query -W -f='${db:Status-Abbrev} ${binary:Package}\n' | awk '$1 ==
 size() { dpkg-query -W -f='${Installed-Size}\n' | awk '{s += $1} END {print int(s / 1024)}'; }
 
 echo "== install tind-graphics as on the ISO"
-apt-get install -y "$deb" nvidia-driver-libs:i386 mesa-vulkan-drivers:i386 > /tmp/i.log 2>&1 || { tail -30 /tmp/i.log; fail "tind-graphics does not install"; exit 1; }
+apt-get install -y "$deb" xserver-xorg nvidia-driver-libs:i386 mesa-vulkan-drivers:i386 > /tmp/i.log 2>&1 || { tail -30 /tmp/i.log; fail "tind-graphics does not install"; exit 1; }
 if [ "$(nv | grep -cE '^nvidia-(driver|kernel-dkms)$')" = 2 ]; then ok "the driver comes with it"; else fail "the driver did not come with it"; fi
 full="$(size)"; list > /tmp/full
 
@@ -55,7 +55,7 @@ hw amd; run auto > /tmp/r.log 2>&1 || { tail -30 /tmp/r.log; fail "removing ende
 list > /tmp/after; echo "removed: $(comm -23 /tmp/full /tmp/after | tr '\n' ' ')"
 echo "size: $full MB, then $(size) MB"
 if [ -z "$(nv)" ]; then ok "nothing of the driver is left"; else fail "left: $(nv | tr '\n' ' ')"; grep '^gpu-driver' /tmp/r.log | cut -c1-600; fi
-for p in tind-graphics nvidia-detect mesa-vulkan-drivers mesa-vulkan-drivers:i386 libgl1-mesa-dri mesa-va-drivers sudo xserver-xorg-core keyboard-configuration gcc vulkan-tools mokutil firmware-amd-graphics; do
+for p in tind-graphics nvidia-detect mesa-vulkan-drivers mesa-vulkan-drivers:i386 libgl1-mesa-dri mesa-va-drivers sudo xserver-xorg keyboard-configuration gcc vulkan-tools mokutil firmware-amd-graphics; do
     dpkg-query -W -f='${db:Status-Abbrev}\n' "$p" 2>/dev/null | grep -q '^ii' || fail "$p went with it"
 done
 if apt-get check -qq; then ok "apt is consistent"; else fail "apt is broken"; fi
