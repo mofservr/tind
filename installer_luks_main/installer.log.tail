@@ -105,7 +105,7 @@ Secure Boot: ON (OVMF secboot code, Microsoft keys)
 99 {'shot': '50-install-16'}
 100 {'wait': 60}
 101 {'shot': '50-install-17'}
-disk used after install: 7455014912 bytes
+disk used after install: 7426506752 bytes
 == the root partition on the disk itself
 NAME      SIZE FSTYPE
 nbd0       30G 
@@ -135,8 +135,8 @@ ENCRYPTED: yes, and no plain ext4 or swap
 14 {'wait': 90}
 15 {'shot': '604-installed-04'}
 16 {'wait': 90}
-disk size: 8.89 GiB
-    disk size: 8.89 GiB
+disk size: 8.99 GiB
+    disk size: 8.99 GiB
 == daily-machine checks of the installed system (roadmap d1; the installer test fails if one is not ok)
 DAILY failed-units ok
 DAILY silent-updates-configured ok
@@ -149,5 +149,7 @@ DAILY uplink-dns ok
 DAILY wired-profiles ok
 DAILY no-caffeine ok
 DAILY sleep-guard ok
+DAILY gpu-driver FAIL left: dkms libcuda1:amd64 libnvidia-allocator1:amd64 libnvidia-cfg1:amd64 libnvidia-egl-gbm1:amd64 libnvidia-egl-wayland1:amd64 libnvidia-eglcore:amd64 libnvidia-encode1:amd64 libnvidia-glcore:amd64 libnvidia-glvkspirv:amd64 libnvidia-gpucomp:amd64 libnvidia-ml1:amd64 libnvidia-pkcs11-openssl3:amd64 libnvidia-ptxjitcompiler1:amd64 libnvidia-rtcore:amd64 linux-headers-6.12.122+deb13-amd64 linux-headers-6.12.122+deb13-common linux-headers-amd64 linux-kbuild-6.12.122+deb13 nvidia-alternative nvidia-driver nvidia-driver-bin nvidia-driver-libs:amd64 nvidia-kernel-common nvidia-kernel-dkms nvidia-kernel-support nvidia-settings nvidia-vulkan-common nvidia-vulkan-icd:amd64 xserver-xorg-video-nvidia , boot: gpu-driver: left in place: removing the driver would also change (new) xserver-xorg-video-all (new) xserver-xorg-video-amdgpu (new) libdrm-radeon1 (new) xserver-xorg-video-radeon (new) xserver-xorg-video-ati (new) xserver-xorg-video-fbdev (new) libdrm-nouveau2 (new) xserver-xorg-video-nouveau (new) 
 DAILY disk-encryption ok
 DAILY info autostart-update-entries: none
+GPU DRIVER: the installer left NVIDIA's driver on a computer without such a card

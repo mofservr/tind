@@ -1,4 +1,3 @@
--rwxr-xr-x 1 root root 2551 Dec 22 17:54 /usr/lib/tind/optin-install
 -- tind-optins --list (what Tind Apps shows as installed):
 
 ai               [missing]  AI assistant (0/1 installed)
@@ -69,7 +68,7 @@ overrideServerUrl=https://lagrr.servr.no
 tind
 bgrt ceratopsian debian-theme details emerald fade-in futureprototype glow homeworld joy lines moonlight script softwaves solar spacefun spinfinity spinner text tind tribar 
 default.plymouth: /usr/share/plymouth/themes/default.plymouth
-cmdline: BOOT_IMAGE=/boot/vmlinuz-6.12.122+deb13-amd64 root=UUID=c90123ff-1e65-4193-8d79-633301631560 ro quiet cryptdevice=UUID=ac37c78b-9eac-4a84-917a-6923917eab4c:luks-ac37c78b-9eac-4a84-917a-6923917eab4c root=/dev/mapper/luks-ac37c78b-9eac-4a84-917a-6923917eab4c splash resume=/dev/mapper/luks-4311e2ac-50ed-42f2-8470-f5025bca8ee6
+cmdline: BOOT_IMAGE=/boot/vmlinuz-6.12.122+deb13-amd64 root=UUID=55f4813b-db0f-488b-a1b1-121953ab6830 ro quiet cryptdevice=UUID=1ee4c017-da07-4e08-b61a-f1d4e2a65695:luks-1ee4c017-da07-4e08-b61a-f1d4e2a65695 root=/dev/mapper/luks-1ee4c017-da07-4e08-b61a-f1d4e2a65695 splash resume=/dev/mapper/luks-d5388294-be64-4ec3-985a-c0c11ab5b860
 
 ##### grub defaults
 90-tind.cfg
@@ -93,9 +92,9 @@ sr0                                           1024M
 vda                                             30G             
 ├─vda1                                         300M vfat        /boot/efi
 ├─vda2                                        21.4G crypto_LUKS 
-│ └─luks-ac37c78b-9eac-4a84-917a-6923917eab4c 21.4G ext4        /
+│ └─luks-1ee4c017-da07-4e08-b61a-f1d4e2a65695 21.4G ext4        /
 └─vda3                                         8.3G crypto_LUKS 
-  └─luks-4311e2ac-50ed-42f2-8470-f5025bca8ee6  8.3G swap        [SWAP]
+  └─luks-d5388294-be64-4ec3-985a-c0c11ab5b860  8.3G swap        [SWAP]
 
 ##### extras chosen in the installer
 cat: /var/lib/tind/pending-extras: No such file or directory
@@ -129,7 +128,7 @@ The following NEW packages will be installed:
 Need to get 3,812 kB of archives.
 After this operation, 6,112 kB of additional disk space will be used.
 Get:1 http://deb.debian.org/debian trixie/main amd64 hunspell-no all 1:25.2.3-1 [3,812 kB]
-Fetched 3,812 kB in 0s (27.0 MB/s)
+Fetched 3,812 kB in 0s (47.5 MB/s)
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading
 Removing myspell-nb (2.2-4) ...
 Removing myspell-nn (2.2-4) ...
@@ -172,6 +171,7 @@ SecureBoot enabled
 
 == NVIDIA
 no NVIDIA GPU
+automatic: card none, driver 550.163.01-2, last no change
 
 == Vulkan
 	deviceName         = llvmpipe (LLVM 19.1.7, 256 bits)
@@ -207,7 +207,7 @@ NTPSynchronized=yes
 enabled
 static
 inactive
--rw-r--r-- 1 root root 0 Dec 22 19:01 /var/lib/tind/apt-refreshed
+-rw-r--r-- 1 root root 0 Dec 22 22:25 /var/lib/tind/apt-refreshed
 52
 APT::Periodic::Update-Package-Lists "1";
 APT::Periodic::Unattended-Upgrade "1";
@@ -229,12 +229,12 @@ lsm: lockdown,capability,landlock,yama,apparmor,tomoyo,bpf,ipe,ima,evm
 Y
 ● apparmor.service - Load AppArmor profiles
      Loaded: loaded (/usr/lib/systemd/system/apparmor.service; enabled; preset: enabled)
-     Active: active (exited) since Tue 2026-12-22 19:01:41 CET; 2min 26s ago
- Invocation: bd7e819fcf984325922b6aa07ede7095
+     Active: active (exited) since Tue 2026-12-22 22:25:39 CET; 2min 2s ago
+ Invocation: 97ca966f67c942ab86a6ebeb9bcdd4fd
        Docs: man:apparmor(7)
              https://gitlab.com/apparmor/apparmor/wikis/home/
-    Process: 629 ExecStart=/lib/apparmor/apparmor.systemd reload (code=exited, status=0/SUCCESS)
-   Main PID: 629 (code=exited, status=0/SUCCESS)
+    Process: 626 ExecStart=/lib/apparmor/apparmor.systemd reload (code=exited, status=0/SUCCESS)
+   Main PID: 626 (code=exited, status=0/SUCCESS)
 apparmor module is loaded.
 142 profiles are loaded.
 20 profiles are in enforce mode.
@@ -251,11 +251,11 @@ tcp 127.0.0.1:631
 tcp 127.0.0.53%lo:53
 tcp 127.0.0.54:53
 tcp [::1]:631
-udp 0.0.0.0:43136
+udp 0.0.0.0:48712
 udp 0.0.0.0:5353
 udp 127.0.0.53%lo:53
 udp 127.0.0.54:53
-udp [::]:42902
+udp [::]:49012
 udp [::]:5353
 
 ##### hardware basics
@@ -270,10 +270,10 @@ firmware-brcm80211 20250410-2 ii
 firmware-mediatek 20250410-2 ii 
 fwupd 2.0.20-1~deb13u1 ii 
 intel-microcode 3.20260925.1~deb13u1 ii 
-microcode	: 0xffffffff
+microcode	: 0x1000434
 Report written to: /tmp/tind-report-test.txt
 Attach that file when you ask for help.
-716 /tmp/tind-report-test.txt
+717 /tmp/tind-report-test.txt
 18
 tind.sources
 proton in the base image (expected: none, it is the Security box): 
@@ -330,34 +330,31 @@ Name=Tind Apps | tind-optins | tind-optins.desktop
 installed packages: 1619
 
 ##### journal errors (this boot)
-Dec 22 19:01:42 tindtest gdm-autologin][1201]: gkr-pam: couldn't unlock the login keyring.
-Dec 22 19:01:43 tindtest systemd[1210]: Failed to start app-gnome-gnome\x2dkeyring\x2dsecrets-1444.scope - Application launched by gnome-session-binary.
-Dec 22 19:01:43 tindtest systemd[1210]: Failed to start app-gnome-gnome\x2dkeyring\x2dssh-1437.scope - Application launched by gnome-session-binary.
-Dec 22 19:01:45 tindtest systemd[1210]: Failed to start app-gnome-im\x2dlaunch-1580.scope - Application launched by gnome-session-binary.
-Dec 22 19:01:45 tindtest systemd[1210]: Failed to start app-gnome-user\x2ddirs\x2dupdate\x2dgtk-1651.scope - Application launched by gnome-session-binary.
+Dec 22 22:25:40 tindtest gdm-autologin][1198]: gkr-pam: couldn't unlock the login keyring.
+Dec 22 22:25:40 tindtest systemd[1207]: Failed to start app-gnome-gnome\x2dkeyring\x2dsecrets-1359.scope - Application launched by gnome-session-binary.
 
 ##### gnome-shell journal
-Dec 22 19:01:43 tindtest gnome-shell[1458]: Running GNOME Shell (using mutter 48.7) as a Wayland display server
-Dec 22 19:01:43 tindtest gnome-shell[1458]: Enabling experimental feature 'scale-monitor-framebuffer'
-Dec 22 19:01:43 tindtest gnome-shell[1458]: Enabling experimental feature 'xwayland-native-scaling'
-Dec 22 19:01:43 tindtest gnome-shell[1458]: pci id for fd 12: 1234:1111, driver (null)
-Dec 22 19:01:43 tindtest gnome-shell[1458]: pci id for fd 13: 1234:1111, driver (null)
-Dec 22 19:01:43 tindtest gnome-shell[1458]: kmsro: driver missing
-Dec 22 19:01:43 tindtest gnome-shell[1458]: Thread 'KMS thread' will be using high priority scheduling
-Dec 22 19:01:43 tindtest gnome-shell[1458]: Added device '/dev/dri/card0' (bochs-drm) using atomic mode setting.
-Dec 22 19:01:43 tindtest gnome-shell[1458]: Failed to initialize accelerated iGPU/dGPU framebuffer sharing: Not hardware accelerated
-Dec 22 19:01:43 tindtest gnome-shell[1458]: Created gbm renderer for '/dev/dri/card0'
-Dec 22 19:01:43 tindtest gnome-shell[1458]: Boot VGA GPU /dev/dri/card0 selected as primary
-Dec 22 19:01:44 tindtest gnome-shell[1458]: Using public X11 display :0, (using :1 for managed services)
-Dec 22 19:01:44 tindtest gnome-shell[1458]: Using Wayland display name 'wayland-0'
-Dec 22 19:01:44 tindtest gnome-shell[1458]: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW cursor
-Dec 22 19:01:44 tindtest gnome-shell[1458]: Unset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.
-Dec 22 19:01:45 tindtest gnome-shell[1458]: Will monitor session 1
-Dec 22 19:01:45 tindtest gnome-shell[1458]: Error looking up permission: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for geolocation
-Dec 22 19:01:48 tindtest gnome-shell[1458]: GNOME Shell started at Tue Dec 22 2026 19:01:44 GMT+0100 (Central European Standard Time)
-Dec 22 19:01:48 tindtest gnome-shell[1458]: Registering session with GDM
-Dec 22 19:02:13 tindtest gnome-shell[1458]: Error calling StartServiceByName for org.freedesktop.UPower.PowerProfiles: Timeout was reached
-Dec 22 19:02:48 tindtest gnome-shell[1458]: Received property Actions with type aa{sv} does not match expected type as in the expected interface
+Dec 22 22:25:41 tindtest gnome-shell[1372]: Running GNOME Shell (using mutter 48.7) as a Wayland display server
+Dec 22 22:25:41 tindtest gnome-shell[1372]: Enabling experimental feature 'scale-monitor-framebuffer'
+Dec 22 22:25:41 tindtest gnome-shell[1372]: Enabling experimental feature 'xwayland-native-scaling'
+Dec 22 22:25:41 tindtest gnome-shell[1372]: pci id for fd 12: 1234:1111, driver (null)
+Dec 22 22:25:41 tindtest gnome-shell[1372]: Thread 'KMS thread' will be using high priority scheduling
+Dec 22 22:25:41 tindtest gnome-shell[1372]: pci id for fd 13: 1234:1111, driver (null)
+Dec 22 22:25:41 tindtest gnome-shell[1372]: kmsro: driver missing
+Dec 22 22:25:41 tindtest gnome-shell[1372]: Added device '/dev/dri/card0' (bochs-drm) using atomic mode setting.
+Dec 22 22:25:41 tindtest gnome-shell[1372]: Failed to initialize accelerated iGPU/dGPU framebuffer sharing: Not hardware accelerated
+Dec 22 22:25:41 tindtest gnome-shell[1372]: Created gbm renderer for '/dev/dri/card0'
+Dec 22 22:25:41 tindtest gnome-shell[1372]: Boot VGA GPU /dev/dri/card0 selected as primary
+Dec 22 22:25:41 tindtest gnome-shell[1372]: Using public X11 display :0, (using :1 for managed services)
+Dec 22 22:25:41 tindtest gnome-shell[1372]: Using Wayland display name 'wayland-0'
+Dec 22 22:25:41 tindtest gnome-shell[1372]: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW cursor
+Dec 22 22:25:42 tindtest gnome-shell[1372]: Unset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.
+Dec 22 22:25:42 tindtest gnome-shell[1372]: Will monitor session 1
+Dec 22 22:25:42 tindtest gnome-shell[1372]: Error looking up permission: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for geolocation
+Dec 22 22:25:46 tindtest gnome-shell[1372]: GNOME Shell started at Tue Dec 22 2026 22:25:42 GMT+0100 (Central European Standard Time)
+Dec 22 22:25:46 tindtest gnome-shell[1372]: Registering session with GDM
+Dec 22 22:26:09 tindtest gnome-shell[1372]: Error calling StartServiceByName for org.freedesktop.UPower.PowerProfiles: Failed to activate service 'org.freedesktop.UPower.PowerProfiles': timed out (service_start_timeout=25000ms)
+Dec 22 22:26:24 tindtest gnome-shell[1372]: Received property Actions with type aa{sv} does not match expected type as in the expected interface
 
 ##### daily machine checks
 DAILY failed-units ok
@@ -384,17 +381,20 @@ sleep-guard check: No app holds a lock.
 sleep-guard check: Automatic suspend: after 15 min
 sleep-guard menu: tind-ice  Version: 10  State: ACTIVE, warnings: none
 DAILY sleep-guard ok
-disk-encryption: root /dev/mapper/luks-ac37c78b-9eac-4a84-917a-6923917eab4c, cryptsetup-initramfs ii , swap /dev/dm-1 (crypt part disk), offline files gone
-luks-ac37c78b-9eac-4a84-917a-6923917eab4c UUID=ac37c78b-9eac-4a84-917a-6923917eab4c     /crypto_keyfile.bin luks,discard,keyscript=/bin/cat
-luks-4311e2ac-50ed-42f2-8470-f5025bca8ee6 UUID=4311e2ac-50ed-42f2-8470-f5025bca8ee6     /crypto_keyfile.bin luks,discard,keyscript=/bin/cat
--rw------- 1 root root 140622149 Dec 22 18:44 /boot/initrd.img-6.12.122+deb13-amd64
--rw------- 1 root root      2048 Dec 22 18:43 /crypto_keyfile.bin
+gpu-driver: card none, driver 550.163.01-2, last no change; boot: gpu-driver: left in place: removing the driver would also change (new) xserver-xorg-video-all (new) xserver-xorg-video-amdgpu (new) libdrm-radeon1 (new) xserver-xorg-video-radeon (new) xserver-xorg-video-ati (new) xserver-xorg-video-fbdev (new) libdrm-nouveau2 (new) xserver-xorg-video-nouveau (new) ; left: dkms libcuda1:amd64 libnvidia-allocator1:amd64 libnvidia-cfg1:amd64 libnvidia-egl-gbm1:amd64 libnvidia-egl-wayland1:amd64 libnvidia-eglcore:amd64 libnvidia-encode1:amd64 libnvidia-glcore:amd64 libnvidia-glvkspirv:amd64 libnvidia-gpucomp:amd64 libnvidia-ml1:amd64 libnvidia-pkcs11-openssl3:amd64 libnvidia-ptxjitcompiler1:amd64 libnvidia-rtcore:amd64 linux-headers-6.12.122+deb13-amd64 linux-headers-6.12.122+deb13-common linux-headers-amd64 linux-kbuild-6.12.122+deb13 nvidia-alternative nvidia-driver nvidia-driver-bin nvidia-driver-libs:amd64 nvidia-kernel-common nvidia-kernel-dkms nvidia-kernel-support nvidia-settings nvidia-vulkan-common nvidia-vulkan-icd:amd64 xserver-xorg-video-nvidia ; root uses  7.1G
+gpu-driver: unused now, left for apt autoremove: 
+DAILY gpu-driver FAIL left: dkms libcuda1:amd64 libnvidia-allocator1:amd64 libnvidia-cfg1:amd64 libnvidia-egl-gbm1:amd64 libnvidia-egl-wayland1:amd64 libnvidia-eglcore:amd64 libnvidia-encode1:amd64 libnvidia-glcore:amd64 libnvidia-glvkspirv:amd64 libnvidia-gpucomp:amd64 libnvidia-ml1:amd64 libnvidia-pkcs11-openssl3:amd64 libnvidia-ptxjitcompiler1:amd64 libnvidia-rtcore:amd64 linux-headers-6.12.122+deb13-amd64 linux-headers-6.12.122+deb13-common linux-headers-amd64 linux-kbuild-6.12.122+deb13 nvidia-alternative nvidia-driver nvidia-driver-bin nvidia-driver-libs:amd64 nvidia-kernel-common nvidia-kernel-dkms nvidia-kernel-support nvidia-settings nvidia-vulkan-common nvidia-vulkan-icd:amd64 xserver-xorg-video-nvidia , boot: gpu-driver: left in place: removing the driver would also change (new) xserver-xorg-video-all (new) xserver-xorg-video-amdgpu (new) libdrm-radeon1 (new) xserver-xorg-video-radeon (new) xserver-xorg-video-ati (new) xserver-xorg-video-fbdev (new) libdrm-nouveau2 (new) xserver-xorg-video-nouveau (new) 
+disk-encryption: root /dev/mapper/luks-1ee4c017-da07-4e08-b61a-f1d4e2a65695, cryptsetup-initramfs ii , swap /dev/dm-1 (crypt part disk), offline files gone
+luks-1ee4c017-da07-4e08-b61a-f1d4e2a65695 UUID=1ee4c017-da07-4e08-b61a-f1d4e2a65695     /crypto_keyfile.bin luks,discard,keyscript=/bin/cat
+luks-d5388294-be64-4ec3-985a-c0c11ab5b860 UUID=d5388294-be64-4ec3-985a-c0c11ab5b860     /crypto_keyfile.bin luks,discard,keyscript=/bin/cat
+-rw------- 1 root root 140466972 Dec 22 22:08 /boot/initrd.img-6.12.122+deb13-amd64
+-rw------- 1 root root      2048 Dec 22 22:07 /crypto_keyfile.bin
 DAILY disk-encryption ok
 DAILY info autostart-update-entries: none
 INFO vulkan-nvidia-icd: tind diversions=1 nvidia icd files=/usr/share/vulkan/icd.d/nvidia_icd.json.tind-no-nvidia  vulkaninfo loader errors=0
 
 ##### wired profile rename test
-[32mWired connection 1[0m:[32m4d93150f-8b12-3ea8-87da-f7ad70cd9427[0m:[32m802-3-ethernet[0m:[32menp1s0[0m:[32m/run/NetworkManager/system-connections/Wired connection 1.nmconnection[0m
-[32;2mlo[0m:[32;2m41ad2798-f149-492d-9560-5d7e9aa6f832[0m:[32;2mloopback[0m:[32;2mlo[0m:[32;2m/run/NetworkManager/system-connections/lo.nmconnection[0m
-RENAME-SETUP saved 4d93150f-8b12-3ea8-87da-f7ad70cd9427 on enp1s0: interface-name=enp1s0 mac=
+[32mWired connection 1[0m:[32ma8da0cff-599f-37ed-9a1b-bc619334d1e6[0m:[32m802-3-ethernet[0m:[32menp1s0[0m:[32m/run/NetworkManager/system-connections/Wired connection 1.nmconnection[0m
+[32;2mlo[0m:[32;2mec3b196c-a441-4847-9b7c-e6651ef02f5d[0m:[32;2mloopback[0m:[32;2mlo[0m:[32;2m/run/NetworkManager/system-connections/lo.nmconnection[0m
+RENAME-SETUP saved a8da0cff-599f-37ed-9a1b-bc619334d1e6 on enp1s0: interface-name=enp1s0 mac=
 =====TIND-SELFTEST-END=====
