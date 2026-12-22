@@ -9,7 +9,7 @@ Debian's own updates are unchanged.
 
 | Channel | What it serves | Who follows it |
 |---|---|---|
-| `stable` | a package version **14 days** after it first appeared on `next` | every ISO install (the default) |
+| `stable` | every package version **14 days** after it first appeared on `next` | every ISO install (the default) |
 | `next` | every version built from `main`, at once | Morten's own computers |
 
 Show or change the channel: `tind-channel`, `sudo tind-channel next`, `sudo tind-channel stable`
@@ -21,11 +21,16 @@ extension shows after the next login.
 
 1. Push to `main`. When the `build` workflow is green (ISO boot test included), `publish-apt` puts the new
    versions on `next` within minutes.
-2. A daily job (03:17 UTC) promotes a version to `stable` once it has been on `next` for 14 days.
+2. A daily job (03:17 UTC) promotes a version to `stable` once it has been on `next` for 14 days. **Every version has
+   its own clock** (since 22 Dec 2026): a newer version does not restart or cancel the wait of the ones before it, so
+   `stable` is what `next` was 14 days ago. Versions that `next` has moved past wait in the pool and in
+   `state/first-seen.json` until `stable` has them. (Before that date only the newest version was remembered, so
+   frequent updates kept starting the 14 days over and some packages never reached `stable`.)
 3. **Every changed package needs a higher `Version:`** in its `DEBIAN/control`; publishing refuses a package
    whose contents changed under an already published version (apt would never offer it).
 4. **A bad version caught within the 14 days:** add a line `package version` to `os/packages/WITHDRAWN`, push a
-   fixed package with a higher version. `stable` keeps serving the last good version until the fix has aged.
+   fixed package with a higher version. `stable` skips the withdrawn version and goes on with the others, each on its
+   own clock. This also works for a version `next` has already moved past.
 5. **A genuine emergency fix:** Actions > publish-apt > Run workflow > tick *fast_track* (promotes the current
    versions to `stable` at once).
 6. A version that already reached `stable` cannot be pulled back by apt; ship a higher version that undoes it.

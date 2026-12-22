@@ -84,6 +84,48 @@ expect "$(suite_ver s9d stable tind-branding)" "$newver2" "withdrawal: the fixed
 run s8 20 "$t/debs2" s3 TIND_APT_FAST_TRACK=1
 expect "$(suite_ver s8 stable tind-branding)" "$newver" "fast-track promotes at once"
 
+# ---- every version on its own clock: newer versions never hold back the ones before them -----------------------
+mk() {   # DIR VERSION: the debs with tind-branding at VERSION
+    local d; d="$(mktemp -d -p "$t")"; mkdir -p "$t/$1"; cp "$t"/debs1/tind-*.deb "$t/$1/"; rm "$t/$1"/tind-branding_*.deb
+    dpkg-deb -R "$t"/debs1/tind-branding_*_all.deb "$d/x"; sed -i "s/^Version: .*/Version: $2/" "$d/x/DEBIAN/control"
+    dpkg-deb --root-owner-group -Zxz --build "$d/x" "$t/$1/tind-branding_${2}_all.deb" >/dev/null
+}
+pool() { [ -f "$t/$1/pool/main/tind-branding/tind-branding_${2}_all.deb" ] && echo yes || echo no; }
+mk v1 9.1; mk v2 9.2; mk v3 9.3; mk v4 9.4
+run r0  0  "$t/v1" ""
+run r5  5  "$t/v2" r0
+expect "$(suite_ver r5 next tind-branding)"    "9.2" "rolling, day 5: next serves the second version only"
+expect "$(pool r5 9.1)" yes                          "rolling, day 5: the first version waits in the pool"
+run r10 10 "$t/v3" r5
+run r14 14 "$t/v3" r10
+expect "$(suite_ver r14 stable tind-branding)" "9.1" "rolling, day 14: the first version reaches stable although two newer ones came"
+expect "$(suite_ver r14 next tind-branding)"   "9.3" "rolling, day 14: next stays on the newest"
+run r18 18 "$t/v4" r14
+expect "$(suite_ver r18 stable tind-branding)" "9.1" "rolling, day 18: stable unchanged, a fourth version arrives"
+run r19 19 "$t/v4" r18
+expect "$(suite_ver r19 stable tind-branding)" "9.2" "rolling, day 19: the second version, 14 days after its own start"
+expect "$(pool r19 9.1)" no                          "rolling, day 19: the version stable has passed leaves the pool"
+expect "$(jq -r '.first_seen | has("tind-branding_9.1")' "$t/r19/state/first-seen.json")" false "rolling, day 19: and the state"
+run r40 40 "$t/v4" r19
+expect "$(suite_ver r40 stable tind-branding)" "9.4" "rolling, day 40 after a gap: stable goes straight to the newest old enough"
+expect "$(find "$t/r40/pool/main/tind-branding" -name '*.deb' | wc -l)" 1 "rolling, day 40: nothing left waiting"
+run r25 25 "$t/v4" r19
+expect "$(suite_ver r25 stable tind-branding)" "9.3" "rolling, day 25: the third version"
+echo "tind-branding 9.2" > "$t/WITHDRAWN"
+run rw19 19 "$t/v4" r18
+expect "$(suite_ver rw19 stable tind-branding)" "9.1" "rolling, withdrawn while waiting: skipped"
+expect "$(pool rw19 9.2)" no                          "rolling, withdrawn while waiting: out of the pool"
+run rw24 24 "$t/v4" rw19
+expect "$(suite_ver rw24 stable tind-branding)" "9.3" "rolling, withdrawn while waiting: the next one is not held back"
+: > "$t/WITHDRAWN"
+run rf 11 "$t/v3" r10 TIND_APT_FAST_TRACK=1
+expect "$(suite_ver rf stable tind-branding)" "9.3" "rolling, fast-track: the current version"
+expect "$(pool rf 9.2)" no                          "rolling, fast-track: older ones stop waiting"
+cp -r "$t/r10" "$t/r10x"; cp "$t/v3"/tind-branding_*.deb "$t/r10x/pool/main/tind-branding/tind-branding_9.1_all.deb"
+if TIND_APT_OUT="$t/rx" TIND_APT_DEBS="$t/v3" TIND_APT_NOW=$((T0 + 14 * DAY)) TIND_APT_PREV_DIR="$t/r10x" TIND_APT_WITHDRAWN="$t/WITHDRAWN" bash "$PUB" > "$t/rx.log" 2>&1; then fail "a waiting file with other contents was accepted"; fi
+grep -q "does not match the live state" "$t/rx.log" || { cat "$t/rx.log"; fail "the wrong error for a changed waiting file"; }
+echo "ok: rolling: a waiting file with other contents is refused"
+
 # same version, different contents: refused (otherwise computers would never update)
 mkdir "$t/same"; cp "$t"/debs1/tind-*.deb "$t/same/"
 br1="$(ls "$t"/same/tind-branding_*_all.deb)"; mkdir "$t/z"; dpkg-deb -R "$br1" "$t/z"

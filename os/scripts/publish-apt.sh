@@ -3,15 +3,18 @@
 #
 # Two channels (apt suites), all containing only tind-* packages:
 #   next    every package version built from main, at once (Morten's own machines follow this)
-#   stable  what ISO installs follow: a package version is promoted here HOLD_DAYS (14) days after it first
-#           appeared on next. Until then stable keeps serving the previous version. A version listed in
-#           os/packages/WITHDRAWN is never promoted. TIND_APT_FAST_TRACK=1 promotes everything at once.
+#   stable  what ISO installs follow: every package version is promoted here HOLD_DAYS (14) days after it first
+#           appeared on next, each on its own clock: a newer version does not restart or cancel the wait of the
+#           ones before it. So stable is what next was 14 days ago. Until a version is old enough stable keeps
+#           serving the previous one. A version listed in os/packages/WITHDRAWN is never promoted.
+#           TIND_APT_FAST_TRACK=1 promotes the current versions at once.
 # The old "test" suite (a test branch's packages on top of next, removed 9 Nov 2026) is still written, signed and
 # empty, so a computer still set to "Suites: next test" keeps updating without an apt error. tind-archive-keyring
 # 0.1.2 moves such computers to next; remove the empty suite once none is left.
 #
 # The only state is state/first-seen.json in the published site (first day each package version was seen,
-# and which version stable currently serves). It is read back from the live site on every run.
+# and which version stable currently serves). It is read back from the live site on every run. Versions that next
+# has moved past but that still wait for stable keep their line there and their file in the pool.
 #
 # Environment (all optional except the signing key):
 #   TIND_APT_SIGNING_KEY   armored private key (the GitHub secret). Required.
@@ -105,7 +108,6 @@ content_sha() {
 
 today="$(date -u -d "@$NOW" +%F)"
 state="$prev"
-keep='[]'
 for pkg in "${!VER[@]}"; do
     key="${pkg}_${VER[$pkg]}"
     csha="$(content_sha "${FILE[$pkg]}")"
@@ -114,34 +116,65 @@ for pkg in "${!VER[@]}"; do
         die "$pkg ${VER[$pkg]} was published before with different contents. Raise the Version in os/packages/$pkg/DEBIAN/control, otherwise installed computers will not update."
     fi
     state="$(jq --arg k "$key" --arg d "$today" --arg c "$csha" '.first_seen[$k] //= $d | .content[$k] = $c' <<<"$state")"
-    keep="$(jq --arg k "$key" '. + [$k]' <<<"$keep")"
 done
-state="$(jq --argjson keep "$keep" '.first_seen |= with_entries(select(.key as $k | $keep | index($k))) | .content |= with_entries(select(.key as $k | $keep | index($k)))' <<<"$state")"
 
 is_withdrawn() {   # package version
     [ -r "$WITHDRAWN" ] || return 1
     awk -v p="$1" -v v="$2" '!/^[[:space:]]*#/ && $1==p && $2==v {f=1} END{exit !f}' "$WITHDRAWN"
 }
 
+# old_enough PACKAGE VERSION: has it been on next for HOLD_DAYS?
+old_enough() {
+    local seen age
+    seen="$(jq -r --arg k "$1_$2" '.first_seen[$k]' <<<"$state")"
+    age=$(( (NOW - $(date -u -d "$seen" +%s)) / 86400 ))
+    [ "$age" -lt "$HOLD_DAYS" ] || return 0
+    echo "$1 $2 is $age days old on next (needs $HOLD_DAYS)"
+    return 1
+}
+
 # ---- which version does stable serve? ------------------------------------------------------------------
-declare -A SVER SFILE
+# The newest version that is old enough, out of the one next serves and the ones next has moved past.
+declare -A SVER SFILE WAITING   # WAITING: "package_version" -> file, passed by next and still on its way to stable
 state="$(jq '.stable = {}' <<<"$state")"
+keep='[]'
 for pkg in $(printf '%s\n' "${!VER[@]}" | sort); do
     ver="${VER[$pkg]}"
-    eligible=0
-    if is_withdrawn "$pkg" "$ver"; then
-        echo "$pkg $ver is withdrawn: not promoted"
-    elif [ "$FAST" = 1 ]; then
-        eligible=1
-    else
-        seen="$(jq -r --arg k "${pkg}_${ver}" '.first_seen[$k]' <<<"$state")"
-        age=$(( (NOW - $(date -u -d "$seen" +%s)) / 86400 ))
-        if [ "$age" -ge "$HOLD_DAYS" ]; then eligible=1; else echo "$pkg $ver is $age days old on next (needs $HOLD_DAYS)"; fi
-    fi
+    keep="$(jq --arg k "${pkg}_$ver" '. + [$k]' <<<"$keep")"
     pver="$(jq -r --arg p "$pkg" '.stable[$p].version // empty' <<<"$prev")"
     psha="$(jq -r --arg p "$pkg" '.stable[$p].sha256 // empty' <<<"$prev")"
-    if [ "$eligible" = 1 ] && { [ -z "$pver" ] || dpkg --compare-versions "$ver" ge "$pver"; }; then
-        SVER[$pkg]="$ver"; SFILE[$pkg]="${FILE[$pkg]}"
+    pick=""; pickfile=""
+    if is_withdrawn "$pkg" "$ver"; then
+        echo "$pkg $ver is withdrawn: not promoted"
+    elif [ "$FAST" = 1 ] || old_enough "$pkg" "$ver"; then
+        if [ -z "$pver" ] || dpkg --compare-versions "$ver" ge "$pver"; then pick="$ver"; pickfile="${FILE[$pkg]}"; fi
+    fi
+    if [ -z "$pick" ]; then
+        # versions next has moved past: newer than what stable serves, older than what next serves
+        for v in $(jq -r --arg p "${pkg}_" '.first_seen | keys[] | select(startswith($p)) | .[($p | length):]' <<<"$prev"); do
+            dpkg --compare-versions "$v" lt "$ver" || continue
+            [ -z "$pver" ] || dpkg --compare-versions "$v" gt "$pver" || continue
+            if is_withdrawn "$pkg" "$v"; then echo "$pkg $v is withdrawn: dropped"; continue; fi
+            rel="pool/main/$pkg/${pkg}_${v}_all.deb"; f="$tmp/waiting-${pkg}_${v}_all.deb"
+            rc=0; fetch_prev "$rel" "$f" || rc=$?
+            case "$rc" in
+                0) ;;
+                4) echo "WARNING: $rel is not on the live site any more; $pkg $v cannot reach stable"; continue ;;
+                *) die "cannot fetch $rel, which is waiting for stable" ;;
+            esac
+            [ "$(content_sha "$f")" = "$(jq -r --arg k "${pkg}_$v" '.content[$k] // empty' <<<"$prev")" ] || die "$rel does not match the live state"
+            if old_enough "$pkg" "$v" && { [ -z "$pick" ] || dpkg --compare-versions "$v" gt "$pick"; }; then pick="$v"; pickfile="$f"; fi
+            WAITING["${pkg}_$v"]="$f"
+        done
+        # what stable is about to serve or has passed is not waiting any more
+        for k in "${!WAITING[@]}"; do
+            [ "${k%%_*}" = "$pkg" ] || continue
+            if [ -n "$pick" ] && dpkg --compare-versions "${k#*_}" le "$pick"; then unset "WAITING[$k]"; continue; fi
+            keep="$(jq --arg k "$k" '. + [$k]' <<<"$keep")"
+        done
+    fi
+    if [ -n "$pick" ]; then
+        SVER[$pkg]="$pick"; SFILE[$pkg]="$pickfile"
     elif [ -n "$pver" ]; then
         if [ "$pver" = "$ver" ]; then
             SVER[$pkg]="$ver"; SFILE[$pkg]="${FILE[$pkg]}"
@@ -158,6 +191,8 @@ for pkg in $(printf '%s\n' "${!VER[@]}" | sort); do
         state="$(jq --arg p "$pkg" --arg v "${SVER[$pkg]}" --arg s "$sha" '.stable[$p] = {version: $v, sha256: $s}' <<<"$state")"
     fi
 done
+# the state remembers what next serves and what still waits
+state="$(jq --argjson keep "$keep" '.first_seen |= with_entries(select(.key as $k | $keep | index($k))) | .content |= with_entries(select(.key as $k | $keep | index($k)))' <<<"$state")"
 
 # ---- write the site ----------------------------------------------------------------------------------------
 rm -rf "$OUT"; mkdir -p "$OUT/state"
@@ -166,6 +201,10 @@ for pkg in "${!VER[@]}"; do
 done
 for pkg in "${!SVER[@]}"; do
     install -D -m 0644 "${SFILE[$pkg]}" "$OUT/pool/main/$pkg/${pkg}_${SVER[$pkg]}_all.deb"
+done
+
+for k in "${!WAITING[@]}"; do
+    install -D -m 0644 "${WAITING[$k]}" "$OUT/pool/main/${k%%_*}/${k}_all.deb"
 done
 
 build_suite() {   # suite, then "pkg file" pairs on stdin
@@ -218,3 +257,4 @@ EOF
 echo "== published to $OUT"
 echo "next:   $(for p in $(printf '%s\n' "${!VER[@]}" | sort); do printf '%s=%s ' "${p#tind-}" "${VER[$p]}"; done)"
 echo "stable: $(for p in $(printf '%s\n' "${!SVER[@]}" | sort); do printf '%s=%s ' "${p#tind-}" "${SVER[$p]}"; done)"
+echo "waiting for stable, next has moved on: $(for k in $(printf '%s\n' "${!WAITING[@]}" | sort); do printf '%s ' "${k#tind-}"; done)"
