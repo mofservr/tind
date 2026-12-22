@@ -11,7 +11,7 @@ Eight boxes: Games, Developer tools, Entertainment, Creative, Communication, Pro
 - What is installed comes from `tind-optins --status` (no root, no network: one `dpkg-query` call, one `flatpak list` call, `apt-cache` only for `apt?` checks). `tind-optins --list` prints the same for people. Command line: `tind-optins install productivity:nextcloud` (one app), `tind-optins install gaming:steam,discord` (some apps) or `tind-optins install productivity` (the whole box).
 - Each `.optin` file has an `APPS` list, one line per app: `id|name|about|check`. The id is what the box script takes (`setup-productivity nextcloud`; no names means the whole box, which the installer's first boot and CI use). The check is a list of alternatives, any one is enough (`apt:telegram-desktop flatpak:org.telegram.desktop`); `apt:a+b` needs all of them; `apt?:pkg` hides the app when this Debian release has no such package (the Xbox controller drivers on Debian 13). Each script names its ids once with `pick_apps` (extras-lib.sh) and wraps each app's step in `want <id>`; shared steps (32-bit support, Debian's non-free components, a vendor repository) run only when an app that needs them is chosen. Choosing Lutris brings Wine too. `os/scripts/test-optins.sh` (CI) fails if the ids or the packages in a check do not match the script.
 - The root helper `/usr/lib/tind/optin-install` takes `box` or `box:app,app` specs, refuses an unknown box or app before installing anything, and prints `=== box: ID`, `=== done: ID` or `=== failed: ID` for the window.
-- Tind Apps also has a ninth entry, AI assistant (`ai.optin`), which installs `tind-ai` from apt.servr.no. It is not offered in the installer.
+- Tind Apps also has a ninth entry, AI assistant (`ai.optin`), which installs `tind-ai` from apt.servr.no. It is not offered in the installer. The News reader box is in Tind Apps only as well.
 - One launcher at a time: the live session shows only "Install Tind" (`tind-installer` ships `/usr/local/share/applications/tind-optins.desktop` with `NoDisplay=true` to hide Tind Apps, which could only install into RAM there). After installing, `tind-installer` is removed, which removes that override and the installer entry, so only Tind Apps is left.
 
 ## What the scripts install
@@ -32,10 +32,10 @@ Eight boxes: Games, Developer tools, Entertainment, Creative, Communication, Pro
 `tind-graphics`: NVIDIA 550 (DKMS), Mesa Vulkan/VA-API/VDPAU, AMD graphics firmware, Intel media driver. Old NVIDIA cards fall back to nouveau (`tind-gpu-check.service`). With Secure Boot on, `tind-gpu secureboot` enrolls a per-machine signing key (login prompt offers it).
 
 ## Flatpak
-Used for small apps only: Discord, ProtonUp-Qt, Spotify, Bitwarden, Upscayl (and Telegram or Strawberry if Debian lacks them), plus the GNOME everyday apps and utilities opt-ins.
+Used for small apps only: Discord, ProtonUp-Qt, Spotify, Bitwarden, Upscayl, NewsFlash, Tor Browser (and Telegram or Strawberry if Debian lacks them), plus the GNOME everyday apps and utilities opt-ins.
 
 ## Flatpak steps are non-fatal
-Each Flatpak app in the boxes (Spotify, Discord, ProtonUp-Qt, Bitwarden, Upscayl) is installed through `optional`, so one that fails (Spotify's `apply_extra` download failed in CI) is logged as a warning and the rest of the box still installs.
+Each Flatpak app in the boxes (Spotify, Discord, ProtonUp-Qt, Bitwarden, Upscayl, NewsFlash, Tor Browser) is installed through `optional`, so one that fails (Spotify's `apply_extra` download failed in CI) is logged as a warning and the rest of the box still installs.
 
 ## App grid
 Folders (defaults in `tind-branding`, users can rearrange): **Office** (LibreOffice Writer, Calc, Impress, Start Center; fills up when the Productivity box is installed), **System** (Proton VPN, Extensions, Tind Apps), **Utilities** (Calculator, Text Editor, System Monitor, Disks, Image Viewer, Papers, Archive Manager). Settings, Software, Terminal, Camera, Firefox, Thunderbird and Files stay at the top level. Showtime is not installed; VLC comes with the Entertainment box. The standalone Print Settings app is hidden (printers are in GNOME Settings).
