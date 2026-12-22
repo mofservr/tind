@@ -95,7 +95,7 @@ firmware: bios  encrypted: no  extras: no
 90 {'shot': '50-install-16'}
 91 {'wait': 60}
 92 {'shot': '50-install-17'}
-disk used after install: 7719399424 bytes
+disk used after install: 7721684992 bytes
 == phase 2: boot the installed disk
 0 {'wait': 150}
 1 {'shot': '600-installed-00'}
@@ -108,8 +108,8 @@ disk used after install: 7719399424 bytes
 8 {'wait': 90}
 9 {'shot': '604-installed-04'}
 10 {'wait': 90}
-disk size: 8.84 GiB
-    disk size: 8.84 GiB
+disk size: 8.71 GiB
+    disk size: 8.71 GiB
 == daily-machine checks of the installed system (roadmap d1; the installer test fails if one is not ok)
 DAILY failed-units ok
 DAILY silent-updates-configured ok
@@ -122,12 +122,14 @@ DAILY uplink-dns ok
 DAILY wired-profiles ok
 DAILY no-caffeine ok
 DAILY sleep-guard ok
+DAILY gpu-driver FAIL left: dkms libcuda1:amd64 libnvidia-allocator1:amd64 libnvidia-cfg1:amd64 libnvidia-egl-gbm1:amd64 libnvidia-egl-wayland1:amd64 libnvidia-eglcore:amd64 libnvidia-encode1:amd64 libnvidia-glcore:amd64 libnvidia-glvkspirv:amd64 libnvidia-gpucomp:amd64 libnvidia-ml1:amd64 libnvidia-pkcs11-openssl3:amd64 libnvidia-ptxjitcompiler1:amd64 libnvidia-rtcore:amd64 linux-headers-6.12.122+deb13-amd64 linux-headers-6.12.122+deb13-common linux-headers-amd64 linux-kbuild-6.12.122+deb13 nvidia-alternative nvidia-driver nvidia-driver-bin nvidia-driver-libs:amd64 nvidia-kernel-common nvidia-kernel-dkms nvidia-kernel-support nvidia-settings nvidia-vulkan-common nvidia-vulkan-icd:amd64 xserver-xorg-video-nvidia , boot: gpu-driver: left in place: removing the driver would also change (new) xserver-xorg-video-all (new) xserver-xorg-video-amdgpu (new) libdrm-radeon1 (new) xserver-xorg-video-radeon (new) xserver-xorg-video-ati (new) xserver-xorg-video-fbdev (new) libdrm-nouveau2 (new) xserver-xorg-video-nouveau (new) 
 DAILY info autostart-update-entries: none
+GPU DRIVER: the installer left NVIDIA's driver on a computer without such a card
 == phase 3: boot again with the network card renamed (an extra PCIe root port in front of it)
-RENAME-SETUP saved 8fc101ea-5c05-36c3-89f3-3d17684c0301 on enp1s0: interface-name=enp1s0 mac=
+RENAME-SETUP saved fdf50006-bc71-39d3-9820-81fcb2988cda on enp1s0: interface-name=enp1s0 mac=
 DAILY uplink-dns ok
 wired-profiles: ok: every saved wired profile matches a card here (wired cards: enp2s0)
-wired-profiles: moved earlier: 2026-12-22 19:52 'Wired connection 1' moved from enp1s0 to enp2s0 (now tied to the card's MAC address)
+wired-profiles: moved earlier: 2026-12-22 22:31 'Wired connection 1' moved from enp1s0 to enp2s0 (now tied to the card's MAC address)
 DAILY wired-profiles ok
-saved profile 8fc101ea-5c05-36c3-89f3-3d17684c0301 was on enp1s0, active now on: enp2s0
+saved profile fdf50006-bc71-39d3-9820-81fcb2988cda was on enp1s0, active now on: enp2s0
 RENAME-TEST ok enp1s0 -> enp2s0, saved settings moved and active
