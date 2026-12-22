@@ -1,0 +1,37 @@
+#!/bin/bash
+# Boot a Tind ISO in a VM and run the AI box's isolation test (./run) in it with the given tind-ai packages.
+#   vm-test ISO DEBS_DIR LOG_DIR
+# Exit 0 only when every check says ok and none is missing. Logs: ai-serial.log, ai-checks.log, ai-*.png.
+# The ISO has to be from 22 Dec 2026 or later: its self-test looks for the TINDCI disk.
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+iso="$1"; debs="$2"; logs="$3"
+MIN_CHECKS=29   # raise it when a check is added to ./run, so a run that stops half-way cannot pass
+mkdir -p "$logs"; logs="$(cd "$logs" && pwd)"
+t="$(mktemp -d)"; trap 'echo quit | socat - "UNIX-CONNECT:$t/mon" >/dev/null 2>&1 || true; rm -rf "$t"' EXIT
+
+mkdir -p "$t/disk/debs"; cp "$here/run" "$t/disk/run"
+cp "$debs"/tind-ai_*.deb "$debs"/tind-ai-*.deb "$t/disk/debs/"
+truncate -s 64M "$t/disk.img"; mkfs.ext4 -q -L TINDCI -d "$t/disk" "$t/disk.img"
+
+accel=(-cpu max); [ -w /dev/kvm ] && accel=(-enable-kvm -cpu host)
+cp /usr/share/OVMF/OVMF_VARS_4M.fd "$t/vars.fd"
+: > "$logs/ai-serial.log"
+qemu-system-x86_64 "${accel[@]}" -machine q35 -m 4096 -smp 2 \
+    -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive "if=pflash,format=raw,file=$t/vars.fd" \
+    -smbios type=1,product=tind-ci -cdrom "$iso" -boot d -drive "file=$t/disk.img,if=virtio,format=raw" \
+    -vga std -display none -serial "file:$logs/ai-serial.log" -monitor "unix:$t/mon,server,nowait" \
+    -daemonize -pidfile "$t/pid"
+hmp() { echo "$1" | socat - "UNIX-CONNECT:$t/mon" >/dev/null 2>&1 || true; }
+sleep 25; hmp "sendkey ret"   # the boot menu
+taken=" "
+for _ in $(seq 1 1200); do
+    sleep 1
+    for n in $(tr -d '\r' < "$logs/ai-serial.log" | sed -n 's/^SHOT \([a-z-]*\)$/\1/p'); do
+        [[ "$taken" == *" $n "* ]] && continue
+        taken+="$n "; hmp "screendump $t/$n.ppm"; sleep 1
+        if [ -f "$t/$n.ppm" ]; then convert "$t/$n.ppm" "$logs/$n.png"; fi
+    done
+    if grep -aq 'TIND-AI-END' "$logs/ai-serial.log"; then break; fi
+done
+"$here/check" "$logs/ai-serial.log" "$MIN_CHECKS" | tee "$logs/ai-checks.log"

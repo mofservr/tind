@@ -1,0 +1,9 @@
+#!/bin/bash
+# check SERIAL_LOG MIN: exit 0 when the AI test in the log ran to its end, no check failed and at least MIN passed.
+log="$(tr -d '\r' < "$1" | grep -a -E '^(AI [a-z-]+ |=====TIND-AI)')"
+echo "$log"
+ok="$(grep -cE '^AI [a-z-]+ ok$' <<<"$log")"; all="$(grep -c '^AI ' <<<"$log")"
+if ! grep -q 'TIND-AI-END' <<<"$log"; then echo "AI VM TEST FAILED: it did not finish ($ok checks ok)"; exit 1; fi
+if [ "$ok" != "$all" ]; then echo "AI VM TEST FAILED: $((all - ok)) of $all checks"; exit 1; fi
+if [ "$ok" -lt "$2" ]; then echo "AI VM TEST FAILED: only $ok checks, expected at least $2"; exit 1; fi
+echo "AI VM TEST PASSED: $ok checks"
