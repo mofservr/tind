@@ -1,3 +1,4 @@
+    curl:i386
   Depends: fluid-soundfont-gs
   Depends: gir1.2-gtk-3.0
   Depends: gir1.2-notify-0.7
@@ -248,7 +249,6 @@ ok       cups
 ok       curl
 ok       dconf-cli
 ok       debconf
-ok       dkms
 ok       evolution-data-server
 ok       file-roller
 ok       firefox-esr
@@ -294,7 +294,6 @@ ok       libgl1-mesa-dri
 ok       libglib2.0-bin
 ok       libnotify-bin
 ok       libpam-gnome-keyring
-ok       linux-headers-amd64
 ok       loupe
 ok       mesa-utils
 ok       mesa-va-drivers
@@ -305,9 +304,6 @@ ok       nautilus
 ok       network-manager
 ok       nftables
 ok       nvidia-detect
-ok       nvidia-driver
-ok       nvidia-kernel-dkms
-ok       nvidia-vulkan-icd
 ok       openssh-client
 ok       orca
 ok       packagekit
@@ -376,6 +372,7 @@ ok       hunspell-no
 ok       intel-media-va-driver-non-free
 ok       intel-microcode
 ok       keyboard-configuration
+ok       linux-headers-amd64
 ok       live-config
 ok       live-config-systemd
 ok       locales
@@ -383,7 +380,10 @@ ok       low-memory-monitor
 ok       mesa-vulkan-drivers
 ok       myspell-nb
 ok       ntfs-3g
+ok       nvidia-driver
+ok       nvidia-kernel-dkms
 ok       nvidia-settings
+ok       nvidia-vulkan-icd
 ok       os-prober
 ok       plymouth
 ok       plymouth-themes
