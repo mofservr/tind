@@ -1,0 +1,263 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+=====TIND-SELFTEST-BEGIN=====
+
+##### os-release
+PRETTY_NAME="Tind 1.1 (Stetind)"
+NAME="Tind"
+VERSION_ID="1.1"
+VERSION="1.1 (Stetind)"
+VERSION_CODENAME=trixie
+ID=tind
+ID_LIKE=debian
+DEBIAN_CODENAME=trixie
+ANSI_COLOR="38;2;246;169;188"
+LOGO=tind-logo
+
+##### tind packages
+ii tind-apps 0.1.1
+ii tind-archive-keyring 0.1.2
+ii tind-branding 0.1.53
+ii tind-desktop 0.1.29
+ii tind-extensions 0.1.1
+ii tind-extras 0.1.14
+ii tind-graphics 0.1.10
+ii tind-installer 0.1.15
+ii tind-mozilla-config 0.1.5
+ii tind-optins 0.1.14
+ii tind-wireguard 0.3.3
+
+##### input devices
+N: Name="AT Translated Set 2 keyboard"
+H: Handlers=sysrq kbd leds event0 
+N: Name="Power Button"
+H: Handlers=kbd event1 
+N: Name="VirtualPS/2 VMware VMMouse"
+H: Handlers=mouse0 event2 
+N: Name="VirtualPS/2 VMware VMMouse"
+H: Handlers=mouse1 event3 
+N: Name="PC Speaker"
+H: Handlers=kbd event4 
+by-path  event0  event1  event2  event3  event4  mice  mouse0  mouse1
+
+##### session
+1 1000 tind seat0 1526 user    tty2 no -
+2 1000 tind -     1534 manager -    no -
+Name=tind Seat=seat0 Type=wayland Active=yes State=active 
+Name=tind Seat= Type=unspecified Active=yes State=active 
+
+##### failed units
+
+##### services
+NetworkManager: active
+systemd-resolved: active
+ufw: active
+gdm: active
+
+##### resolv.conf
+lrwxrwxrwx 1 root root 39 Dec 22 21:38 /etc/resolv.conf -> ../run/systemd/resolve/stub-resolv.conf
+
+##### ufw
+Status: active
+
+##### flatpak remotes
+[1mName    Options[22m
+flathub system
+
+##### gnome settings
+org.gnome.desktop.interface color-scheme = 'prefer-dark'
+org.gnome.desktop.interface accent-color = 'teal'
+org.gnome.desktop.background picture-uri-dark = 'file:///usr/share/backgrounds/tind/stetind-dark.png'
+org.gnome.shell enabled-extensions = ['tind-ice@tind.no', 'dash-to-dock@micxgx.gmail.com', 'ubuntu-appindicators@ubuntu.com', 'system-monitor-panel@naimur', 'multi-monitors-bar@frederykabryan']
+org.gnome.shell favorite-apps = ['tind-install.desktop', 'firefox-esr.desktop', 'thunderbird.desktop', 'org.gnome.Nautilus.desktop']
+org.gnome.shell.extensions.dash-to-dock dock-position = 'LEFT'
+org.gnome.shell.extensions.dash-to-dock dock-fixed = true
+org.gnome.shell.extensions.dash-to-dock intellihide = false
+org.gnome.shell.extensions.dash-to-dock autohide = false
+org.gnome.shell.extensions.dash-to-dock extend-height = true
+org.gnome.desktop.interface clock-format = '24h'
+org.gnome.desktop.datetime automatic-timezone = false
+org.gnome.system.location enabled = false
+org.gnome.desktop.wm.preferences button-layout = ':minimize,close'
+org.gnome.mutter dynamic-workspaces = false
+org.gnome.desktop.wm.preferences num-workspaces = 9
+org.gnome.shell.app-switcher current-workspace-only = true
+org.gnome.shell.extensions.dash-to-dock hot-keys = false
+org.gnome.shell.extensions.dash-to-dock app-hotkey-1 = ['<Super><Control>1']
+org.gnome.settings-daemon.plugins.media-keys custom-keybindings = ['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-terminal/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-terminal-super/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-browser/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-browser-private/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-terminal-help/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-editor/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-files/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-steam/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-help/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-software/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-system-monitor/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-ai/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-feeds/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-power/']
+org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-terminal/ binding = '<Primary><Alt>t'
+org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-terminal/ command = 'gnome-terminal'
+
+##### app grid folders
+folder-children = ['Office', 'System', 'Utilities']
+Office: ['libreoffice-writer.desktop', 'libreoffice-calc.desktop', 'libreoffice-impress.desktop', 'libreoffice-startcenter.desktop']
+System: ['proton.vpn.app.gtk.desktop', 'org.gnome.Extensions.desktop', 'tind-optins.desktop']
+Utilities: ['org.gnome.Calculator.desktop', 'org.gnome.TextEditor.desktop', 'org.gnome.SystemMonitor.desktop', 'org.gnome.DiskUtility.desktop', 'org.gnome.Loupe.desktop', 'org.gnome.Papers.desktop', 'org.gnome.FileRoller.desktop']
+live-only override files (should exist only in the live session):
+total 1
+-rw-r--r-- 1 root root  13 Dec 22 21:19 mimeinfo.cache
+-rw-r--r-- 1 root root 113 Dec 22 21:19 tind-optins.desktop
+showtime: dpkg-query: no packages found matching showtime
+
+##### wallpapers
+picker lists: tind.xml 
+gnome-backgrounds: dpkg-query: no packages found matching gnome-backgrounds
+tind.xml: 9 entries
+desktop-base: ii 
+backgrounds dirs: tind 
+active-theme
+ceratopsian-theme
+foreign picker lists: 0
+wallpapers: only Tind in the picker
+
+##### keyboard (what Calamares preselects)
+input-sources = [('xkb', 'no')]
+setxkbmap: 
+XKBMODEL="pc105"
+XKBLAYOUT="no"
+
+##### hotkeys
+dash-to-dock version: 100
+Alt+Above Tab	org.gnome.desktop.wm.keybindings switch-group	Switch windows of the app
+Alt+Esc	org.gnome.desktop.wm.keybindings cycle-windows	Switch windows directly
+Alt+F10	org.gnome.desktop.wm.keybindings toggle-maximized	Maximize / restore window
+Alt+F2	org.gnome.desktop.wm.keybindings panel-run-dialog	Run a command
+Alt+F4	org.gnome.desktop.wm.keybindings close	Close window
+Alt+F5	org.gnome.desktop.wm.keybindings unmaximize	Restore window
+Alt+F6	org.gnome.desktop.wm.keybindings cycle-group	Switch windows of an app directly
+Alt+F7	org.gnome.desktop.wm.keybindings begin-move	Move window
+Alt+F8	org.gnome.desktop.wm.keybindings begin-resize	Resize window
+Alt+Print	org.gnome.shell.keybindings screenshot-window	Screenshot of a window
+Alt+Shift+Above Tab	org.gnome.desktop.wm.keybindings switch-group-backward	Switch windows of the app (backwards)
+Alt+Shift+Esc	org.gnome.desktop.wm.keybindings cycle-windows-backward	Reverse switch windows directly
+Alt+Shift+F6	org.gnome.desktop.wm.keybindings cycle-group-backward	Reverse switch windows of an app directly
+Alt+Shift+Tab	org.gnome.desktop.wm.keybindings switch-applications-backward	Switch application (backwards)
+Alt+Space	org.gnome.desktop.wm.keybindings activate-window-menu	Activate the window menu
+Alt+Tab	org.gnome.desktop.wm.keybindings switch-applications	Switch application
+Alt+XF86AudioLowerVolume	org.gnome.settings-daemon.plugins.media-keys volume-down-quiet-static	Quiet volume down
+Alt+XF86AudioMute	org.gnome.settings-daemon.plugins.media-keys volume-mute-quiet-static	Quiet volume mute/unmute
+Alt+XF86AudioRaiseVolume	org.gnome.settings-daemon.plugins.media-keys volume-up-quiet-static	Quiet volume up
+Ctrl+Alt+Delete	org.gnome.settings-daemon.plugins.media-keys logout	Log out
+Ctrl+Alt+Down	org.gnome.desktop.wm.keybindings switch-to-workspace-down	Workspace below
+Ctrl+Alt+Esc	org.gnome.desktop.wm.keybindings cycle-panels	Switch system controls directly
+Ctrl+Alt+F1	org.gnome.mutter.wayland.keybindings switch-to-session-1	Switch to text console 1
+Ctrl+Alt+F10	org.gnome.mutter.wayland.keybindings switch-to-session-10	Switch to text console 10
+Ctrl+Alt+F11	org.gnome.mutter.wayland.keybindings switch-to-session-11	Switch to text console 11
+Ctrl+Alt+F12	org.gnome.mutter.wayland.keybindings switch-to-session-12	Switch to text console 12
+Ctrl+Alt+F2	org.gnome.mutter.wayland.keybindings switch-to-session-2	Switch to text console 2
+Ctrl+Alt+F3	org.gnome.mutter.wayland.keybindings switch-to-session-3	Switch to text console 3
+Ctrl+Alt+F4	org.gnome.mutter.wayland.keybindings switch-to-session-4	Switch to text console 4
+Ctrl+Alt+F5	org.gnome.mutter.wayland.keybindings switch-to-session-5	Switch to text console 5
+Ctrl+Alt+F6	org.gnome.mutter.wayland.keybindings switch-to-session-6	Switch to text console 6
+Ctrl+Alt+F7	org.gnome.mutter.wayland.keybindings switch-to-session-7	Switch to text console 7
+Ctrl+Alt+F8	org.gnome.mutter.wayland.keybindings switch-to-session-8	Switch to text console 8
+Ctrl+Alt+F9	org.gnome.mutter.wayland.keybindings switch-to-session-9	Switch to text console 9
+Ctrl+Alt+Left	org.gnome.desktop.wm.keybindings switch-to-workspace-left	Previous workspace
+Ctrl+Alt+Right	org.gnome.desktop.wm.keybindings switch-to-workspace-right	Next workspace
+Ctrl+Alt+Shift+Down	org.gnome.desktop.wm.keybindings move-to-workspace-down	Send window to workspace below
+Ctrl+Alt+Shift+Esc	org.gnome.desktop.wm.keybindings cycle-panels-backward	Reverse switch system controls directly
+Ctrl+Alt+Shift+Left	org.gnome.desktop.wm.keybindings move-to-workspace-left	Send window to previous workspace
+Ctrl+Alt+Shift+R	org.gnome.shell.keybindings show-screen-recording-ui	Screen recording
+Ctrl+Alt+Shift+Right	org.gnome.desktop.wm.keybindings move-to-workspace-right	Send window to next workspace
+Ctrl+Alt+Shift+Tab	org.gnome.desktop.wm.keybindings switch-panels-backward	Reverse switch system controls
+Ctrl+Alt+Shift+Up	org.gnome.desktop.wm.keybindings move-to-workspace-up	Send window to workspace above
+Ctrl+Alt+T	org.gnome.settings-daemon.plugins.media-keys.custom-keybinding tind-terminal	Terminal
+Ctrl+Alt+Tab	org.gnome.desktop.wm.keybindings switch-panels	Switch system controls
+Ctrl+Alt+Up	org.gnome.desktop.wm.keybindings switch-to-workspace-up	Workspace above
+Ctrl+Alt+XF86AudioLowerVolume	org.gnome.settings-daemon.plugins.media-keys volume-down-quiet-static	Quiet volume down
+Ctrl+Alt+XF86AudioRaiseVolume	org.gnome.settings-daemon.plugins.media-keys volume-up-quiet-static	Quiet volume up
+Ctrl+Shift+Esc	org.gnome.settings-daemon.plugins.media-keys.custom-keybinding tind-system-monitor	System Monitor
+Ctrl+Shift+XF86AudioLowerVolume	org.gnome.settings-daemon.plugins.media-keys volume-down-precise-static	Precise volume down
+Ctrl+Shift+XF86AudioRaiseVolume	org.gnome.settings-daemon.plugins.media-keys volume-up-precise-static	Precise volume up
+Ctrl+XF86AudioLowerVolume	org.gnome.settings-daemon.plugins.media-keys volume-down-static	Volume down
+Ctrl+XF86AudioNext	org.gnome.settings-daemon.plugins.media-keys next-static	Next track
+Ctrl+XF86AudioPlay	org.gnome.settings-daemon.plugins.media-keys play-static	Play (or play/pause)
+Ctrl+XF86AudioPrev	org.gnome.settings-daemon.plugins.media-keys previous-static	Previous track
+Ctrl+XF86AudioRaiseVolume	org.gnome.settings-daemon.plugins.media-keys volume-up-static	Volume up
+Print	org.gnome.shell.keybindings show-screenshot-ui	Screenshot
+Shift+Print	org.gnome.shell.keybindings screenshot	Screenshot of the screen
+Shift+XF86AudioLowerVolume	org.gnome.settings-daemon.plugins.media-keys volume-down-precise-static	Precise volume down
+Shift+XF86AudioRaiseVolume	org.gnome.settings-daemon.plugins.media-keys volume-up-precise-static	Precise volume up
+Shift+XF86Keyboard	org.gnome.desktop.wm.keybindings switch-input-source-backward	Switch keyboard layout (backwards)
+Super+1	org.gnome.desktop.wm.keybindings switch-to-workspace-1	Go to workspace 1
+Super+2	org.gnome.desktop.wm.keybindings switch-to-workspace-2	Go to workspace 2
+Super+3	org.gnome.desktop.wm.keybindings switch-to-workspace-3	Go to workspace 3
+Super+4	org.gnome.desktop.wm.keybindings switch-to-workspace-4	Go to workspace 4
+Super+5	org.gnome.desktop.wm.keybindings switch-to-workspace-5	Go to workspace 5
+Super+6	org.gnome.desktop.wm.keybindings switch-to-workspace-6	Go to workspace 6
+Super+7	org.gnome.desktop.wm.keybindings switch-to-workspace-7	Go to workspace 7
+Super+8	org.gnome.desktop.wm.keybindings switch-to-workspace-8	Go to workspace 8
+Super+9	org.gnome.desktop.wm.keybindings switch-to-workspace-9	Go to workspace 9
+Super+A	org.gnome.shell.keybindings toggle-application-view	Show applications
+Super+Above Tab	org.gnome.desktop.wm.keybindings switch-group	Switch windows of the app
+Super+Alt+-	org.gnome.settings-daemon.plugins.media-keys magnifier-zoom-out	Magnifier zoom out
+Super+Alt+1	org.gnome.desktop.wm.keybindings move-to-workspace-1	Send window to workspace 1
+Super+Alt+2	org.gnome.desktop.wm.keybindings move-to-workspace-2	Send window to workspace 2
+Super+Alt+3	org.gnome.desktop.wm.keybindings move-to-workspace-3	Send window to workspace 3
+Super+Alt+4	org.gnome.desktop.wm.keybindings move-to-workspace-4	Send window to workspace 4
+Super+Alt+5	org.gnome.desktop.wm.keybindings move-to-workspace-5	Send window to workspace 5
+Super+Alt+6	org.gnome.desktop.wm.keybindings move-to-workspace-6	Send window to workspace 6
+Super+Alt+7	org.gnome.desktop.wm.keybindings move-to-workspace-7	Send window to workspace 7
+hotkeys unique
+
+##### gnome-shell extensions
+dash-to-dock@micxgx.gmail.com
+multi-monitors-bar@frederykabryan
+system-monitor-panel@naimur
+tind-ice@tind.no
+ubuntu-appindicators@ubuntu.com
+tind-ice@tind.no
+  Name: Tind Ice
+  Description: Tind's ice-glass styling for the top bar, dock, menus and Quick Settings. Pure CSS overlay on top of the stock GNOME Shell theme.
+  Path: /usr/share/gnome-shell/extensions/tind-ice@tind.no
+  Version: 10
+  Enabled: Yes
+  State: ACTIVE
+extension dirs: dash-to-dock@micxgx.gmail.com multi-monitors-bar@frederykabryan system-monitor-panel@naimur tind-ice@tind.no ubuntu-appindicators@ubuntu.com 
+ubuntu-appindicators@ubuntu.com: files present, schema none-or-NOT-COMPILED, ENABLED
+  State: ACTIVE
+system-monitor-panel@naimur: files present, schema compiled, ENABLED
+  Version: 2.2
+  State: ACTIVE
+multi-monitors-bar@frederykabryan: files present, schema compiled, ENABLED
+  Version: 56
+  State: ACTIVE
+dbusmenu typelib: ii   geoclue: ii 
+file-roller: installed
+
+##### tind update repository (static checks; the live site is not required to exist yet)
+tind-archive-keyring: 0.1.2 ii 
+# Tind update repository. Channel: stable (default) or next, change it with: sudo tind-channel next|stable
+Types: deb
+URIs: https://apt.servr.no/
+Suites: stable
+Components: main
+Signed-By: /usr/share/keyrings/tind-archive-keyring.gpg
+Tind update channel: stable
+tind repo key fingerprint: 0F04FB12B3F97F21F3772F7FFE162F9E34C4D769
+tind repo key: OK
+unattended-upgrades origins: 1 Tind entry
+
+##### firefox policies
+/etc/firefox/policies/policies.json: present
+/usr/lib/firefox-esr/distribution/policies.json: present
+firefox policies.json: valid JSON
+lrwxrwxrwx 1 root root 36 Dec  8 20:01 /usr/lib/firefox-esr/distribution -> ../../share/firefox-esr/distribution
+
+##### ublock origin
+/usr/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}
+/usr/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/uBlock0@raymondhill.net
+/usr/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/uBlock0@raymondhill.net/1p-filters.html
+/usr/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/uBlock0@raymondhill.net/3p-filters.html
+/usr/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/uBlock0@raymondhill.net/_locales
+/usr/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/uBlock0@raymondhill.net/_locales/ar
+/usr/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/uBlock0@raymondhill.net/_locales/ar/messages.json
+/usr/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/uBlock0@raymondhill.net/_locales/az
+grep: write error: Broken pipe
+/usr/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/uBlock0@raymondhill.net
+/usr/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/uBlock0@raymondhill.net/assets/ublock
+/usr/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/uBlock0@raymondhill.net/img/ublock-defs.svg
+/usr/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/uBlock0@raymondhill.net/img/ublock.svg
+/usr/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/uBlock0@raymondhill.net/js/ublock.js
+
+##### firefox startup (headless, 40s)

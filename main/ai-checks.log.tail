@@ -1,0 +1,32 @@
+=====TIND-AI-BEGIN=====
+AI users ok
+AI probe-control ok
+AI firewall-loaded ok
+AI local-no-network ok
+AI local-no-loopback ok
+AI remote-closed-by-default ok
+AI tind-ai-local-sandbox ok
+AI tind-ai-remote-sandbox ok
+AI local-private-network ok
+AI brief ok
+AI send-and-answer ok
+AI journal-in-briefing ok
+AI nothing-planted-left-the-computer ok
+AI remote-only-its-host-and-port ok
+AI local-cannot-read-outbox ok
+AI remote-cannot-read-local-state ok
+AI remote-cannot-read-keys ok
+AI ai-users-cannot-read-home ok
+AI human-reads-own-answer ok
+AI chat-summary ok
+AI chat-archive-restored ok
+AI remote-cannot-restore ok
+AI document-markdown ok
+AI document-word-needs-writer ok
+AI templates ok
+AI prices ok
+AI export-redacted ok
+AI export-unredacted ok
+AI no-failed-units ok
+=====TIND-AI-END=====
+AI VM TEST PASSED: 29 checks

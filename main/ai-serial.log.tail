@@ -1,0 +1,154 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+=====TIND-AI-BEGIN=====
+
+##### install the AI box
+Preparing to unpack .../archives/tind-ai_0.1.0_all.deb ...
+Unpacking tind-ai (0.1.0) ...
+Setting up tind-ai-users (0.1.4) ...
+Creating group 'tind-ai-local' with GID 985.
+Creating user 'tind-ai-local' (Tind AI local service (reads and redacts, no network)) with UID 985 and GID 985.
+Creating group 'tind-ai-remote' with GID 984.
+Creating user 'tind-ai-remote' (Tind AI remote service (sends approved briefings only)) with UID 984 and GID 984.
+Setting up tind-ai-remote (0.1.2) ...
+Setting up tind-ai-local (0.1.3) ...
+Setting up tind-ai-ui (0.1.7) ...
+Setting up tind-ai (0.1.0) ...
+Processing triggers for hicolor-icon-theme (0.18-2) ...
+Processing triggers for gnome-menus (3.36.0-3) ...
+Processing triggers for mailcap (3.74) ...
+Processing triggers for desktop-file-utils (0.28-1) ...
+ii tind-ai 0.1.0
+ii tind-ai-local 0.1.3
+ii tind-ai-remote 0.1.2
+ii tind-ai-ui 0.1.7
+ii tind-ai-users 0.1.4
+
+##### ai box
+AI users ok
+AI probe-control ok
+AI firewall-loaded ok
+AI local-no-network ok
+AI local-no-loopback ok
+AI remote-closed-by-default ok
+AI tind-ai-local-sandbox ok
+AI tind-ai-remote-sandbox ok
+AI local-private-network ok
+socket units: active active active 
+setkey: key stored for custom
+{"brief_ok": true, "error": null, "id": "20261222-213921-21b24f56", "redactions": {"email": 1, "ip": 2, "secret": 1, "token": 1}}
+{"send_ok": true, "error": null, "answer": "Fake answer from the CI provider about [ip-1].\n```bash\necho "}
+AI brief ok
+AI send-and-answer ok
+AI journal-in-briefing ok
+## System journal, this boot, warnings and errors (last 300 lines)
+```
+2026-12-22T21:37:53+01:00 localhost.localdomain kernel: ata3.00: LPM support broken, forcing max_power
+2026-12-22T21:37:53+01:00 localhost.localdomain kernel: ata3.00: LPM support broken, forcing max_power
+2026-12-22T21:37:56+01:00 tind adduser[1114]: The group `powerdev' does not exist.
+2026-12-22T21:37:56+01:00 tind adduser[1130]: The group `debian-tor' does not exist.
+2026-12-22T21:37:59+01:00 tind udisksd[1394]: Error probing device: Error sending ATA command IDENTIFY PACKET DEVICE to '/dev/sr0': Unexpected sense data return
+                                              0000: f0 00 0b 00  58 00 01 0a  00 00 00 00  00 00 00 00    ....X...........
+AI nothing-planted-left-the-computer ok
+AI remote-only-its-host-and-port ok
+AI local-cannot-read-outbox ok
+AI remote-cannot-read-local-state ok
+AI remote-cannot-read-keys ok
+AI ai-users-cannot-read-home ok
+AI human-reads-own-answer ok
+{"summary_ok": true, "brief_ok": true, "send_ok": true, "context": {"first": true, "summary": true, "recent": 4, "dropped": 0}, "roles": ["system", "user", "assistant", "user", "assistant", "user", "assistant", "user"], "error": null}
+LONG-SHAPE ok
+AI chat-summary ok
+chats migrated: 1
+AI chat-archive-restored ok
+---
+tind-chat: 1
+id: "ci0001"
+provider: "custom"
+model: "ci-model"
+title: "CI test: why does Steam not start? My laptop is 192.168.1.37"
+created: 1797971961
+updated: 1797971961
+language: ""
+reasoning: ""
+---
+
+# CI test: why does Steam not start? My laptop is 192.168.1.37
+
+<!-- tind:message {"role": "user", "raw": false, "items": ["System log"], "redactions": {"email": 1, "ip": 2, "secret": 1, "token": 1}} -->
+### You
+
+CI test: why does Steam not start? My laptop is 192.168.1.37.
+
+<!-- tind:sent -->
+<details><summary>Sent with placeholders (hidden: 1 email, 2 ip, 1 secret, 1 token)</summary>
+
+~~~text
+CI test: why does Steam not start? My laptop is [ip-1].
+
+## System journal, this boot, warnings and errors (last 300 lines)
+```
+2026-12-22T21:37:53+01:00 localhost.localdomain kernel: ata3.00: LPM support broken, forcing max_power
+2026-12-22T21:37:53+01:00 localhost.localdomain kernel: ata3.00: LPM support broken, forcing max_power
+2026-12-22T21:37:56+01:00 tind adduser[1114]: The group `powerdev' does not exist.
+2026-12-22T21:37:56+01:00 tind adduser[1130]: The group `debian-tor' does not exist.
+2026-12-22T21:37:59+01:00 tind udisksd[1394]: Error probing device: Error sending ATA command IDENTIFY PACKET DEVICE to '/dev/sr0': Unexpected sense data return
+                                              0000: f0 00 0b 00  58 00 01 0a  00 00 00 00  00 00 00 00    ....X...........
+                                              0010: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00    ................
+                                               (g-io-error-quark, 0)
+2026-12-22T21:38:00+01:00 tind gdm-autologin][1515]: gkr-pam: no password is available for user
+2026-12-22T21:38:00+01:00 tind gdm-autologin][1515]: gkr-pam: couldn't unlock the login keyring.
+2026-12-22T21:38:01+01:00 tind wireplumber[1551]: default: Failed to get percentage from UPower: org.freedesktop.DBus.Error.NameHasNoOwner
+2026-12-22T21:38:01+01:00 tind wireplumber[1551]: spa.bluez5: BlueZ system service is not available
+2026-12-22T21:38:01+01:00 tind gnome-keyring-daemon[1742]: discover_other_daemon: 1
+AI remote-cannot-restore ok
+saved /home/tind/TindAI/Documents/2026-12-22 CI letter.md
+AI document-markdown ok
+AI document-word-needs-writer ok
+711 tind-ai-local /var/lib/tind-ai/briefing
+700 tind-ai-local /var/lib/tind-ai/local
+711 tind-ai-remote /var/lib/tind-ai/outbox
+750 tind-ai-local /var/lib/tind-ai/briefing/1000
+700 tind-ai-local /var/lib/tind-ai/local/1000
+750 tind-ai-remote /var/lib/tind-ai/outbox/1000
+local service: ok
+tenkr      tenk'r                         Not set up yet
+scaleway   Scaleway                       no key yet
+local      This computer                  No local model is installed on this computer yet
+custom     Custom server                  key set
+TindAI folder: ~/TindAI
+saved chats: 1
+LibreOffice Writer: not installed (documents save as Markdown only)
+fix      computer  Fix a problem             3 fields, pre-attached: report, journal
+error    computer  Explain this error        2 fields, pre-attached: nothing
+script   computer  Write a script            2 fields, pre-attached: nothing
+setting  computer  Help with a setting       2 fields, pre-attached: report
+system   computer  Ask about my system       2 fields, pre-attached: report
+game     computer  Fix a game                3 fields, pre-attached: report, steam
+AI templates ok
+tenk'r                       (no model yet)                     Price unknown Not on Tind's price list; check with the provider
+Scaleway                     gpt-oss-120b (everyday)            Cheap         €0.15 in · €0.60 out per million tokens
+Scaleway                     DeepSeek V4.1 Flash (thorough)     Mid           €0.60 in (€0.12 cached) · €1.80 out per million tokens
+Scaleway                     GLM-5.3 (hard coding)              Expensive     €1.80 in · €5.50 out per million tokens
+This computer                (no model yet)                     Free          Free: runs on this computer
+Custom server                ci-model (everyday)                Price unknown Not on Tind's price list; check with the provider
+prices: 3 models priced, list as of 2026-11-28
+AI prices ok
+exported to /home/tind/TindAI/Export: tind-report.txt, system-log.txt, about.txt
+hidden: 1 blob, 1 email, 11 ip, 2 secret, 1 token, 6 uuid
+AI export-redacted ok
+AI export-unredacted ok
+total 36
+-rw------- 1 tind tind   134 Dec 22 21:39 about.txt
+-rw------- 1 tind tind  5310 Dec 22 21:39 system-log.txt
+-rw------- 1 tind tind 23590 Dec 22 21:39 tind-report.txt
+Tind export, 2026-12-22 21:39: redacted (names, addresses and keys are placeholders such as [ip-1]); tind-report.txt, system-log.txt.
+AI no-failed-units ok
+
+##### screenshots
+SHOT ai-guide-dark
+SHOT ai-empty-dark
+SHOT ai-chat-light
+SHOT ai-prices-light
+=====TIND-AI-END=====
+=====TIND-SELFTEST-END=====
