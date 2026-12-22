@@ -3,22 +3,42 @@
 # BIOS binaries) are already on the image, so nothing is installed from the network here.
 CHROOT=$(mount | grep proc | grep calamares | awk '{print $3}' | sed -e "s#/proc##g")
 
-# Full-disk encryption support (same as Debian's helper)
-if [ "$(mount | grep "$CHROOT " | cut -c -16)" = "/dev/mapper/luks" ]; then
+OFFLINE=/usr/share/tind/offline
+
+# Full-disk encryption support, like Debian's helper, but from .deb files on the image (hook 0191-tind-luks), so it
+# works without internet. Without cryptsetup-initramfs the installed system cannot unlock its own disk, so if it is
+# not there in the end the installation stops here with an error instead of finishing.
+luks_support() {
     echo "UMASK=0077" > "$CHROOT/etc/initramfs-tools/conf.d/initramfs-permissions"
-    chroot "$CHROOT" apt-get -y install cryptsetup-initramfs cryptsetup keyutils
-fi
+    if ls "$CHROOT$OFFLINE"/luks/*.deb >/dev/null 2>&1; then
+        chroot "$CHROOT" sh -c "DEBIAN_FRONTEND=noninteractive apt-get install -y $OFFLINE/luks/*.deb" \
+            || echo " * encryption: the packages on the image could not be installed, trying the internet"
+    fi
+    chroot "$CHROOT" dpkg -s cryptsetup-initramfs 2>/dev/null | grep -q '^Status: install ok installed' \
+        || chroot "$CHROOT" sh -c "DEBIAN_FRONTEND=noninteractive apt-get install -y cryptsetup-initramfs cryptsetup keyutils" \
+        || true
+    chroot "$CHROOT" dpkg -s cryptsetup-initramfs 2>/dev/null | grep -q '^Status: install ok installed' || {
+        echo "encryption: cryptsetup-initramfs could not be installed. The system would not be able to unlock its disk."
+        exit 1
+    }
+    # named by the installer as "needed", so a later autoremove leaves them alone
+    chroot "$CHROOT" apt-mark manual cryptsetup-initramfs cryptsetup keyutils >/dev/null 2>&1 || true
+    echo " * encryption: cryptsetup-initramfs is installed"
+}
+case "$(findmnt -n -o SOURCE "$CHROOT" 2>/dev/null | head -1)" in
+    /dev/mapper/luks*) luks_support ;;
+esac
 
 # BIOS only: swap in the grub-pc package, so GRUB's boot code is installed again whenever GRUB is upgraded. It
 # conflicts with grub-efi-amd64, so the image carries it as .deb files (hook 0190-tind-grub-pc) and it is
 # installed here, offline. It never fails the installation: Calamares has already run grub-install, so without
 # grub-pc the computer boots, it just does not get the re-install on upgrades.
-OFFLINE=/usr/share/tind/offline
 bios_grub_pc() {
     local dev disk sim bad n
     ls "$CHROOT$OFFLINE"/grub-pc_*.deb >/dev/null 2>&1 || { echo " * bios: no grub-pc package on the image, skipping"; return 0; }
     dev="$(findmnt -n -o SOURCE "$CHROOT" 2>/dev/null)"
-    disk="$(lsblk -no PKNAME "$dev" 2>/dev/null | head -1)"
+    # the whole disk under it: on an encrypted install $dev is a mapper device on a partition, not the partition
+    disk="$(lsblk -nrso NAME,TYPE "$dev" 2>/dev/null | awk '$2 == "disk" {print $1; exit}')"
     [ -n "$disk" ] || { echo " * bios: cannot tell which disk holds '$dev', skipping grub-pc"; return 0; }
     sim="$(chroot "$CHROOT" sh -c "apt-get -s install $OFFLINE/*.deb" 2>&1)" || { echo " * bios: grub-pc cannot be installed ($(echo "$sim" | grep '^E:' | head -2 | tr '\n' ' ')), skipping"; return 0; }
     # only the EFI flavour of GRUB may be removed by the swap

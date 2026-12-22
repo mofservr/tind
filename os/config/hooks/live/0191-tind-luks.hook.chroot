@@ -1,0 +1,17 @@
+#!/bin/sh
+# "Encrypt system" in the installer needs cryptsetup-initramfs on the installed system: it puts the unlock step into
+# the initramfs. Nothing on the image needs it, so keep it (and anything it needs that is missing) as .deb files, as
+# 0190 does for grub-pc. The installer's bootloader helper (tind-installer, bootloader-config) installs them on
+# encrypted installs only, offline, and removes them afterwards. Without them an encrypted install without internet
+# would end in a system that cannot unlock its own disk, so a build that cannot get them fails.
+set -e
+apt-get update -qq || true
+sim="$(apt-get -s install cryptsetup-initramfs cryptsetup keyutils)"
+need="$(echo "$sim" | sed -n 's/^Inst \([^ ]*\) .*/\1/p' | tr '\n' ' ')"
+echo "encryption offline set: ${need:-nothing, all installed}"
+[ -n "$need" ] || exit 0
+mkdir -p /usr/share/tind/offline/luks
+cd /usr/share/tind/offline/luks
+# shellcheck disable=SC2086
+apt-get download $need
+ls -l /usr/share/tind/offline/luks

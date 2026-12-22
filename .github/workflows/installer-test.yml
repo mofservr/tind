@@ -1,9 +1,12 @@
 name: installer-test
 # Runs after every successful "build" on main that built an ISO (the ISO of that build run), when a file under
 # os/ci/installer-test/ changes (the ISO of the build run named in ISO_RUN_ID), and by hand.
-# It installs under UEFI with Secure Boot (logs in installer_main on ci-logs). The BIOS install (SeaBIOS, logs in
-# installer_bios_main) runs only on demand: put [bios] in the commit message of a build, start the workflow by hand
-# and choose bios or both, or set os/ci/installer-test/FIRMWARE to bios (or "uefi bios") for a push that changes it.
+# It installs under UEFI with Secure Boot, once plain (logs in installer_main on ci-logs) and once with "Encrypt system"
+# ticked and no network at all (installer_luks_main): that install has to bring its own packages, and its disk is
+# unlocked with the passphrase at the boot menu. The BIOS installs (SeaBIOS, plain and encrypted, logs in
+# installer_bios_main and installer_luks-bios_main) run only on demand: put [bios] in the commit message of a build,
+# start the workflow by hand and choose bios or all, or name them in os/ci/installer-test/FIRMWARE for a push that
+# changes it (modes: uefi luks bios luks-bios, separated by spaces).
 on:
   push:
     branches-ignore: [ci-logs]
@@ -17,7 +20,7 @@ on:
       firmware:
         description: 'Which install to run'
         type: choice
-        options: [uefi, bios, both]
+        options: [uefi, luks, bios, all]
         default: uefi
 
 defaults:
@@ -47,11 +50,11 @@ jobs:
         run: |
           case "$EVENT" in
             workflow_dispatch)
-              case "$CHOICE" in bios) fw='["bios"]' ;; both) fw='["uefi","bios"]' ;; *) fw='["uefi"]' ;; esac ;;
+              case "$CHOICE" in luks) fw='["luks"]' ;; bios) fw='["bios","luks-bios"]' ;; all) fw='["uefi","luks","bios","luks-bios"]' ;; *) fw='["uefi"]' ;; esac ;;
             workflow_run)
-              case "$MSG" in *"[bios]"*) fw='["uefi","bios"]' ;; *) fw='["uefi"]' ;; esac ;;
+              case "$MSG" in *"[bios]"*) fw='["uefi","luks","bios","luks-bios"]' ;; *) fw='["uefi","luks"]' ;; esac ;;
             *)
-              fw="$(jq -cn --arg s "$(cat os/ci/installer-test/FIRMWARE 2>/dev/null)" '$s | split(" ") | map(select(. == "uefi" or . == "bios"))')"
+              fw="$(jq -cn --arg s "$(cat os/ci/installer-test/FIRMWARE 2>/dev/null)" '$s | split(" ") | map(select(IN("uefi", "luks", "bios", "luks-bios")))')"
               [ "$fw" != "[]" ] || fw='["uefi"]' ;;
           esac
           echo "modes: $fw"
@@ -99,9 +102,12 @@ jobs:
             ISO=$(ls $PWD/iso/*.iso | head -1)
             qemu-img create -f qcow2 $PWD/disk.qcow2 30G
             cp /usr/share/OVMF/OVMF_VARS_4M.fd $PWD/vars.fd
-            FW="${{ matrix.fw }}"
+            MODE="${{ matrix.fw }}"
+            FW=uefi; LUKS=no
+            case "$MODE" in bios) FW=bios ;; luks) LUKS=yes ;; luks-bios) FW=bios; LUKS=yes ;; esac
             EX="$(tr -d '[:space:]' < os/ci/installer-test/EXTRAS 2>/dev/null || echo yes)"
-            echo "firmware: $FW  extras: $EX"
+            [ "$LUKS" = no ] || EX=no
+            echo "firmware: $FW  encrypted: $LUKS  extras: $EX"
             FWARGS="-drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=$PWD/vars.fd"
             [ "$FW" = bios ] && FWARGS=""
             SB="$(tr -d '[:space:]' < os/ci/installer-test/SECUREBOOT 2>/dev/null || echo no)"
@@ -114,11 +120,13 @@ jobs:
             fi
             INSTALL_JSON=os/ci/installer-test/install.json; FIRST_JSON=os/ci/installer-test/firstboot.json
             if [ "$EX" = no ]; then INSTALL_JSON=os/ci/installer-test/install-noextras.json; FIRST_JSON=os/ci/installer-test/firstboot-short.json; fi
+            NET1=""   # phase 1 has QEMU's default network card, except in an encrypted install: no network at all
+            if [ "$LUKS" = yes ]; then INSTALL_JSON=os/ci/installer-test/install-$MODE.json; FIRST_JSON=os/ci/installer-test/firstboot-luks.json; NET1="-nic none"; fi
             COMMON="$ACCEL -machine $MACH -m 4096 -smp 2 -smbios type=1,product=tind-ci -vga std -display none -device qemu-xhci -device usb-kbd -device usb-tablet \
               $FWARGS \
               -drive file=$PWD/disk.qcow2,if=virtio,format=qcow2"
             echo "== phase 1: live ISO, drive the installer"
-            qemu-system-x86_64 $COMMON -cdrom "$ISO" -boot d -serial file:$PWD/logs/serial-live.log -serial file:$PWD/logs/input-live.log \
+            qemu-system-x86_64 $COMMON $NET1 -cdrom "$ISO" -boot d -serial file:$PWD/logs/serial-live.log -serial file:$PWD/logs/input-live.log \
               -monitor unix:$PWD/mon.sock,server,nowait -qmp unix:$PWD/qmp.sock,server,nowait -daemonize -pidfile $PWD/qemu.pid
             sleep 3
             python3 os/ci/drive.py $PWD/mon.sock $PWD/shots1 $INSTALL_JSON
@@ -127,6 +135,13 @@ jobs:
             used="$(qemu-img info -U --output=json disk.qcow2 | jq '."actual-size"')"
             echo "disk used after install: $used bytes"
             if [ "${used:-0}" -lt 3000000000 ]; then echo "INSTALL DID NOT HAPPEN"; touch logs/INSTALL_FAILED; fi
+            if [ "$LUKS" = yes ]; then
+              echo "== the root partition on the disk itself"
+              sudo modprobe nbd max_part=8; sudo qemu-nbd -r -c /dev/nbd0 "$PWD/disk.qcow2"; sudo partprobe /dev/nbd0 || true; sleep 2
+              lsblk -o NAME,SIZE,FSTYPE /dev/nbd0; for p in /dev/nbd0p*; do echo "$p: $(sudo blkid -p -s TYPE -o value "$p")"; done | tee logs/disk-types.txt
+              sudo qemu-nbd -d /dev/nbd0; sleep 1
+              if grep -q 'crypto_LUKS' logs/disk-types.txt && ! grep -qE ': (ext4|swap)$' logs/disk-types.txt; then echo "ENCRYPTED: yes, and no plain ext4 or swap"; else echo "ENCRYPTED: NO"; touch logs/LUKS_FAILED; fi
+            fi
             echo "== phase 2: boot the installed disk"
             # the network card sits behind a PCIe root port (bus 1); phase 3 adds a root port in front of it, which
             # renumbers its bus and renames it, like the HBA on Morten's desktop on 31 Oct 2026
@@ -141,6 +156,9 @@ jobs:
             tr -d '\r' < logs/serial-installed.log | grep -a '^DAILY ' > logs/daily.log || true
             cat logs/daily.log
             [ "$(grep -ac '^DAILY [a-z-]* ok' logs/daily.log)" -ge 4 ] || { echo "DAILY CHECKS: fewer than four passed (see above)"; touch logs/DAILY_FAILED; }
+            if [ "$LUKS" = yes ]; then
+              grep -aq '^DAILY disk-encryption ok' logs/daily.log || { echo "DISK ENCRYPTION: the installed system did not unlock and pass (see 590 and 591 screenshots)"; touch logs/LUKS_FAILED; }
+            else
             echo "== phase 3: boot again with the network card renamed (an extra PCIe root port in front of it)"
             tr -d '\r' < logs/serial-installed.log | grep -a '^RENAME-SETUP' || true
             qemu-system-x86_64 $COMMON -boot c -device pcie-root-port,id=rp0,chassis=2,addr=0x1c -device pcie-root-port,id=rp1,chassis=1,addr=0x1d $NIC \
@@ -150,11 +168,13 @@ jobs:
             sleep 3
             tr -d '\r' < logs/serial-renamed.log | grep -a -E '^(RENAME-|DAILY wired|DAILY uplink|wired-profiles:|saved profile)' || true
             tr -d '\r' < logs/serial-renamed.log | grep -aq '^RENAME-TEST ok' || { echo "RENAME TEST: the saved wired settings did not follow the renamed card"; touch logs/RENAME_FAILED; }
+            fi
           } 2>&1 | tee logs/installer.log
           for d in shots1 shots2; do for f in $d/*.png; do if [ -e "$f" ]; then cp "$f" "logs/$d-$(basename "$f")"; fi; done; done
           test ! -e logs/INSTALL_FAILED
           test ! -e logs/DAILY_FAILED
           test ! -e logs/RENAME_FAILED
+          test ! -e logs/LUKS_FAILED
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -169,7 +189,7 @@ jobs:
           set -eu
           git clone --depth 1 --branch ci-logs "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" out 2>/dev/null \
             || { git init -q out; git -C out checkout -q -b ci-logs; git -C out remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; }
-          sfx=""; [ "${{ matrix.fw }}" = bios ] && sfx="_bios"
+          sfx=""; [ "${{ matrix.fw }}" = uefi ] || sfx="_${{ matrix.fw }}"
           d="out/installer${sfx}_${GH_REF//\//_}"
           rm -rf "$d"; mkdir -p "$d"
           for f in logs/*.log; do [ -e "$f" ] || continue; b=$(basename "$f"); tail -n 400 "$f" > "$d/$b.tail"; gzip -9 -c "$f" > "$d/$b.gz"; done

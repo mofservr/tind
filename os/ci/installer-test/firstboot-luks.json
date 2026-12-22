@@ -1,0 +1,19 @@
+[
+ {"wait": 30},
+ {"shot": "590-passphrase"},
+ {"type": "tindtest"},
+ {"key": "ret"},
+ {"wait": 45},
+ {"shot": "591-unlocked"},
+ {"wait": 150},
+ {"shot": "600-installed-00"},
+ {"wait": 90},
+ {"shot": "601-installed-01"},
+ {"wait": 90},
+ {"shot": "602-installed-02"},
+ {"wait": 90},
+ {"shot": "603-installed-03"},
+ {"wait": 90},
+ {"shot": "604-installed-04"},
+ {"wait": 90}
+]

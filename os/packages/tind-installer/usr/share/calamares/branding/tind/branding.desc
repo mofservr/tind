@@ -12,10 +12,11 @@ navigation: left
 strings:
     productName:         Tind
     shortProductName:    Tind
-    version:             0.2
-    shortVersion:        0.2
-    versionedName:       Tind 0.2
-    shortVersionedName:  Tind 0.2
+    # keep in step with os-release in tind-branding (checked by os/scripts/test-installer.sh)
+    version:             1
+    shortVersion:        1
+    versionedName:       Tind 1
+    shortVersionedName:  Tind 1
     bootloaderEntryName: Tind
     productUrl:          ""
     supportUrl:          ""
