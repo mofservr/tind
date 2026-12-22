@@ -1,94 +1,72 @@
-/usr/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/uBlock0@raymondhill.net/_locales/az
-grep: write error: Broken pipe
-/usr/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/uBlock0@raymondhill.net
-/usr/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/uBlock0@raymondhill.net/img/ublock-defs.svg
-/usr/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/uBlock0@raymondhill.net/img/ublock.svg
-/usr/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/uBlock0@raymondhill.net/js/ublock.js
-/usr/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/uBlock0@raymondhill.net/assets/ublock
-
-##### firefox startup (headless, 40s)
-{"schemaVersion":37,"addons":[{"id":"formautofill@mozilla.org","syncGUID":"{eb7e3492-35ca-4da2-9912-a50ba2887196}","version":"1.0.1","type":"extension","loader":null,"updateURL":null,"installOrigins":
-extensions.json present: yes
-formautofill@mozilla.org active=true location=app-builtin-addons
-ipp-activator@mozilla.com active=true location=app-builtin-addons
-newtab@mozilla.org active=true location=app-builtin-addons
-pictureinpicture@mozilla.org active=true location=app-builtin-addons
-addons-search-detection@mozilla.com active=true location=app-builtin-addons
-webcompat@mozilla.org active=true location=app-builtin-addons
-langpack-nb-NO@firefox-esr.mozilla.org active=true location=app-global
-langpack-nn-NO@firefox-esr.mozilla.org active=true location=app-global
-uBlock0@raymondhill.net active=true location=app-system-share
-default-theme@mozilla.org active=true location=app-builtin
-user_pref("browser.search.serpEventTelemetryCategorization.regionEnabled", false);
-policy keys:
-AIControls, DisableFirefoxStudies, DisableTelemetry, DontCheckDefaultBrowser, EnableTrackingProtection, ExtensionSettings, FirefoxHome, Homepage, OverrideFirstRunPage, SearchEngines, UserMessaging
-user_pref("datareporting.dau.cachedUsageProfileGroupID", "b0bacafe-b0ba-cafe-b0ba-cafeb0bacafe");
-user_pref("datareporting.dau.cachedUsageProfileID", "beefbeef-beef-beef-beef-beeefbeefbee");
-user_pref("toolkit.telemetry.cachedClientID", "5b203700-09ec-44b2-a28e-8e43dbbcc3fd");
-user_pref("toolkit.telemetry.cachedProfileGroupID", "855c05e5-d84b-491c-8776-a2784f093761");
-user_pref("toolkit.telemetry.previousBuildID", "20261019143936");
-user_pref("toolkit.telemetry.reportingpolicy.firstRun", false);
-
-##### thunderbird policies
-thunderbird policies.json: valid JSON
-
-##### accent names, Mozilla accent defaults, Spotify frame override
-/usr/share/locale/en_US/LC_MESSAGES/gnome-control-center-2.0.mo: present
-/usr/lib/firefox-esr/defaults/pref/tind-accent.js: present
-/usr/lib/thunderbird/defaults/pref/tind-accent.js: present
-/var/lib/flatpak/overrides/com.spotify.Client: present
-accent tooltip for the green slot: Aurora
-
-##### tind-enroll
-tind-enroll: set up this device's WireGuard split tunnel to servr.no.
-
-  sudo tind-enroll init              create this device's key pair, print the public key
-  sudo tind-enroll apply [FILE]      install the tunnel from the enrolment block the server admin sends
-                                     back (paste it, or pass a file; end a paste with Ctrl-D)
-  sudo tind-enroll status            show tunnel state
-  sudo tind-enroll remove [--purge-key]
-
-DNS_DOMAIN="servr.no"
-KEEPALIVE="25"
-CONNECTION_NAME="tind-servr"
-
-##### enroll init/apply smoke test
-
-The admin will reply with an enrolment block (a few KEY=value lines).
-Then run:  sudo tind-enroll apply      and paste it, or:  sudo tind-enroll apply FILE
-tind-enroll: ADDRESS is missing from the enrolment block
-
-Tunnel 'tind-servr' is up and will start automatically.
-Only traffic to 10.99.99.0/24 and names under servr.no uses it.
-tind-enroll apply: no shell errors
-tind-enroll apply: temp dir removed
-  persistent keepalive: every 25 seconds
-Link 3 (tind-servr): ~servr.no
-Connection 'tind-servr' (f75e52aa-8e7c-4a8e-b71d-51ad84dec668) successfully deleted.
-Removed this device's private key.
-
-##### wireguard watchdog
-enabled
-watchdog with no tunnel installed: exit 0
-
-##### gnome-tour removed?
-dpkg-query: no packages found matching gnome-tour
-
-##### calamares branding
-grep: /etc/calamares/settings.conf: No such file or directory
-ls: cannot access '/usr/share/calamares/branding/tind': No such file or directory
-
-##### installer launcher
-ls: cannot access '/usr/share/applications/tind-install.desktop': No such file or directory
 grep: /usr/share/applications/tind-install.desktop: No such file or directory
 -- original:
 grep: /usr/share/applications/calamares-install-debian.desktop: No such file or directory
 
 ##### optins
-communication.optin  developer.optin	  gaming.optin	  productivity.optin
-creative.optin	     entertainment.optin  hardware.optin  security.optin
--rwxr-xr-x 1 root root 2927 Oct 25 21:36 /usr/bin/tind-optins
--rwxr-xr-x 1 root root 1246 Oct 25 21:36 /usr/lib/tind/optin-install
+ai.optin	     developer.optin	  gaming.optin	      security.optin
+communication.optin  entertainment.optin  hardware.optin
+creative.optin	     feeds.optin	  productivity.optin
+-rwxr-xr-x 1 root root 6106 Dec 22 17:54 /usr/bin/tind-optins
+-rwxr-xr-x 1 root root 2551 Dec 22 17:54 /usr/lib/tind/optin-install
+-- tind-optins --list (what Tind Apps shows as installed):
+
+ai               [missing]  AI assistant (0/1 installed)
+  ai:tind-ai                   [ ]          AI assistant
+
+communication    [missing]  Communication (0/2 installed)
+  communication:signal         [ ]          Signal
+  communication:telegram       [ ]          Telegram
+
+creative         [missing]  Creative (0/8 installed)
+  creative:gimp                [ ]          GIMP
+  creative:inkscape            [ ]          Inkscape
+  creative:krita               [ ]          Krita
+  creative:kdenlive            [ ]          Kdenlive
+  creative:audacity            [ ]          Audacity
+  creative:obs                 [ ]          OBS Studio
+  creative:blender             [ ]          Blender
+  creative:upscayl             [ ]          Upscayl
+
+developer        [missing]  Developer tools (0/8 installed)
+  developer:basics             [ ]          Command-line basics
+  developer:vscode             [ ]          VS Code
+  developer:claude             [ ]          Claude Desktop
+  developer:wireshark          [ ]          Wireshark
+  developer:nmap               [ ]          nmap
+  developer:mtr                [ ]          mtr
+  developer:remmina            [ ]          Remmina
+  developer:virt-manager       [ ]          virt-manager
+
+entertainment    [missing]  Entertainment (0/3 installed)
+  entertainment:vlc            [ ]          VLC
+  entertainment:strawberry     [ ]          Strawberry
+  entertainment:spotify        [ ]          Spotify
+
+feeds            [missing]  News reader (0/1 installed)
+  feeds:newsflash              [ ]          NewsFlash
+
+gaming           [missing]  Games (0/7 installed)
+  gaming:steam                 [ ]          Steam
+  gaming:lutris                [ ]          Lutris
+  gaming:wine                  [ ]          Wine
+  gaming:discord               [ ]          Discord
+  gaming:protonup              [ ]          ProtonUp-Qt
+  gaming:gamemode              [ ]          GameMode
+  gaming:mangohud              [ ]          MangoHud
+
+hardware         [partial]  Printers and scanners (1/2 installed)
+  hardware:hp                  [ ]          HP printers
+  hardware:scanners            [installed]  Scanners
+
+productivity     [installed] Productivity and cloud (2/2 installed)
+  productivity:libreoffice     [installed]  LibreOffice
+  productivity:nextcloud       [installed]  Nextcloud
+
+security         [missing]  Security (0/3 installed)
+  security:bitwarden           [ ]          Bitwarden
+  security:protonvpn           [ ]          Proton VPN
+  security:torbrowser          [ ]          Tor Browser
+
 
 ##### nextcloud config
 # Tind: global Nextcloud desktop client defaults.
@@ -99,20 +77,22 @@ overrideServerUrl=https://lagrr.servr.no
 ##### plymouth
 tind
 bgrt ceratopsian debian-theme details emerald fade-in futureprototype glow homeworld joy lines moonlight script softwaves solar spacefun spinfinity spinner text tind tribar 
+default.plymouth: /usr/share/plymouth/themes/default.plymouth
+cmdline: BOOT_IMAGE=/boot/vmlinuz-6.12.122+deb13-amd64 root=UUID=8dab40df-fcc2-4d63-83a2-72d4dfdbe631 ro quiet splash resume=UUID=60e35e15-b528-458d-8372-85f81fc77853
 
 ##### grub defaults
 90-tind.cfg
 
 ##### boot mode and bootloader
 booted via: BIOS
-grub-efi-amd64 2.12-9+deb13u2 rc 
-grub-efi-amd64-bin 2.12-9+deb13u2 ii 
-grub-pc 2.12-9+deb13u2 ii 
-grub-pc-bin 2.12-9+deb13u2 ii 
+grub-efi-amd64 2.12-9+deb13u4 rc 
+grub-efi-amd64-bin 2.12-9+deb13u4 ii 
+grub-pc 2.12-9+deb13u4 ii 
+grub-pc-bin 2.12-9+deb13u4 ii 
 ntfs-3g 1:2022.10.3-5+deb13u3 ii 
 os-prober 1.83 ii 
-offline grub-pc files: ls: cannot access '/usr/share/tind/offline': No such file or directory 
-grub-pc debconf:   grub-pc/install_devices_disks_changed: * grub-pc/install_devices_empty: false   grub-pc/install_devices_failed: false   grub-pc/install_devices_failed_upgrade: true * grub-pc/install_devices: /dev/vda 
+offline grub-pc and encryption files: find: ‘/usr/share/tind/offline’: No such file or directory
+grub-pc debconf:   grub-pc/install_devices_failed: false * grub-pc/install_devices: /dev/vda * grub-pc/install_devices_empty: false   grub-pc/install_devices_failed_upgrade: true   grub-pc/install_devices_disks_changed: 
 #GRUB_DISABLE_OS_PROBER=false
 GRUB_DISABLE_OS_PROBER=false
 fonts grub.cfg grubenv i386-pc locale themes unicode.pf2 
@@ -126,22 +106,22 @@ vda      30G
 ##### extras chosen in the installer
 cat: /var/lib/tind/pending-extras: No such file or directory
 done
-Preparing to unpack .../4-node-prismjs_1.29.0+dfsg+~1.26.0-1_all.deb ...
-Unpacking node-prismjs (1.29.0+dfsg+~1.26.0-1) ...
-Selecting previously unselected package libreoffice-help-common.
-Preparing to unpack .../5-libreoffice-help-common_4%3a25.2.3-2+deb13u8_all.deb ...
-Unpacking libreoffice-help-common (4:25.2.3-2+deb13u8) ...
-Selecting previously unselected package libreoffice-help-en-us.
-Preparing to unpack .../6-libreoffice-help-en-us_4%3a25.2.3-2+deb13u8_all.deb ...
-Unpacking libreoffice-help-en-us (4:25.2.3-2+deb13u8) ...
-Setting up libreoffice-l10n-nn (4:25.2.3-2+deb13u8) ...
+Preparing to unpack .../4-libreoffice-help-en-us_4%3a26.8.3.1-0+deb13u1_all.deb ...
+Unpacking libreoffice-help-en-us (4:26.8.3.1-0+deb13u1) ...
+Selecting previously unselected package libreoffice-l10n-nb.
+Preparing to unpack .../5-libreoffice-l10n-nb_4%3a26.8.3.1-0+deb13u1_all.deb ...
+Unpacking libreoffice-l10n-nb (4:26.8.3.1-0+deb13u1) ...
+Selecting previously unselected package libreoffice-l10n-nn.
+Preparing to unpack .../6-libreoffice-l10n-nn_4%3a26.8.3.1-0+deb13u1_all.deb ...
+Unpacking libreoffice-l10n-nn (4:26.8.3.1-0+deb13u1) ...
+Setting up libreoffice-l10n-nn (4:26.8.3.1-0+deb13u1) ...
 Setting up node-clipboard (2.0.11+ds+~cs9.6.11-1) ...
-Setting up libreoffice-l10n-nb (4:25.2.3-2+deb13u8) ...
+Setting up libreoffice-l10n-nb (4:26.8.3.1-0+deb13u1) ...
 Setting up node-prismjs (1.29.0+dfsg+~1.26.0-1) ...
 Setting up node-normalize.css (8.0.1-5) ...
-Setting up libreoffice-help-common (4:25.2.3-2+deb13u8) ...
-Setting up libreoffice-help-en-us (4:25.2.3-2+deb13u8) ...
-Processing triggers for libreoffice-common (4:25.2.3-2+deb13u8) ...
+Setting up libreoffice-help-common (4:26.8.3.1-0+deb13u1) ...
+Setting up libreoffice-help-en-us (4:26.8.3.1-0+deb13u1) ...
+Processing triggers for libreoffice-common (4:26.8.3.1-0+deb13u1) ...
 Reading package lists...
 Building dependency tree...
 Reading state information...
@@ -155,7 +135,7 @@ The following NEW packages will be installed:
 Need to get 3,812 kB of archives.
 After this operation, 6,112 kB of additional disk space will be used.
 Get:1 http://deb.debian.org/debian trixie/main amd64 hunspell-no all 1:25.2.3-1 [3,812 kB]
-Fetched 3,812 kB in 0s (33.7 MB/s)
+Fetched 3,812 kB in 0s (100.0 MB/s)
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading
 Removing myspell-nb (2.2-4) ...
 Removing myspell-nn (2.2-4) ...
@@ -204,7 +184,7 @@ no NVIDIA GPU
 	deviceName         = llvmpipe (LLVM 19.1.7, 256 bits)
 	driverName         = llvmpipe
 vm.max_map_count=1048576
-nvidia-current/550.163.01, 6.12.113+deb13-amd64, x86_64: installed
+nvidia-current/550.163.01, 6.12.122+deb13-amd64, x86_64: installed
 550.163.01
 nvidia-current-drm.ko.xz
 nvidia-current.ko.xz
@@ -234,8 +214,8 @@ NTPSynchronized=yes
 enabled
 static
 inactive
--rw-r--r-- 1 root root 0 Oct 25 22:36 /var/lib/tind/apt-refreshed
-51
+-rw-r--r-- 1 root root 0 Dec 22 18:58 /var/lib/tind/apt-refreshed
+52
 APT::Periodic::Update-Package-Lists "1";
 APT::Periodic::Unattended-Upgrade "1";
 APT::Periodic::AutocleanInterval "7";
@@ -256,18 +236,18 @@ lsm: lockdown,capability,landlock,yama,apparmor,tomoyo,bpf,ipe,ima,evm
 Y
 ● apparmor.service - Load AppArmor profiles
      Loaded: loaded (/usr/lib/systemd/system/apparmor.service; enabled; preset: enabled)
-     Active: active (exited) since Sun 2026-10-25 22:36:34 CET; 2min 22s ago
- Invocation: ddbdd3fb239e4eeaa8714d6c8c476b43
+     Active: active (exited) since Tue 2026-12-22 18:58:14 CET; 1min 59s ago
+ Invocation: bc027bbe3f1a41119e5a64a1c0db8adf
        Docs: man:apparmor(7)
              https://gitlab.com/apparmor/apparmor/wikis/home/
-    Process: 514 ExecStart=/lib/apparmor/apparmor.systemd reload (code=exited, status=0/SUCCESS)
-   Main PID: 514 (code=exited, status=0/SUCCESS)
+    Process: 541 ExecStart=/lib/apparmor/apparmor.systemd reload (code=exited, status=0/SUCCESS)
+   Main PID: 541 (code=exited, status=0/SUCCESS)
 apparmor module is loaded.
 142 profiles are loaded.
 20 profiles are in enforce mode.
    /usr/bin/man
 Global: no
-Link 2 (enp0s2): no
+Link 2 (enp1s0): no
 apparmor: active ; profiles loaded: 142 profiles are loaded.
 Status: active
 Logging: on (low)
@@ -278,11 +258,11 @@ tcp 127.0.0.1:631
 tcp 127.0.0.53%lo:53
 tcp 127.0.0.54:53
 tcp [::1]:631
-udp 0.0.0.0:33323
+udp 0.0.0.0:42412
 udp 0.0.0.0:5353
 udp 127.0.0.53%lo:53
 udp 127.0.0.54:53
-udp [::]:43326
+udp [::]:50368
 udp [::]:5353
 
 ##### hardware basics
@@ -296,11 +276,11 @@ amd64-microcode 3.20250311.1 ii
 firmware-brcm80211 20250410-2 ii 
 firmware-mediatek 20250410-2 ii 
 fwupd 2.0.20-1~deb13u1 ii 
-intel-microcode 3.20251111.1~deb13u1 ii 
-microcode	: 0xffffffff
+intel-microcode 3.20260925.1~deb13u1 ii 
+microcode	: 0x1000434
 Report written to: /tmp/tind-report-test.txt
 Attach that file when you ask for help.
-497 /tmp/tind-report-test.txt
+522 /tmp/tind-report-test.txt
 18
 tind.sources
 proton in the base image (expected: none, it is the Security box): 
@@ -329,17 +309,17 @@ Name=Thunderbird | thunderbird | thunderbird.desktop
 Name=Tind Apps | tind-optins | tind-optins.desktop
 
 ##### largest installed packages
-301518	firefox-esr
-274488	thunderbird
+309662	thunderbird
+300995	firefox-esr
 187357	papirus-icon-theme
 186162	libqt6webenginecore6
 143940	firmware-netronome
 134337	ibus-data
+129266	libreoffice-core
 126696	libllvm19
-119815	libreoffice-core
 114123	firmware-iwlwifi
-108828	linux-image-6.12.113+deb13-amd64
-100560	libwebkit2gtk-4.1-0
+109194	linux-image-6.12.122+deb13-amd64
+97521	libwebkit2gtk-4.1-0
 97239	firmware-atheros
 91908	firmware-amd-graphics
 91217	fonts-noto-cjk
@@ -348,45 +328,47 @@ Name=Tind Apps | tind-optins | tind-optins.desktop
 71212	nvidia-kernel-dkms
 68460	gcc-14-x86-64-linux-gnu
 64591	firmware-nvidia-graphics
-61466	linux-headers-6.12.113+deb13-common
+61764	linux-headers-6.12.122+deb13-common
 60869	firmware-nvidia-tesla-535-gsp
 60698	firmware-nvidia-gsp
 60463	firmware-marvell-prestera
 57308	libqt6webengine6-data
-48558	libreoffice-common
-installed packages: 1621
+47368	libreoffice-common
+sort: write failed: 'standard output': Broken pipe
+sort: write error
+installed packages: 1616
 
 ##### journal errors (this boot)
-Oct 25 22:36:35 tindtest gdm-autologin][1076]: gkr-pam: couldn't unlock the login keyring.
-Oct 25 22:36:36 tindtest systemd[1084]: Failed to start app-gnome-xdg\x2duser\x2ddirs-1289.scope - Application launched by gnome-session-binary.
-Oct 25 22:36:38 tindtest systemd[1084]: Failed to start app-gnome-tind\x2dgpu\x2dnotify-1439.scope - Application launched by gnome-session-binary.
+Dec 22 18:58:15 tindtest gdm-autologin][1113]: gkr-pam: couldn't unlock the login keyring.
+Dec 22 18:58:15 tindtest systemd[1122]: Failed to start app-gnome-gnome\x2dkeyring\x2dssh-1270.scope - Application launched by gnome-session-binary.
 
 ##### gnome-shell journal
-Oct 25 22:36:36 tindtest gnome-shell[1290]: Running GNOME Shell (using mutter 48.7) as a Wayland display server
-Oct 25 22:36:36 tindtest gnome-shell[1290]: Enabling experimental feature 'scale-monitor-framebuffer'
-Oct 25 22:36:36 tindtest gnome-shell[1290]: Enabling experimental feature 'xwayland-native-scaling'
-Oct 25 22:36:36 tindtest gnome-shell[1290]: pci id for fd 12: 1234:1111, driver (null)
-Oct 25 22:36:36 tindtest gnome-shell[1290]: Thread 'KMS thread' will be using high priority scheduling
-Oct 25 22:36:36 tindtest gnome-shell[1290]: pci id for fd 14: 1234:1111, driver (null)
-Oct 25 22:36:36 tindtest gnome-shell[1290]: kmsro: driver missing
-Oct 25 22:36:36 tindtest gnome-shell[1290]: Added device '/dev/dri/card0' (bochs-drm) using atomic mode setting.
-Oct 25 22:36:36 tindtest gnome-shell[1290]: Failed to initialize accelerated iGPU/dGPU framebuffer sharing: Not hardware accelerated
-Oct 25 22:36:36 tindtest gnome-shell[1290]: Created gbm renderer for '/dev/dri/card0'
-Oct 25 22:36:36 tindtest gnome-shell[1290]: Boot VGA GPU /dev/dri/card0 selected as primary
-Oct 25 22:36:37 tindtest gnome-shell[1290]: Using public X11 display :0, (using :1 for managed services)
-Oct 25 22:36:37 tindtest gnome-shell[1290]: Using Wayland display name 'wayland-0'
-Oct 25 22:36:37 tindtest gnome-shell[1290]: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW cursor
-Oct 25 22:36:37 tindtest gnome-shell[1290]: Unset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.
-Oct 25 22:36:39 tindtest gnome-shell[1290]: Will monitor session 1
-Oct 25 22:36:40 tindtest gnome-shell[1290]: Error looking up permission: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for geolocation
-Oct 25 22:36:43 tindtest gnome-shell[1290]: GNOME Shell started at Sun Oct 25 2026 22:36:38 GMT+0100 (Central European Standard Time)
-Oct 25 22:36:43 tindtest gnome-shell[1290]: Registering session with GDM
-Oct 25 22:37:06 tindtest gnome-shell[1290]: Error calling StartServiceByName for org.freedesktop.UPower.PowerProfiles: Timeout was reached
-Oct 25 22:37:38 tindtest gnome-shell[1290]: Received property Actions with type aa{sv} does not match expected type as in the expected interface
+Dec 22 18:58:15 tindtest gnome-shell[1301]: Running GNOME Shell (using mutter 48.7) as a Wayland display server
+Dec 22 18:58:15 tindtest gnome-shell[1301]: Enabling experimental feature 'scale-monitor-framebuffer'
+Dec 22 18:58:15 tindtest gnome-shell[1301]: Enabling experimental feature 'xwayland-native-scaling'
+Dec 22 18:58:15 tindtest gnome-shell[1301]: pci id for fd 12: 1234:1111, driver (null)
+Dec 22 18:58:15 tindtest gnome-shell[1301]: pci id for fd 13: 1234:1111, driver (null)
+Dec 22 18:58:15 tindtest gnome-shell[1301]: kmsro: driver missing
+Dec 22 18:58:15 tindtest gnome-shell[1301]: Thread 'KMS thread' will be using high priority scheduling
+Dec 22 18:58:15 tindtest gnome-shell[1301]: Added device '/dev/dri/card0' (bochs-drm) using atomic mode setting.
+Dec 22 18:58:15 tindtest gnome-shell[1301]: Failed to initialize accelerated iGPU/dGPU framebuffer sharing: Not hardware accelerated
+Dec 22 18:58:15 tindtest gnome-shell[1301]: Created gbm renderer for '/dev/dri/card0'
+Dec 22 18:58:15 tindtest gnome-shell[1301]: Boot VGA GPU /dev/dri/card0 selected as primary
+Dec 22 18:58:16 tindtest gnome-shell[1301]: Using public X11 display :0, (using :1 for managed services)
+Dec 22 18:58:16 tindtest gnome-shell[1301]: Using Wayland display name 'wayland-0'
+Dec 22 18:58:16 tindtest gnome-shell[1301]: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW cursor
+Dec 22 18:58:16 tindtest gnome-shell[1301]: Unset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.
+Dec 22 18:58:17 tindtest gnome-shell[1301]: Will monitor session 1
+Dec 22 18:58:17 tindtest gnome-shell[1301]: Error looking up permission: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for geolocation
+Dec 22 18:58:19 tindtest gnome-shell[1301]: GNOME Shell started at Tue Dec 22 2026 18:58:16 GMT+0100 (Central European Standard Time)
+Dec 22 18:58:19 tindtest gnome-shell[1301]: Registering session with GDM
+Dec 22 18:58:44 tindtest gnome-shell[1301]: Error calling StartServiceByName for org.freedesktop.UPower.PowerProfiles: Failed to activate service 'org.freedesktop.UPower.PowerProfiles': timed out (service_start_timeout=25000ms)
+Dec 22 18:58:56 tindtest gnome-shell[1301]: Received property Actions with type aa{sv} does not match expected type as in the expected interface
 
 ##### daily machine checks
 DAILY failed-units ok
 DAILY silent-updates-configured ok
+DAILY hotkeys-unique ok
 DAILY apt-update-quiet ok
 DAILY tind-report-clean ok
 DAILY firmware-installed ok
@@ -395,6 +377,24 @@ sources /etc/apt/sources.list: deb http://deb.debian.org/debian trixie-updates m
 sources /etc/apt/sources.list: deb http://security.debian.org/debian-security/ trixie-security main non-free-firmware contrib non-free
 sources /etc/apt/sources.list: deb http://deb.debian.org/debian trixie-backports main non-free-firmware contrib non-free
 DAILY debian-non-free ok
+uplink-dns: enp1s0: 10.0.2.3
+DAILY uplink-dns ok
+wired-profiles: ok: every saved wired profile matches a card here (wired cards: enp1s0)
+DAILY wired-profiles ok
+caffeine: package not known, unit enabled, stamp yes
+DAILY no-caffeine ok
+sleep-guard: global enabled, user service active, power key 'XF86PowerOff', power-static @as []
+sleep-guard check: Sleep allowed by logind: challenge
+sleep-guard check: Sleep guard: on
+sleep-guard check: No app holds a lock.
+sleep-guard check: Automatic suspend: after 15 min
+sleep-guard menu: tind-ice  Version: 10  State: ACTIVE, warnings: none
+DAILY sleep-guard ok
 DAILY info autostart-update-entries: none
 INFO vulkan-nvidia-icd: tind diversions=1 nvidia icd files=/usr/share/vulkan/icd.d/nvidia_icd.json.tind-no-nvidia  vulkaninfo loader errors=0
+
+##### wired profile rename test
+[32mWired connection 1[0m:[32m947b6cba-dd67-3bc8-812f-f0f11d67f5a9[0m:[32m802-3-ethernet[0m:[32menp1s0[0m:[32m/run/NetworkManager/system-connections/Wired connection 1.nmconnection[0m
+[32;2mlo[0m:[32;2mc7acd2bc-c8e9-4f4b-be3b-37bfa50bf26f[0m:[32;2mloopback[0m:[32;2mlo[0m:[32;2m/run/NetworkManager/system-connections/lo.nmconnection[0m
+RENAME-SETUP saved 947b6cba-dd67-3bc8-812f-f0f11d67f5a9 on enp1s0: interface-name=enp1s0 mac=
 =====TIND-SELFTEST-END=====

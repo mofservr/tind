@@ -1,6 +1,6 @@
 KVM: yes
 Formatting '/home/runner/work/tind/tind/disk.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=32212254720 lazy_refcounts=off refcount_bits=16
-firmware: bios  extras: no
+firmware: bios  encrypted: no  extras: no
 == phase 1: live ISO, drive the installer
 0 {'wait': 35}
 1 {'key': 'ret'}
@@ -95,7 +95,7 @@ firmware: bios  extras: no
 90 {'shot': '50-install-16'}
 91 {'wait': 60}
 92 {'shot': '50-install-17'}
-disk used after install: 7626625024 bytes
+disk used after install: 7840952320 bytes
 == phase 2: boot the installed disk
 0 {'wait': 150}
 1 {'shot': '600-installed-00'}
@@ -108,13 +108,26 @@ disk used after install: 7626625024 bytes
 8 {'wait': 90}
 9 {'shot': '604-installed-04'}
 10 {'wait': 90}
-disk size: 8.72 GiB
-    disk size: 8.72 GiB
+disk size: 9.03 GiB
+    disk size: 9.03 GiB
 == daily-machine checks of the installed system (roadmap d1; the installer test fails if one is not ok)
 DAILY failed-units ok
 DAILY silent-updates-configured ok
+DAILY hotkeys-unique ok
 DAILY apt-update-quiet ok
 DAILY tind-report-clean ok
 DAILY firmware-installed ok
 DAILY debian-non-free ok
+DAILY uplink-dns ok
+DAILY wired-profiles ok
+DAILY no-caffeine ok
+DAILY sleep-guard ok
 DAILY info autostart-update-entries: none
+== phase 3: boot again with the network card renamed (an extra PCIe root port in front of it)
+RENAME-SETUP saved 947b6cba-dd67-3bc8-812f-f0f11d67f5a9 on enp1s0: interface-name=enp1s0 mac=
+DAILY uplink-dns ok
+wired-profiles: ok: every saved wired profile matches a card here (wired cards: enp2s0)
+wired-profiles: moved earlier: 2026-12-22 19:08 'Wired connection 1' moved from enp1s0 to enp2s0 (now tied to the card's MAC address)
+DAILY wired-profiles ok
+saved profile 947b6cba-dd67-3bc8-812f-f0f11d67f5a9 was on enp1s0, active now on: enp2s0
+RENAME-TEST ok enp1s0 -> enp2s0, saved settings moved and active
