@@ -3,34 +3,64 @@ ok   the driver comes with it
 == what the real nvidia-detect says
 amd: card none, driver 550.163.01-2, last no change
 ok   amd is none
-940mx: card unknown, driver 550.163.01-2, last no change
-FAIL 940mx should be supported
-ERROR: The 'lspci' command was not found. Please install the 'pciutils' package.
-rtx3060: card unknown, driver 550.163.01-2, last no change
-FAIL rtx3060 should be supported
-ERROR: The 'lspci' command was not found. Please install the 'pciutils' package.
-gtx760: card unknown, driver 550.163.01-2, last no change
-FAIL gtx760 should be unsupported
-ERROR: The 'lspci' command was not found. Please install the 'pciutils' package.
+940mx: card supported, driver 550.163.01-2, last no change
+ok   940mx is supported
+rtx3060: card supported, driver 550.163.01-2, last no change
+ok   rtx3060 is supported
+gtx760: card unsupported, driver 550.163.01-2, last no change
+ok   gtx760 is unsupported
 == no NVIDIA card
-removed: 
-size: 2279 MB, then 2279 MB
-FAIL left: dkms firmware-nvidia-gsp glx-alternative-mesa glx-alternative-nvidia libcuda1:amd64 libcuda1:i386 libegl-nvidia0:amd64 libegl-nvidia0:i386 libgl1-nvidia-glvnd-glx:amd64 libgl1-nvidia-glvnd-glx:i386 libgles-nvidia1:amd64 libgles-nvidia1:i386 libgles-nvidia2:amd64 libgles-nvidia2:i386 libglx-nvidia0:amd64 libglx-nvidia0:i386 libnvidia-allocator1:amd64 libnvidia-allocator1:i386 libnvidia-cfg1:amd64 libnvidia-egl-gbm1:amd64 libnvidia-egl-gbm1:i386 libnvidia-egl-wayland1:amd64 libnvidia-egl-wayland1:i386 libnvidia-eglcore:amd64 libnvidia-eglcore:i386 libnvidia-encode1:amd64 libnvidia-encode1:i386 libnvidia-glcore:amd64 libnvidia-glcore:i386 libnvidia-glvkspirv:amd64 libnvidia-glvkspirv:i386 libnvidia-gpucomp:amd64 libnvidia-gpucomp:i386 libnvidia-ml1:amd64 libnvidia-pkcs11-openssl3:amd64 libnvidia-ptxjitcompiler1:amd64 libnvidia-ptxjitcompiler1:i386 libnvidia-rtcore:amd64 linux-headers-6.12.122+deb13-amd64 linux-headers-6.12.122+deb13-common linux-headers-amd64 linux-kbuild-6.12.122+deb13 nvidia-alternative nvidia-driver nvidia-driver-bin nvidia-driver-libs:amd64 nvidia-driver-libs:i386 nvidia-egl-common nvidia-egl-icd:amd64 nvidia-egl-icd:i386 nvidia-kernel-common nvidia-kernel-dkms nvidia-kernel-support nvidia-modprobe nvidia-persistenced nvidia-settings nvidia-smi nvidia-support nvidia-suspend-common nvidia-vdpau-driver:amd64 nvidia-vulkan-common nvidia-vulkan-icd:amd64 nvidia-vulkan-icd:i386 xserver-xorg-video-nvidia 
-gpu-driver: left in place: removing the driver would also remove mesa-libgallium:i386 
+Removing nvidia-kernel-support (550.163.01-2) ...
+Removing nvidia-kernel-common (20240109+1) ...
+Removing nvidia-modprobe (570.133.07-1) ...
+Removing nvidia-settings (550.163.01-1) ...
+Removing nvidia-support (20240109+1) ...
+Removing nvidia-vulkan-common (550.163.01-2) ...
+Removing sudo (1.9.16p2-3+deb13u8) ...
+You have asked that the sudo package be removed,
+but no root password has been set.
+Without sudo, you may not be able to gain administrative privileges.
+
+If you would prefer to access the root account with su(1)
+or by logging in directly,
+you must set a root password with "sudo passwd".
+
+If you have arranged other means to access the root account,
+and you are sure this is what you want,
+you may bypass this check by setting an environment variable 
+(export SUDO_FORCE_REMOVE=yes).
+
+Refusing to remove sudo.
+dpkg: error processing package sudo (--remove):
+ installed sudo package pre-removal script subprocess returned error exit status 1
+dpkg: too many errors, stopping
+invoke-rc.d: policy-rc.d denied execution of start.
+Errors were encountered while processing:
+ sudo
+Processing was halted because there were too many errors.
+E: Sub-process /usr/bin/dpkg returned an error code (1)
+gpu-driver: removing failed
+FAIL removing ended with an error
+removed: build-essential bzip2 console-setup console-setup-linux cpp cpp-x86-64-linux-gnu dkms dpkg-dev fakeroot firmware-nvidia-gsp fontconfig g++ g++-14 g++-14-x86-64-linux-gnu g++-x86-64-linux-gnu gcc gcc-x86-64-linux-gnu glx-alternative-mesa hicolor-icon-theme kbd keyboard-configuration libalgorithm-diff-perl libalgorithm-diff-xs-perl libalgorithm-merge-perl libc-bin libcuda1:amd64 libcuda1:i386 libdpkg-perl libegl-mesa0:i386 libegl-nvidia0:amd64 libegl-nvidia0:i386 libegl1:i386 libfakeroot:amd64 libfile-fcntllock-perl libfontenc1:amd64 libgl1-nvidia-glvnd-glx:amd64 libgl1-nvidia-glvnd-glx:i386 libgl1:i386 libgles-nvidia1:amd64 libgles-nvidia1:i386 libgles-nvidia2:amd64 libgles-nvidia2:i386 libgles1:amd64 libgles1:i386 libgles2:i386 libglx-nvidia0:amd64 libglx-nvidia0:i386 libice6:amd64 liblocale-gettext-perl libnvcuvid1:amd64 libnvcuvid1:i386 libnvidia-allocator1:amd64 libnvidia-allocator1:i386 libnvidia-cfg1:amd64 libnvidia-egl-gbm1:amd64 libnvidia-egl-gbm1:i386 libnvidia-egl-wayland1:amd64 libnvidia-egl-wayland1:i386 libnvidia-eglcore:amd64 libnvidia-eglcore:i386 libnvidia-encode1:amd64 libnvidia-encode1:i386 libnvidia-glcore:amd64 libnvidia-glcore:i386 libnvidia-glvkspirv:amd64 libnvidia-glvkspirv:i386 libnvidia-gpucomp:amd64 libnvidia-gpucomp:i386 libnvidia-ml1:amd64 libnvidia-pkcs11-openssl3:amd64 libnvidia-ptxjitcompiler1:amd64 libnvidia-ptxjitcompiler1:i386 libnvidia-rtcore:amd64 libopengl0:amd64 libopengl0:i386 libsm6:amd64 libstdc++-14-dev:amd64 libtirpc-common libtirpc3t64:amd64 libunwind8:amd64 libxaw7:amd64 libxcvt0:amd64 libxfont2:amd64 libxkbfile1:amd64 libxmu6:amd64 libxmuu1:amd64 libxpm4:amd64 libxt6t64:amd64 linux-headers-amd64 make nvidia-alternative nvidia-driver nvidia-driver-bin nvidia-driver-libs:amd64 nvidia-driver-libs:i386 nvidia-egl-common nvidia-egl-icd:amd64 nvidia-egl-icd:i386 nvidia-kernel-common nvidia-kernel-dkms nvidia-kernel-support nvidia-modprobe nvidia-persistenced nvidia-settings nvidia-smi nvidia-support nvidia-suspend-common nvidia-vulkan-common nvidia-vulkan-icd:amd64 nvidia-vulkan-icd:i386 x11-xkb-utils xauth xcvt xfonts-base xfonts-utils xserver-common xserver-xorg-core xserver-xorg-video-nvidia 
+size: 2279 MB, then 1613 MB
+FAIL left: glx-alternative-nvidia linux-headers-6.12.122+deb13-amd64 linux-headers-6.12.122+deb13-common linux-kbuild-6.12.122+deb13 nvidia-vdpau-driver:amd64 
+gpu-driver: removing 129 packages: build-essential bzip2 console-setup console-setup-linux cpp cpp-x86-64-linux-gnu dkms dpkg-dev fakeroot firmware-nvidia-gsp g++ g++-14 g++-14-x86-64-linux-gnu g++-x86-64-linux-gnu gcc gcc-x86-64-linux-gnu kbd keyboard-configuration libalgorithm-diff-perl libalgorithm-diff-xs-perl libalgorithm-merge-perl libcuda1 libcuda1:i386 libdpkg-perl libdrm-intel1:i386 libegl-mesa0:i386 libegl-nvidia0 libegl-nvidia0:i386 libegl1:i386 libfakeroot libfile-fcntllock-perl libfontenc1 libgbm1:i386 libgl1-mesa-dri:i386 libgl1-nvidia-glvnd-glx libgl1-nvidia-glvnd-glx:i386 libgl
+gpu-driver: removing failed
 ok   apt is consistent
-FAIL nouveau is still blacklisted
+ok   nouveau is not blacklisted
 ok   libGL is there
-gpu-driver: left in place: removing the driver would also remove mesa-libgallium:i386 
-FAIL the next boot did something
+gpu-driver: NVIDIA's driver is not installed: nothing to do
+ok   the next boot does nothing
 == a GeForce 940MX shows up
-cat: /var/lib/tind/gpu-driver: No such file or directory
-cat: /var/lib/tind/gpu-driver: No such file or directory
-FAIL the driver is not installed: 
-gpu-driver: cannot tell which graphics card this is: nothing to do
+ok   the driver is installed
 nvidia-current/550.163.01, 6.12.122+deb13-amd64, x86_64: installed
 ok   its kernel module is built
 ok   apt is consistent
 == a card too old for it (GTX 760)
-FAIL left: dkms firmware-nvidia-gsp glx-alternative-mesa glx-alternative-nvidia libcuda1:amd64 libcuda1:i386 libegl-nvidia0:amd64 libegl-nvidia0:i386 libgl1-nvidia-glvnd-glx:amd64 libgl1-nvidia-glvnd-glx:i386 libgles-nvidia1:amd64 libgles-nvidia1:i386 libgles-nvidia2:amd64 libgles-nvidia2:i386 libglx-nvidia0:amd64 libglx-nvidia0:i386 libnvidia-allocator1:amd64 libnvidia-allocator1:i386 libnvidia-cfg1:amd64 libnvidia-egl-gbm1:amd64 libnvidia-egl-gbm1:i386 libnvidia-egl-wayland1:amd64 libnvidia-egl-wayland1:i386 libnvidia-eglcore:amd64 libnvidia-eglcore:i386 libnvidia-encode1:amd64 libnvidia-encode1:i386 libnvidia-glcore:amd64 libnvidia-glcore:i386 libnvidia-glvkspirv:amd64 libnvidia-glvkspirv:i386 libnvidia-gpucomp:amd64 libnvidia-gpucomp:i386 libnvidia-ml1:amd64 libnvidia-pkcs11-openssl3:amd64 libnvidia-ptxjitcompiler1:amd64 libnvidia-ptxjitcompiler1:i386 libnvidia-rtcore:amd64 linux-headers-6.12.122+deb13-amd64 linux-headers-6.12.122+deb13-common linux-headers-amd64 linux-kbuild-6.12.122+deb13 nvidia-alternative nvidia-driver nvidia-driver-bin nvidia-driver-libs:amd64 nvidia-driver-libs:i386 nvidia-egl-common nvidia-egl-icd:amd64 nvidia-egl-icd:i386 nvidia-kernel-common nvidia-kernel-dkms nvidia-kernel-support nvidia-modprobe nvidia-persistenced nvidia-settings nvidia-smi nvidia-support nvidia-suspend-common nvidia-vdpau-driver:amd64 nvidia-vulkan-common nvidia-vulkan-icd:amd64 nvidia-vulkan-icd:i386 xserver-xorg-video-nvidia 
-gpu-driver: cannot tell which graphics card this is: nothing to do
+FAIL left: glx-alternative-mesa glx-alternative-nvidia linux-headers-6.12.122+deb13-amd64 linux-headers-6.12.122+deb13-common linux-headers-amd64 linux-kbuild-6.12.122+deb13 nvidia-alternative nvidia-vdpau-driver:amd64 
+update-alternatives: using /usr/lib/mesa-diverted to provide /usr/lib/glx (glx) in auto mode
+Processing triggers for libc-bin (2.41-12+deb13u6) ...
+Processing triggers for initramfs-tools (0.148.4) ...
+update-initramfs: Generating /boot/initrd.img-6.12.122+deb13-amd64
+gpu-driver: NVIDIA's driver removed
 GPU REAL TEST FAILED

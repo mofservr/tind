@@ -1,4 +1,4 @@
 ref: main
-sha: 0e636d0f7748799d10c9c08d6aa816443d02fb51
-run: 51146659608
+sha: 6c421fb967374af64c9bc44702a61a37630cf869
+run: 51152377420
 results: packages=success iso=cancelled boot=cancelled ai=cancelled gpu=failure
