@@ -197,4 +197,7 @@ jobs:
           printf 'ref: %s\nsha: %s\nfirmware: %s\n' "$GH_REF" "$GH_SHA" "${{ matrix.fw }}" > "$d/STATUS"
           cd out && git add -A
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q -m "installer logs $GH_REF $GH_SHA" || true
-          for n in 1 2 3; do git pull -q --rebase origin ci-logs && git push -q origin ci-logs && break; sleep 3; done
+          # another job may have pushed its logs meanwhile: the rebase needs an identity too, and lost logs must show
+          git config user.name ci; git config user.email ci@users.noreply.github.com
+          ok=no; for n in 1 2 3 4 5; do if git pull -q --rebase origin ci-logs && git push -q origin ci-logs; then ok=yes; break; fi; git rebase --abort 2>/dev/null || true; sleep $((n * 3)); done
+          [ "$ok" = yes ] || echo "::warning::the logs could not be pushed to ci-logs"
