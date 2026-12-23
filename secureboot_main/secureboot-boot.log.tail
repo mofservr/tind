@@ -3,20 +3,20 @@
 /usr/share/OVMF/OVMF_VARS_4M.ms.fd
 KVM: yes
 total 6580
--rw-r--r-- 1 runner runner   7006 Dec 22 22:39 secboot-s01.png
--rw-r--r-- 1 runner runner   3153 Dec 22 22:40 secboot-s02.png
--rw-r--r-- 1 runner runner 846270 Dec 22 22:41 secboot-s03.png
--rw-r--r-- 1 runner runner 846127 Dec 22 22:41 secboot-s04.png
--rw-r--r-- 1 runner runner 846501 Dec 22 22:42 secboot-s05.png
--rw-r--r-- 1 runner runner 825765 Dec 22 22:42 secboot-s06.png
--rw-r--r-- 1 runner runner 825774 Dec 22 22:43 secboot-s07.png
--rw-r--r-- 1 runner runner 825774 Dec 22 22:43 secboot-s08.png
--rw-r--r-- 1 runner runner 825378 Dec 22 22:44 secboot-s09.png
--rw-r--r-- 1 runner runner 825378 Dec 22 22:44 secboot-s10.png
--rw-r--r-- 1 runner runner    119 Dec 22 22:39 secureboot-boot.log
--rw-r--r-- 1 runner runner   3286 Dec 22 22:39 secureboot-inspect.log
--rw-r----- 1 runner runner  35594 Dec 22 22:42 serial-secboot.log
-Dec 22 23:40:53 tind gnome-shell[1752]: Registering session with GDM
+-rw-r--r-- 1 runner runner   7006 Dec 23 14:36 secboot-s01.png
+-rw-r--r-- 1 runner runner   3153 Dec 23 14:36 secboot-s02.png
+-rw-r--r-- 1 runner runner 846260 Dec 23 14:37 secboot-s03.png
+-rw-r--r-- 1 runner runner 846251 Dec 23 14:37 secboot-s04.png
+-rw-r--r-- 1 runner runner 847697 Dec 23 14:38 secboot-s05.png
+-rw-r--r-- 1 runner runner 826961 Dec 23 14:38 secboot-s06.png
+-rw-r--r-- 1 runner runner 826400 Dec 23 14:39 secboot-s07.png
+-rw-r--r-- 1 runner runner 826228 Dec 23 14:39 secboot-s08.png
+-rw-r--r-- 1 runner runner 826070 Dec 23 14:40 secboot-s09.png
+-rw-r--r-- 1 runner runner 826070 Dec 23 14:40 secboot-s10.png
+-rw-r--r-- 1 runner runner    119 Dec 23 14:35 secureboot-boot.log
+-rw-r--r-- 1 runner runner   3286 Dec 23 14:35 secureboot-inspect.log
+-rw-r----- 1 runner runner  36136 Dec 23 14:39 serial-secboot.log
+Dec 23 15:37:10 tind gnome-shell[1758]: Registering session with GDM
 
 ##### daily machine checks
 DAILY failed-units ok
