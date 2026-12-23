@@ -105,7 +105,7 @@ Secure Boot: ON (OVMF secboot code, Microsoft keys)
 99 {'shot': '50-install-16'}
 100 {'wait': 60}
 101 {'shot': '50-install-17'}
-disk used after install: 7880249344 bytes
+disk used after install: 7811190784 bytes
 == the root partition on the disk itself
 NAME      SIZE FSTYPE
 nbd0       30G 
@@ -135,8 +135,8 @@ ENCRYPTED: yes, and no plain ext4 or swap
 14 {'wait': 90}
 15 {'shot': '604-installed-04'}
 16 {'wait': 90}
-disk size: 8.43 GiB
-    disk size: 8.43 GiB
+disk size: 8.38 GiB
+    disk size: 8.38 GiB
 == daily-machine checks of the installed system (roadmap d1; the installer test fails if one is not ok)
 DAILY failed-units ok
 DAILY silent-updates-configured ok

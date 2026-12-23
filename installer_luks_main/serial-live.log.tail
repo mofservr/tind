@@ -1,11 +1,3 @@
-accent tooltip for the teal slot (Aurora): Aurora
-
-##### tind-enroll
-tind-enroll: set up this device's WireGuard split tunnel to servr.no.
-
-  sudo tind-enroll init              create this device's key pair, print the public key
-  sudo tind-enroll apply [FILE]      install the tunnel from the enrolment block the server admin sends
-                                     back (paste it, or pass a file; end a paste with Ctrl-D)
   sudo tind-enroll status            show tunnel state
   sudo tind-enroll refresh           look the endpoint up again through this network's DNS
   sudo tind-enroll remove [--purge-key]
@@ -18,14 +10,24 @@ CONNECTION_NAME="tind-servr"
 The admin will reply with an enrolment block (a few KEY=value lines).
 Then run:  sudo tind-enroll apply      and paste it, or:  sudo tind-enroll apply FILE
 tind-enroll: ADDRESS is missing from the enrolment block
-Only traffic to 10.99.99.0/24 and names under servr.no uses it.
-Endpoint 192.0.2.1 is 192.0.2.1 on this network.
-The watchdog checks this every minute and follows you between networks.
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/3)
+
+Tunnel 'tind-servr' is installed and will start automatically.
+Only traffic to 198.51.100.0/24 and names under servr.no uses it.
+The server has NOT answered yet. Either this device's key is not added on the server, or this
+network blocks the VPN. The tunnel keeps trying by itself. Check later: sudo tind-enroll status
+The watchdog checks the tunnel every minute and follows you between networks.
+tind-enroll apply: ok: says the server did not answer
 tind-enroll apply: no shell errors
 tind-enroll apply: temp dir removed
   persistent keepalive: every 25 seconds
 Link 2 (tind-servr): ~servr.no
-Connection 'tind-servr' (04a6e9a1-f75d-441f-a56a-6d7fae5bc258) successfully deleted.
+names before: Link 2 (tind-servr): ~servr.no
+apt.servr.no before the fallback: does not resolve (expected)
+tunnel names, after three checks: FAIL: still with the dead tunnel
+names 2 s after a reconnect: Link 3 (tind-servr): ~servr.no
+tunnel names, after a reconnect: FAIL: still with the dead tunnel
+Connection 'tind-servr' (d95cf1a9-33b6-4d50-9499-26ca8367f1ca) successfully deleted.
 Removed this device's private key.
 
 ##### wireguard watchdog
@@ -44,7 +46,7 @@ show.qml
 welcome.png
 
 ##### installer launcher
--rw-r--r-- 1 root root 227 Dec 22 22:57 /usr/share/applications/tind-install.desktop
+-rw-r--r-- 1 root root 227 Dec 23 14:59 /usr/share/applications/tind-install.desktop
 Name=Install Tind
 Exec=/usr/lib/tind/install-launcher
 Icon=tind-logo
@@ -56,8 +58,8 @@ NoDisplay=true
 ai.optin	     developer.optin	  gaming.optin	      security.optin
 communication.optin  entertainment.optin  hardware.optin
 creative.optin	     feeds.optin	  productivity.optin
--rwxr-xr-x 1 root root 6106 Dec 22 22:57 /usr/bin/tind-optins
--rwxr-xr-x 1 root root 2551 Dec 22 22:57 /usr/lib/tind/optin-install
+-rwxr-xr-x 1 root root 6106 Dec 23 14:59 /usr/bin/tind-optins
+-rwxr-xr-x 1 root root 2551 Dec 23 14:59 /usr/lib/tind/optin-install
 -- tind-optins --list (what Tind Apps shows as installed):
 
 ai               [missing]  AI assistant (0/1 installed)
@@ -224,7 +226,7 @@ NTPSynchronized=no
 enabled
 static
 inactive
--rw-r--r-- 1 root root 0 Dec 22 23:36 /var/lib/tind/apt-refreshed
+-rw-r--r-- 1 root root 0 Dec 23 15:38 /var/lib/tind/apt-refreshed
 3
 APT::Periodic::Update-Package-Lists "1";
 APT::Periodic::Unattended-Upgrade "1";
@@ -248,7 +250,7 @@ Y
 ○ apparmor.service - Load AppArmor profiles
      Loaded: loaded (/usr/lib/systemd/system/apparmor.service; enabled; preset: enabled)
      Active: inactive (dead)
-  Condition: start condition unmet at Tue 2026-12-22 23:36:32 CET; 1min 42s ago
+  Condition: start condition unmet at Wed 2026-12-23 15:37:47 CET; 2min 29s ago
              └─ ConditionPathExists=!/run/live/overlay/work was not met
        Docs: man:apparmor(7)
              https://gitlab.com/apparmor/apparmor/wikis/home/
@@ -266,12 +268,12 @@ tcp 127.0.0.1:631
 tcp 127.0.0.53%lo:53
 tcp 127.0.0.54:53
 tcp [::1]:631
+udp 0.0.0.0:36893
 udp 0.0.0.0:5353
-udp 0.0.0.0:55210
 udp 127.0.0.53%lo:53
 udp 127.0.0.54:53
+udp [::]:48502
 udp [::]:5353
-udp [::]:56312
 
 ##### hardware basics
 active
@@ -288,7 +290,7 @@ intel-microcode 3.20260925.1~deb13u1 ii
 microcode	: 0xffffffff
 Report written to: /tmp/tind-report-test.txt
 Attach that file when you ask for help.
-641 /tmp/tind-report-test.txt
+644 /tmp/tind-report-test.txt
 18
 tind.sources
 proton in the base image (expected: none, it is the Security box): 
@@ -337,38 +339,36 @@ Name=Thunderbird | thunderbird | thunderbird.desktop
 43166	libdnnl3.6
 42827	libnvidia-gpucomp
 42551	fonts-noto-core
-sort: write failed: 'standard output': Broken pipe
-sort: write error
 installed packages: 1647
 
 ##### journal errors (this boot)
-Dec 22 23:36:31 localhost.localdomain kernel: RETBleed: WARNING: Spectre v2 mitigation leaves CPU vulnerable to RETBleed attacks, data leaks possible!
-Dec 22 23:36:34 tind adduser[1121]: The group `powerdev' does not exist.
-Dec 22 23:36:34 tind adduser[1137]: The group `debian-tor' does not exist.
-Dec 22 23:36:39 tind gdm-autologin][1561]: gkr-pam: couldn't unlock the login keyring.
-Dec 22 23:36:40 tind systemd[1573]: Failed to start app-gnome-calamares\x2ddesktop\x2dicon-1743.scope - Application launched by gnome-session-binary.
-Dec 22 23:36:40 tind systemd[1573]: Failed to start app-gnome-xdg\x2duser\x2ddirs-1739.scope - Application launched by gnome-session-binary.
+Dec 23 15:37:49 tind adduser[1113]: The group `powerdev' does not exist.
+Dec 23 15:37:49 tind adduser[1129]: The group `debian-tor' does not exist.
+Dec 23 15:37:53 tind gdm-autologin][1543]: gkr-pam: couldn't unlock the login keyring.
+Dec 23 15:37:54 tind systemd[1555]: Failed to start app-gnome-gnome\x2dkeyring\x2dsecrets-1708.scope - Application launched by gnome-session-binary.
+Dec 23 15:37:58 tind systemd[1555]: Failed to start app-gnome-tind\x2dlive\x2ddock-1874.scope - Application launched by gnome-session-binary.
 
 ##### gnome-shell journal
-Dec 22 23:36:41 tind gnome-shell[1738]: Running GNOME Shell (using mutter 48.7) as a Wayland display server
-Dec 22 23:36:41 tind gnome-shell[1738]: Enabling experimental feature 'scale-monitor-framebuffer'
-Dec 22 23:36:41 tind gnome-shell[1738]: Enabling experimental feature 'xwayland-native-scaling'
-Dec 22 23:36:43 tind gnome-shell[1738]: Thread 'KMS thread' will be using high priority scheduling
-Dec 22 23:36:43 tind gnome-shell[1738]: pci id for fd 12: 1234:1111, driver (null)
-Dec 22 23:36:43 tind gnome-shell[1738]: pci id for fd 13: 1234:1111, driver (null)
-Dec 22 23:36:43 tind gnome-shell[1738]: kmsro: driver missing
-Dec 22 23:36:43 tind gnome-shell[1738]: Added device '/dev/dri/card0' (bochs-drm) using atomic mode setting.
-Dec 22 23:36:43 tind gnome-shell[1738]: Failed to initialize accelerated iGPU/dGPU framebuffer sharing: Not hardware accelerated
-Dec 22 23:36:43 tind gnome-shell[1738]: Created gbm renderer for '/dev/dri/card0'
-Dec 22 23:36:43 tind gnome-shell[1738]: Boot VGA GPU /dev/dri/card0 selected as primary
-Dec 22 23:36:44 tind gnome-shell[1738]: Using public X11 display :0, (using :1 for managed services)
-Dec 22 23:36:44 tind gnome-shell[1738]: Using Wayland display name 'wayland-0'
-Dec 22 23:36:44 tind gnome-shell[1738]: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW cursor
-Dec 22 23:36:45 tind gnome-shell[1738]: Unset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.
-Dec 22 23:36:46 tind gnome-shell[1738]: Will monitor session 1
-Dec 22 23:36:46 tind gnome-shell[1738]: Error looking up permission: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for geolocation
-Dec 22 23:36:49 tind gnome-shell[1738]: GNOME Shell started at Tue Dec 22 2026 23:36:45 GMT+0100 (Central European Standard Time)
-Dec 22 23:36:49 tind gnome-shell[1738]: Registering session with GDM
+Dec 23 15:37:54 tind gnome-shell[1722]: Running GNOME Shell (using mutter 48.7) as a Wayland display server
+Dec 23 15:37:54 tind gnome-shell[1722]: Enabling experimental feature 'scale-monitor-framebuffer'
+Dec 23 15:37:54 tind gnome-shell[1722]: Enabling experimental feature 'xwayland-native-scaling'
+Dec 23 15:37:56 tind gnome-shell[1722]: Thread 'KMS thread' will be using high priority scheduling
+Dec 23 15:37:56 tind gnome-shell[1722]: pci id for fd 12: 1234:1111, driver (null)
+Dec 23 15:37:56 tind gnome-shell[1722]: pci id for fd 13: 1234:1111, driver (null)
+Dec 23 15:37:56 tind gnome-shell[1722]: kmsro: driver missing
+Dec 23 15:37:56 tind gnome-shell[1722]: Added device '/dev/dri/card0' (bochs-drm) using atomic mode setting.
+Dec 23 15:37:56 tind gnome-shell[1722]: Failed to initialize accelerated iGPU/dGPU framebuffer sharing: Not hardware accelerated
+Dec 23 15:37:56 tind gnome-shell[1722]: Created gbm renderer for '/dev/dri/card0'
+Dec 23 15:37:56 tind gnome-shell[1722]: Boot VGA GPU /dev/dri/card0 selected as primary
+Dec 23 15:37:57 tind gnome-shell[1722]: Using public X11 display :0, (using :1 for managed services)
+Dec 23 15:37:57 tind gnome-shell[1722]: Using Wayland display name 'wayland-0'
+Dec 23 15:37:57 tind gnome-shell[1722]: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW cursor
+Dec 23 15:37:57 tind gnome-shell[1722]: Unset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.
+Dec 23 15:37:59 tind gnome-shell[1722]: Will monitor session 1
+Dec 23 15:37:59 tind gnome-shell[1722]: Error looking up permission: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for geolocation
+Dec 23 15:38:01 tind gnome-shell[1722]: GNOME Shell started at Wed Dec 23 2026 15:37:58 GMT+0100 (Central European Standard Time)
+Dec 23 15:38:01 tind gnome-shell[1722]: Registering session with GDM
+Dec 23 15:40:19 tind gnome-shell[1722]: Invalid sequence for VSYNC frame info
 
 ##### daily machine checks
 DAILY failed-units ok
