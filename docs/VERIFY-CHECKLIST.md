@@ -40,7 +40,7 @@ Status after CI runs on GitHub Actions (Debian 13 container build, then a UEFI b
 | 10 | Plymouth splash renders | boot with a screen capture early | script syntax; fall back to `bgrt` |
 | 11 | GRUB theme on the installed system | reboot after install | PNG depth, font name |
 | 12 | Calamares installer runs through and the installed system boots | install in a VM | partitioning, branding keys |
-| 14 | `tind-enroll apply` with NetworkManager and a real peer | needs an enrolment block from `tind-add-peer` | `nmcli connection import` property names |
+| 14 | `tind-enroll apply` with NetworkManager and a real peer | needs an enrolment block from the server admin | `nmcli connection import` property names |
 | 15 | Split DNS: `*.servr.no` via the tunnel only | `resolvectl query` on both | `/etc/resolv.conf`, NM `dns=systemd-resolved` |
 | 17 | Nextcloud client honours the preset URL | run the wizard | file location |
 | 18 | Flathub refs exist (`com.spotify.Client` etc.) | `tind-optins install spotify` | `.optin` files |
@@ -96,9 +96,11 @@ Status after CI runs on GitHub Actions (Debian 13 container build, then a UEFI b
 - An empty Office folder (no LibreOffice yet) is not shown. Not verified.
 - Installing the Entertainment box gives VLC; Spotify failing must not fail the box.
 
-## servr.no tunnel (server side ready 2026-10-18; first device not yet enrolled)
-- Enrol the first device: `sudo tind-enroll init`, then `sudo tind-add-peer <name> <pubkey>` on the server, then `sudo tind-enroll apply` and paste the block. Only Morten's own devices for now.
-- `tind-enroll status` shows a recent handshake; `ping 10.0.0.1` works.
-- `resolvectl query minnr.servr.no` returns `10.0.0.1`; `resolvectl query vpn.servr.no` returns the public IP, not `10.0.0.1`. Test both at home and away.
-- Watchdog (`tind-wireguard-watchdog.timer`): with the tunnel up, `journalctl -t tind-wireguard-watchdog` stays quiet. To test, block UDP 51820 for a few minutes and check that it reconnects, then restores the handshake. Real behaviour after a WAN IP change is unproven.
-- systemd-resolved must be active on the client (it is on Tind); a machine without it will not split DNS correctly.
+## servr.no tunnel
+How a device is enrolled: `docs/servr-wireguard-server.md`. Test at home and on a phone hotspot (the phone's Wi-Fi off).
+- `sudo tind-enroll apply` ends with "The server answered: the tunnel works."
+- `sudo tind-enroll status` shows a recent handshake.
+- `resolvectl query <a service>.servr.no` gives an address inside `ALLOWED_IPS`, over the link `tind-servr`. The endpoint's own name gives the public address.
+- Moving to another network: the tunnel is back within about a minute, or at once with `sudo tind-enroll refresh`.
+- Watchdog: with the tunnel up, `journalctl -t tind-wireguard-watchdog` stays quiet.
+- Server silent (key removed, or its DNS stopped): after about three minutes `resolvectl query apt.servr.no` works again over the normal link, and `tind-enroll status` says so. When the server answers again the names return to the tunnel within a minute.

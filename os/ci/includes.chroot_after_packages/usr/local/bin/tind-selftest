@@ -128,19 +128,34 @@ tind-enroll apply </dev/null 2>&1 | tail -2   # empty block: must refuse cleanly
 # a made-up block (documentation address, all-zero key) to exercise the real nmcli import path
 tmp_before="$(find /tmp -maxdepth 1 -name 'tmp.*' | wc -l)"
 apply_out="$(tind-enroll apply 2>&1 <<'BLOCK'
-ADDRESS=10.99.99.2/32
+ADDRESS=198.51.100.2/32
 SERVER_ENDPOINT=192.0.2.1:51820
 SERVER_PUBLIC_KEY=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
-ALLOWED_IPS=10.99.99.0/24
-DNS_SERVER=10.99.99.1
+ALLOWED_IPS=198.51.100.0/24
+DNS_SERVER=198.51.100.1
 BLOCK
 )"
-echo "$apply_out" | tail -3
+echo "$apply_out" | tail -7
+echo "$apply_out" | grep -q "NOT answered" && echo "tind-enroll apply: ok: says the server did not answer" || echo "tind-enroll apply: FAIL: no word about the missing answer"
 # regression: the cleanup trap once failed with "tmp: unbound variable" and left the private-key temp dir behind
 if echo "$apply_out" | grep -q "unbound variable"; then echo "tind-enroll apply: FAIL: shell error in the cleanup trap"; else echo "tind-enroll apply: no shell errors"; fi
 tmp_after="$(find /tmp -maxdepth 1 -name 'tmp.*' | wc -l)"
 [ "$tmp_after" -le "$tmp_before" ] && echo "tind-enroll apply: temp dir removed" || echo "tind-enroll apply: FAIL: temp dir left behind ($tmp_before -> $tmp_after)"
 tind-enroll status 2>&1 | tail -2
+# the names fallback on the real NetworkManager and systemd-resolved: nobody answers behind this tunnel, so after
+# three checks apt.servr.no (Tind's updates) must resolve through the network's own DNS again
+echo "names before: $(resolvectl domain tind-servr 2>&1)"
+timeout 20 resolvectl query -4 --legend=no apt.servr.no >/dev/null 2>&1 && echo "apt.servr.no before the fallback: resolves" || echo "apt.servr.no before the fallback: does not resolve (expected)"
+for _ in 1 2 3; do tind-enroll names; done
+names_check() {
+    if resolvectl domain tind-servr 2>&1 | grep -q servr.no; then echo "tunnel names, $1: FAIL: still with the dead tunnel"
+    elif timeout 20 resolvectl query -4 --legend=no apt.servr.no 2>&1 | head -1 | grep '[0-9]'; then echo "tunnel names, $1: ok"
+    else echo "tunnel names, $1: FAIL: given back, but apt.servr.no does not resolve"; fi
+}
+names_check "after three checks"
+nmcli connection down tind-servr >/dev/null 2>&1; nmcli connection up tind-servr >/dev/null 2>&1; sleep 2
+echo "names 2 s after a reconnect: $(resolvectl domain tind-servr 2>&1)"
+tind-enroll names; names_check "after a reconnect"
 tind-enroll remove --purge-key 2>&1 | tail -2
 sec "wireguard watchdog"; systemctl is-enabled tind-wireguard-watchdog.timer 2>&1; /usr/lib/tind/wireguard-watchdog; echo "watchdog with no tunnel installed: exit $?"
 sec "gnome-tour removed?"; dpkg -l gnome-tour 2>&1 | tail -1

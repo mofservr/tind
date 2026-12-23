@@ -3,7 +3,7 @@
 #
 #   sudo tind-enroll init              create this device's key pair, print the public key
 #   sudo tind-enroll apply [FILE]      install the tunnel from the enrolment block the server admin sends
-#                                      back (paste it, or pass a file; end a paste with Ctrl-D)
+#                                      back (paste it, press Enter, then Ctrl-D; or pass a file)
 #   sudo tind-enroll status            show tunnel state
 #   sudo tind-enroll refresh           look the endpoint up again through this network's DNS
 #   sudo tind-enroll remove [--purge-key]
@@ -17,19 +17,18 @@ KEYDIR="${TIND_WG_KEYDIR:-/etc/tind/wireguard}"
 KEY="$KEYDIR/private.key"
 # the endpoint as the server admin gave it (name:port); the profile itself holds the address in use
 ENDPOINT_FILE="$KEYDIR/endpoint"
-# optional: the server's address on its home LAN (address:port), tried first on every new network
-LAN_FILE="$KEYDIR/lan-endpoint"
-# which network the LAN endpoint was last tried on, and whether it answered (lost at reboot on purpose)
 RUN_DIR="${TIND_WG_RUN:-/run/tind-wireguard}"
-# a tunnel with keepalive renews its handshake about every two minutes
-STALE_AFTER=180
+# how long apply waits for the server's first answer
+HANDSHAKE_WAIT="${TIND_WG_WAIT:-12}"
+# checks in a row (one a minute) without an answer from the tunnel's DNS before its names are given back
+NAMES_AFTER=3
 
 die() { echo "tind-enroll: $*" >&2; exit 1; }
 
 APPLY_TMP=""
 cleanup_apply() { [ -z "$APPLY_TMP" ] || rm -rf "$APPLY_TMP"; return 0; }
 
-usage() { sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
+usage() { sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
 
 need_root() { [ "$(id -u)" -eq 0 ] || die "run as root: sudo tind-enroll $*"; }
 
@@ -56,18 +55,21 @@ trim() {
 # Read an enrolment block (KEY=value lines) from a file or stdin. It is never sourced as shell: only
 # the keys below are accepted, and every value is checked in check_values before it is used.
 read_block() {
-    local file="${1:-}" line key val
-    ADDRESS="" SERVER_ENDPOINT="" SERVER_PUBLIC_KEY="" ALLOWED_IPS="" DNS_SERVER="" LAN_ENDPOINT=""
+    local file="${1:-}" line key val eof=0
+    ADDRESS="" SERVER_ENDPOINT="" SERVER_PUBLIC_KEY="" ALLOWED_IPS="" DNS_SERVER=""
     if [ -n "$file" ]; then
         [ -r "$file" ] || die "cannot read $file"
         exec 3<"$file"
     else
         if [ -t 0 ]; then
-            echo "Paste the enrolment block from the server admin, then press Ctrl-D:" >&2
+            echo "Paste the enrolment block from the server admin, press Enter, then Ctrl-D:" >&2
         fi
         exec 3<&0
     fi
-    while IFS= read -r line <&3 || [ -n "$line" ]; do
+    # the last line may lack its line break; once read has met the end, never read again (a terminal would
+    # want one more Ctrl-D)
+    while [ "$eof" = 0 ]; do
+        IFS= read -r line <&3 || eof=1
         line="${line%$'\r'}"
         line="$(trim "$line")"
         case "$line" in ""|"#"*) continue ;; esac
@@ -77,7 +79,7 @@ read_block() {
         val="${val#\"}"
         val="${val%\"}"
         case "$key" in
-            ADDRESS|SERVER_ENDPOINT|SERVER_PUBLIC_KEY|ALLOWED_IPS|DNS_SERVER|DNS_DOMAIN|KEEPALIVE|LAN_ENDPOINT)
+            ADDRESS|SERVER_ENDPOINT|SERVER_PUBLIC_KEY|ALLOWED_IPS|DNS_SERVER|DNS_DOMAIN|KEEPALIVE)
                 printf -v "$key" '%s' "$val" ;;
             *) die "unknown key '$key' in the enrolment block" ;;
         esac
@@ -86,7 +88,7 @@ read_block() {
 }
 
 check_values() {
-    local ip='[0-9]{1,3}(\.[0-9]{1,3}){3}' v item
+    local ip='[0-9]{1,3}(\.[0-9]{1,3}){3}' v item inside=""
     local -a items
     for v in ADDRESS SERVER_ENDPOINT SERVER_PUBLIC_KEY ALLOWED_IPS DNS_SERVER; do
         [ -n "${!v:-}" ] || die "$v is missing from the enrolment block"
@@ -95,6 +97,9 @@ check_values() {
     [[ "$SERVER_ENDPOINT" =~ ^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?:[0-9]{1,5}$ ]] \
         || die "SERVER_ENDPOINT must look like vpn.example.org:51820"
     [[ "$SERVER_PUBLIC_KEY" =~ ^[A-Za-z0-9+/]{43}=$ ]] || die "SERVER_PUBLIC_KEY is not a WireGuard key"
+    # WireGuard drops a peer with the device's own key without a word
+    [ "$SERVER_PUBLIC_KEY" != "$(wg pubkey < "$KEY")" ] \
+        || die "SERVER_PUBLIC_KEY is this device's own key; it must be the server's. Ask the server admin for a new block"
     [[ "$DNS_SERVER" =~ ^${ip}$ ]] || die "DNS_SERVER must be an IPv4 address"
     [[ "$DNS_DOMAIN" =~ ^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?$ ]] || die "DNS_DOMAIN is not a domain name"
     [[ "$KEEPALIVE" =~ ^[0-9]{1,3}$ ]] || die "KEEPALIVE must be a number of seconds"
@@ -104,13 +109,11 @@ check_values() {
         [[ "$item" =~ ^${ip}/[0-9]{1,2}$ ]] || die "ALLOWED_IPS entry '$item' is not an IPv4 network like 10.0.0.0/24"
         [ "${item#*/}" -gt 0 ] || die "ALLOWED_IPS must not contain a default route; this is a split tunnel."
     done
-    if [ -n "$LAN_ENDPOINT" ]; then
-        [[ "$LAN_ENDPOINT" =~ ^${ip}:[0-9]{1,5}$ ]] || die "LAN_ENDPOINT must look like 192.168.1.10:51820"
-        # inside the tunnel's own networks it would send the endpoint traffic into the tunnel itself
-        for item in "${items[@]}"; do
-            ! in_net "${LAN_ENDPOINT%:*}" "$item" || die "LAN_ENDPOINT must not be inside ALLOWED_IPS ($item)"
-        done
-    fi
+    # names are looked up through the tunnel, so the DNS server has to be reachable through it
+    for item in "${items[@]}"; do
+        if in_net "$DNS_SERVER" "$item"; then inside=yes; fi
+    done
+    [ -n "$inside" ] || die "DNS_SERVER ($DNS_SERVER) is not inside ALLOWED_IPS (${ALLOWED_IPS// /})"
 }
 
 ip2int() { local IFS=.; set -- $1; echo $(( ($1 << 24) + ($2 << 16) + ($3 << 8) + $4 )); }
@@ -123,10 +126,8 @@ in_net() { # in_net ADDRESS NETWORK/BITS
 
 # The endpoint name is looked up by Tind, never by NetworkManager. NetworkManager resolves a name
 # through the normal resolver, where the tunnel's own routing domain (~servr.no) wins, and does it
-# again on every DNS change. The tunnel's DNS gives the public address, so at home the endpoint
-# traffic went out to the router and back in (hairpin, measured 18 instead of 109 MB/s).
-# Asking only the DNS of the links that carry the default route gives the answer of the network the
-# device is on: the server's LAN address at home, the public one elsewhere.
+# again on every DNS change: a tunnel that is down would then need itself to find the server.
+# So only the DNS of the links that carry the default route is asked, never the tunnel's.
 uplink_lookup() {
     local name="$1" dev addr
     if [[ "$name" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]]; then printf '%s' "$name"; return 0; fi
@@ -186,14 +187,12 @@ cmd_apply() {
     local file="$APPLY_TMP/$CONNECTION_NAME.conf"
     local host="${SERVER_ENDPOINT%:*}" port="${SERVER_ENDPOINT##*:}" target
     umask 077
-    # the old tunnel goes first, so even the fallback lookup cannot go through it
-    nmcli connection delete "$CONNECTION_NAME" >/dev/null 2>&1 || true
     target="$(uplink_lookup "$host" || getent ahostsv4 "$host" 2>/dev/null | awk 'NR == 1 { print $1 }')" || true
-    [ -n "$target" ] || die "cannot look up $host on this network"
+    [ -n "$target" ] || die "cannot look up $host on this network; nothing was changed"
+    nmcli connection delete "$CONNECTION_NAME" >/dev/null 2>&1 || true
     mkdir -p "$KEYDIR"
     printf '%s\n' "$SERVER_ENDPOINT" > "$ENDPOINT_FILE"
-    if [ -n "$LAN_ENDPOINT" ]; then printf '%s\n' "$LAN_ENDPOINT" > "$LAN_FILE"; else rm -f "$LAN_FILE"; fi
-    rm -f "$RUN_DIR/lan-net"
+    rm -f "$RUN_DIR/names-failed" "$RUN_DIR/names-released"
     cat > "$file" <<CFG
 [Interface]
 PrivateKey = $(cat "$KEY")
@@ -214,41 +213,26 @@ CFG
         ipv6.method ignore
     nmcli connection up "$CONNECTION_NAME"
     echo
-    echo "Tunnel '$CONNECTION_NAME' is up and will start automatically."
+    echo "Tunnel '$CONNECTION_NAME' is installed and will start automatically."
     echo "Only traffic to ${ALLOWED_IPS// /} and names under $DNS_DOMAIN uses it."
-    if [ -n "$LAN_ENDPOINT" ] && [ "$(cmd_refresh)" = lan ]; then
-        echo "The server answers on its home LAN address $LAN_ENDPOINT here; the tunnel uses that."
+    if wait_handshake; then
+        echo "The server answered: the tunnel works."
     else
-        echo "Endpoint $host is $target on this network."
+        echo "The server has NOT answered yet. Either this device's key is not added on the server, or this"
+        echo "network blocks the VPN. The tunnel keeps trying by itself. Check later: sudo tind-enroll status"
     fi
-    echo "The watchdog checks this every minute and follows you between networks."
+    echo "The watchdog checks the tunnel every minute and follows you between networks."
 }
 
-# The network the device is on: uplink interface, gateway and the gateway's MAC address. The MAC
-# tells the home router from another router that happens to have the same address.
-net_signature() {
-    local dev gw mac
-    read -r dev gw < <(ip -4 route show default 2>/dev/null | awk -v t="$CONNECTION_NAME" '
-        { d = ""; g = ""
-          for (i = 1; i < NF; i++) { if ($i == "dev") d = $(i + 1); if ($i == "via") g = $(i + 1) }
-          if (d != "" && d != t) { print d, g; exit } }') || true
-    [ -n "${dev:-}" ] || return 1
-    mac="$(ip neigh show "${gw:-0.0.0.0}" dev "$dev" 2>/dev/null \
-        | awk '{ for (i = 1; i < NF; i++) if ($i == "lladdr") { print $(i + 1); exit } }' || true)"
-    printf '%s %s %s' "$dev" "${gw:-none}" "${mac:-unknown}"
-}
-
-handshake_age() {
-    local hs
-    hs="$(wg show "$CONNECTION_NAME" latest-handshakes 2>/dev/null | awk 'NR == 1 { print $2 }' || true)"
-    echo $(( $(date +%s) - ${hs:-0} ))
-}
-
-# Point the running tunnel at ADDRESS:PORT and ping the server's tunnel address through it. Only the
-# real server can answer inside the tunnel, so a reply proves the path. Takes about a second.
-answers_on() { # answers_on ADDRESS:PORT PEER TUNNEL_IP
-    wg set "$CONNECTION_NAME" peer "$2" endpoint "$1" 2>/dev/null || return 1
-    ping -c 3 -i 0.3 -W 1 -I "$CONNECTION_NAME" "$3" >/dev/null 2>&1
+# true as soon as the server has completed a handshake; gives up after HANDSHAKE_WAIT seconds
+wait_handshake() {
+    local hs end=$((SECONDS + HANDSHAKE_WAIT))
+    while :; do
+        hs="$(wg show "$CONNECTION_NAME" latest-handshakes 2>/dev/null | awk 'NR == 1 { print $2 }' || true)"
+        [ "${hs:-0}" -gt 0 ] && return 0
+        [ "$SECONDS" -lt "$end" ] || return 1
+        sleep 0.5
+    done
 }
 
 set_profile_endpoint() { # set_profile_endpoint FILE ADDRESS:PORT (the running tunnel is not touched)
@@ -265,16 +249,13 @@ log() {
     (mkdir -p "$RUN_DIR" && printf '%s\n' "$*" > "$last") 2>/dev/null || true
 }
 
-# Pick the endpoint address for the network the device is on and keep the profile on it.
-#  1. LAN_ENDPOINT, if the enrolment block had one: tried once on every new network, kept if the
-#     server answers through it. This works at home whatever DNS the router hands out.
-#  2. Otherwise the endpoint name, looked up through the current network's DNS (never the tunnel's).
-# Prints "lan" when it settled on the LAN endpoint, "changed" when it reconnected. Run every minute
-# by the watchdog. A profile from tind-wireguard 0.3.1 or older still holds the name: taken over here.
+# Keep the profile on the endpoint's address as the current network's DNS gives it (never the tunnel's
+# DNS). Prints "changed" when it reconnected. Run every minute by the watchdog. A profile from
+# tind-wireguard 0.3.1 or older still holds the name: taken over here.
 cmd_refresh() {
     need_root refresh
     load_conf
-    local file current target host port addr lan peer tun sig last active runtime
+    local file current target host port addr peer active runtime
     file="$(profile_file)"
     [ -n "$file" ] && [ -f "$file" ] || return 0
     current="$(sed -n 's/^endpoint=//p' "$file" | head -1)"
@@ -287,37 +268,6 @@ cmd_refresh() {
         || die "$ENDPOINT_FILE does not hold name:port"
     host="${target%:*}" port="${target##*:}"
     active="$(nmcli -t -g GENERAL.STATE connection show "$CONNECTION_NAME" 2>/dev/null || true)"
-    lan="$(head -1 "$LAN_FILE" 2>/dev/null || true)"
-
-    if [ -n "$lan" ] && [ "$active" = activated ] && sig="$(net_signature)"; then
-        mkdir -p "$RUN_DIR"
-        last="$(cat "$RUN_DIR/lan-net" 2>/dev/null || true)"
-        if [ "$last" = "$sig|ok" ] && [ "$current" = "$lan" ] && [ "$(handshake_age)" -le "$STALE_AFTER" ]; then
-            echo lan; return 0
-        fi
-        # a failed try is repeated after 30 minutes, in case the server was only away for a moment
-        if [ "$last" = "$sig|no" ] && [ -n "$(find "$RUN_DIR/lan-net" -mmin +30 2>/dev/null)" ]; then
-            last=""
-        fi
-        if [ "$last" != "$sig|no" ]; then
-            peer="$(wg show "$CONNECTION_NAME" peers 2>/dev/null | head -1 || true)"
-            tun="$(sed -n 's/^dns=\([0-9.]*\).*/\1/p' "$file" | head -1)"
-            if [ -n "$peer" ] && [ -n "$tun" ] && answers_on "$lan" "$peer" "$tun"; then
-                echo "$sig|ok" > "$RUN_DIR/lan-net"
-                if [ "$current" != "$lan" ]; then
-                    set_profile_endpoint "$file" "$lan"
-                    log "the server answers on its LAN address $lan here; using it (was $current)"
-                fi
-                echo lan; return 0
-            fi
-            echo "$sig|no" > "$RUN_DIR/lan-net"
-            log "the server does not answer on its LAN address $lan on this network"
-            # put the running tunnel back on the address it had; the lookup below decides from here
-            if [ -n "$peer" ] && [ -n "$current" ] && [ "$current" != "$lan" ]; then
-                wg set "$CONNECTION_NAME" peer "$peer" endpoint "$current" 2>/dev/null || true
-            fi
-        fi
-    fi
 
     if ! addr="$(uplink_lookup "$host")"; then
         # no answer on this network (offline, or DNS only global): keep the address we have
@@ -343,12 +293,73 @@ cmd_refresh() {
     echo changed
 }
 
+# Ask DNS server $1 for the IPv4 address of name $2, straight and without the system resolver. True only
+# if it answers with a record. systemd-resolved cannot be asked: once the names are given back it no longer
+# knows the tunnel's DNS server.
+dns_answers() {
+    local label query='\x54\x44\x01\x00\x00\x01\x00\x00\x00\x00\x00\x00' reply
+    local -a labels
+    IFS=. read -r -a labels <<< "$2"
+    for label in "${labels[@]}"; do query+="$(printf '\\x%02x' "${#label}")$label"; done
+    query+='\x00\x00\x01\x00\x01'
+    # the query goes through a pipe and one cat, so it leaves as one packet
+    # shellcheck disable=SC2016,SC2059  # $1 and $2 belong to the inner shell; the query is a format on purpose
+    reply="$(printf "$query" | timeout "${TIND_WG_DNS_WAIT:-3}" bash -c '
+        exec 3<>"/dev/udp/$1/$2" && cat >&3 && dd bs=512 count=1 <&3 2>/dev/null' _ "$1" "${TIND_WG_DNS_PORT:-53}" 2>/dev/null \
+        | od -An -v -tx1 -N8 | tr -d ' \n' || true)"
+    # id 5444, a response, no error (last digit of byte 4), at least one answer record
+    [[ "$reply" =~ ^5444[89a-f][0-9a-f][0-9a-f]0....[0-9a-f]{4}$ ]] && [ "${reply:12:4}" != 0000 ]
+}
+
+# Names under servr.no go to the tunnel's DNS server only, also apt.servr.no, where Tind's updates come
+# from. If that server stops answering (the server is down, or this device's key was removed), updates
+# would stop without a word. So after NAMES_AFTER failed checks in a row the names go back to the DNS of
+# the network the device is on, and return to the tunnel as soon as its DNS server answers again.
+# They stay with the tunnel when the network's own DNS could not help either. Run every minute by the
+# watchdog; nothing is written to the profile, so a reconnect or a reboot starts with the tunnel again.
+cmd_names() {
+    need_root names
+    load_conf
+    local file dns name="apt.$DNS_DOMAIN" n
+    local failed="$RUN_DIR/names-failed" released="$RUN_DIR/names-released"
+    if [ "$(nmcli -t -g GENERAL.STATE connection show "$CONNECTION_NAME" 2>/dev/null || true)" != activated ]; then
+        rm -f "$failed" "$released"
+        return 0
+    fi
+    file="$(profile_file)"
+    [ -n "$file" ] && [ -f "$file" ] || return 0
+    dns="$(sed -n 's/^dns=\([0-9.]*\).*/\1/p' "$file" | head -1)"
+    [ -n "$dns" ] || return 0
+    mkdir -p "$RUN_DIR"
+    if dns_answers "$dns" "$name"; then
+        rm -f "$failed"
+        if [ -e "$released" ]; then
+            resolvectl dns "$CONNECTION_NAME" "$dns" && resolvectl domain "$CONNECTION_NAME" "~$DNS_DOMAIN" || return 0
+            rm -f "$released"
+            log "the tunnel's DNS server answers again; names under $DNS_DOMAIN go through the tunnel"
+        fi
+        return 0
+    fi
+    n=$(( $(cat "$failed" 2>/dev/null || echo 0) + 1 ))
+    echo "$n" > "$failed"
+    [ "$n" -ge "$NAMES_AFTER" ] || return 0
+    # already given back (NetworkManager may have set them again, after a reconnect for example)
+    resolvectl domain "$CONNECTION_NAME" 2>/dev/null | grep -qF "~$DNS_DOMAIN" || return 0
+    uplink_lookup "$name" >/dev/null || return 0
+    resolvectl domain "$CONNECTION_NAME" "" && resolvectl dns "$CONNECTION_NAME" "" || return 0
+    touch "$released"
+    log "the tunnel's DNS server does not answer; names under $DNS_DOMAIN use this network's DNS until it does"
+}
+
 cmd_status() {
     load_conf
     nmcli -f GENERAL.STATE,IP4.ADDRESS,IP4.DNS connection show "$CONNECTION_NAME" 2>/dev/null \
         || die "tunnel '$CONNECTION_NAME' is not installed"
     command -v wg >/dev/null 2>&1 && wg show "$CONNECTION_NAME" 2>/dev/null || true
     command -v resolvectl >/dev/null 2>&1 && resolvectl domain "$CONNECTION_NAME" 2>/dev/null || true
+    if [ -e "$RUN_DIR/names-released" ]; then
+        echo "The tunnel's DNS server does not answer. Names under $DNS_DOMAIN use this network's DNS until it does."
+    fi
 }
 
 cmd_remove() {
@@ -366,6 +377,7 @@ case "${1:-}" in
     apply)  shift; cmd_apply "$@" ;;
     status) shift; cmd_status "$@" ;;
     refresh) shift; cmd_refresh "$@" ;;
+    names)  shift; cmd_names "$@" ;;   # for the watchdog
     remove) shift; cmd_remove "$@" ;;
     -h|--help|help|"") usage 0 ;;
     *) usage 1 ;;

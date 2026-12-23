@@ -1,7 +1,7 @@
 # What Tind has and has not been tested on
 
 Plain words, for friends and for the release notes. "Tested" means it ran on a real machine, not only in the
-automatic build tests. Last updated 22 December 2026 (Tind 1.1, Stetind).
+automatic build tests. Last updated 23 December 2026 (Tind 1.1, Stetind).
 
 Tind is Debian 13 with a thin layer on top. Hardware support itself (graphics, Wi-Fi, Bluetooth, sound, laptops,
 printers) comes from Debian and is not retested here. This list covers only what Tind changes: its packages, the
@@ -30,8 +30,10 @@ installer setup, boot fixes, the NVIDIA setup and the update channels.
 - NVIDIA's driver following the hardware (22 Dec): removed by the installer without a card, removed and installed with
   Debian's real packages for made-up computers. No real NVIDIA card has been in a Tind computer yet.
 - Hiding NVIDIA's Vulkan file on machines without an NVIDIA card (the logic is tested with faked commands).
-- The tunnel to servr.no picking its address (31 Oct, tested with faked commands): the server's home-network address at
-  home, the public one elsewhere, following you between networks, and staying off when you switch it off.
+- The tunnel to servr.no (23 Dec, tind-wireguard 0.3.4): following you between networks and staying off when you
+  switch it off (tested with faked commands), saying so when the server does not answer, and handing `servr.no` names
+  back to the network's own DNS while the server is silent, so updates keep coming (also tested with a real tunnel and
+  real DNS servers in a test machine).
 - The DNS warning in `tind-report` and the daily checks: it names a network link that carries the internet but has no
   DNS server (the internet then seems down although addresses still answer).
 - Saved wired settings following a network card that got a new name because a card was added (1 Nov): tested with

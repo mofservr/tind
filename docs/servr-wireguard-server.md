@@ -1,116 +1,58 @@
-# Server side of the servr.no tunnel
+# Giving a Tind device access to servr.no
 
-**Status: server side ready (2026-10-18).** Real values are used below (tunnel `10.0.0.0/24`, server `10.0.0.1`, `vpn.servr.no:51820`). None of them is secret and no key is in the repository. Full server notes are in the serv'r project doc `claude/TIND.md`.
+Tind works the same with and without this. No tunnel exists until someone runs `tind-enroll`, and nothing about the
+server is in the image or in this repository: no address, port, key or network. Access comes from two things outside
+Tind: the device's key on the server admin's router, and the enrolment block the admin sends back.
 
-## Decisions
+## Enrolling a device
 
-- **Split tunnel.** Only `10.0.0.0/24` and `*.servr.no` go through the tunnel (`ALLOWED_IPS=10.0.0.0/24`).
-- **Names inside the tunnel (option A).** For queries arriving over the tunnel, `*.servr.no` resolves to `10.0.0.1` (a second dnsmasq that listens on `10.0.0.1` only). The LAN address `192.168.1.37` must **not** be in `ALLOWED_IPS`: it clashes with friends' `192.168.1.x` networks and, at home, sends the tunnel's own endpoint traffic back into the tunnel.
-- **At home the tunnel uses the server's LAN address; everywhere else the public one** (31 Oct 2026; replaces "`vpn.servr.no` always resolves to the public IP"). The home router cannot carry gigabit LAN traffic, so at home the tunnel must not hairpin through it. Devices get the LAN address as `LAN_ENDPOINT` in their enrolment block and use it wherever the server answers on it, whatever DNS the network hands out. `vpn.servr.no` itself stays the public name; the tunnel's own resolver must never answer it with `10.0.0.1`, and it is never a tunnel-internal name.
-- **Scope: only Morten's own devices.** Every enrolled device can reach every internal service (Caddy trusts `10.0.0.0/24`). Friends' and family's devices wait for a separate OPNsense WireGuard zone.
-- `tind-add-peer` has no remove command yet. Remove a peer by hand on the server.
-- Client side (`tind-wireguard` 0.3.2): `tind-enroll refresh` picks the endpoint address and writes it into the NetworkManager profile, so NetworkManager never looks the name up through the tunnel's own DNS. It tries `LAN_ENDPOINT` once per network (proven by a ping through the tunnel), otherwise looks `vpn.servr.no` up through the current network's DNS. The watchdog (`tind-wireguard-watchdog.timer`, every minute) runs it, and reconnects when the last handshake is older than 150 s. Split DNS needs `systemd-resolved` on the client (Tind has it active).
+1. On the device: `sudo tind-enroll init`. It makes the device's key pair and prints the **public** key.
+2. The user sends the public key to the server admin.
+3. The admin adds the key as a WireGuard peer with an address of its own, and sends back an enrolment block.
+4. On the device: `sudo tind-enroll apply`, paste the block, press Enter, then Ctrl-D (or `sudo tind-enroll apply FILE`).
 
-## Goal
+`apply` waits up to 12 seconds for the server and says whether it answered. If it did not, the tunnel stays installed and
+keeps trying: the key may not be added yet, or the network blocks the VPN.
 
-Every Tind device keeps a background WireGuard connection to the server. Only the server's own addresses and names under `servr.no` go through it. Then services can stop listening on the public internet.
+To change what a device may reach, the admin sends a new block and `apply` is run again. It replaces the old tunnel only
+when the new block is valid and the endpoint can be looked up.
 
-## 1. WireGuard endpoint on the server
+## The enrolment block
 
-```ini
-# /etc/wireguard/wg0.conf
-[Interface]
-Address = 10.0.0.1/24
-ListenPort = 51820
-PrivateKey = <server private key, generated on the server: wg genkey>
+Example values only:
 
-# one block per device. /32 only, so a device can never claim another device's address
-[Peer]
-# morten-desktop
-PublicKey = <device public key from `sudo tind-enroll init`>
-AllowedIPs = 10.0.0.12/32
+```
+ADDRESS=192.0.2.12/32
+SERVER_ENDPOINT=vpn.example.org:51820
+SERVER_PUBLIC_KEY=<the server's public key>
+ALLOWED_IPS=192.0.2.53/32,198.51.100.10/32
+DNS_SERVER=192.0.2.53
 ```
 
-Enable with `systemctl enable --now wg-quick@wg0`. Open **UDP 51820** at the router and firewall. This is the only new public port.
+| Key | What it is |
+|---|---|
+| `ADDRESS` | The device's own address in the tunnel, always `/32` |
+| `SERVER_ENDPOINT` | Name and port the device connects to. A name, so a new public address is picked up by itself |
+| `SERVER_PUBLIC_KEY` | The server's key, not the device's (`tind-enroll` refuses the device's own) |
+| `ALLOWED_IPS` | What goes through the tunnel. Never everything: this is a split tunnel |
+| `DNS_SERVER` | Answers names under `servr.no`. Must be inside `ALLOWED_IPS` |
+| `DNS_DOMAIN`, `KEEPALIVE` | Optional; the defaults are in `/etc/tind/servr-tunnel.conf` |
 
-Add a device without restarting: `wg set wg0 peer <pubkey> allowed-ips 10.0.0.12/32`, then add it to `wg0.conf` too.
+None of the values is secret, but whoever controls `DNS_SERVER` controls what `servr.no` names resolve to while the
+tunnel is up. Send the block over a channel you both trust.
 
-## 2. Enrolling a device (nothing server-specific is in the image or the repository)
+**`ALLOWED_IPS` protects nothing.** It only decides what the device sends into the tunnel, and its user can change it.
+What a device may reach has to be enforced on the router and the server.
 
-The image ships no endpoint, server key or subnet. Each device gets them in an **enrolment block** from you.
+## What the server has to provide
 
-One-time setup on the server: copy `docs/server/tind-add-peer` to `/usr/local/sbin/` and create `/etc/tind-add-peer.conf`:
+- A WireGuard peer per device, limited to that device's `/32`.
+- A DNS server inside the tunnel that answers `*.servr.no` with addresses inside `ALLOWED_IPS`, with two exceptions:
+  the endpoint's name gives the public address, and `apt.servr.no` (Tind's updates) gives GitHub's.
 
-```sh
-ENDPOINT=vpn.servr.no:51820          # public name; see "The endpoint name" below
-LAN_ENDPOINT=<server LAN address>:51820   # optional; devices use it at home
-# optional: WG_IF=wg0  POOL_START=10  ALLOWED_IPS=...  DNS_SERVER=...
-```
+If that DNS server stops answering, Tind gives the names back to the network's own DNS after about three minutes, so
+updates keep coming, and returns them to the tunnel when it answers again.
 
-Per device:
+## Removing a device
 
-1. On the device: `sudo tind-enroll init`. It prints the device's public key.
-2. Send that key and a device name to yourself. On the server: `sudo tind-add-peer laptop <public-key>`. It picks the next free address from `POOL_START` upward, adds the peer live and to `wg0.conf`, and prints the block:
-
-   ```
-   ADDRESS=10.0.0.10/32
-   SERVER_ENDPOINT=vpn.servr.no:51820
-   SERVER_PUBLIC_KEY=...
-   ALLOWED_IPS=10.0.0.0/24
-   DNS_SERVER=10.0.0.1
-   LAN_ENDPOINT=<server LAN address>:51820
-   ```
-
-3. Send the block back over a channel you trust. On the device: `sudo tind-enroll apply` and paste it (or `apply FILE`).
-
-Running `tind-add-peer` again with the same key prints the same block. `sudo tind-add-peer --list` shows the devices. None of the values are secret, but whoever controls `DNS_SERVER` controls what `servr.no` names resolve to while the tunnel is up, so do not take the block from an untrusted source.
-
-### The endpoint name
-
-Use a name, not the IP, so the repository and the image never contain your address. Tind devices look the name up through the DNS of the network they are on, never through the tunnel (`tind-enroll refresh`, run every minute by the watchdog). At home they use `LAN_ENDPOINT` instead, once a ping through the tunnel proves the server answers on it, so it works even where the router's DHCP hands out the ISP's DNS. For that the server must accept WireGuard on its LAN interface (UDP 51820). The LAN address must not be in `ALLOWED_IPS`, so endpoint traffic never loops into the tunnel (`tind-enroll` refuses a block that breaks this). A new home WAN IP or a move between networks is picked up within about a minute. Existing devices get `LAN_ENDPOINT` by running `tind-add-peer` again with their key (it prints the same block, now with the line) and `sudo tind-enroll apply` on the device.
-
-### What names resolve to inside the tunnel
-
-Only addresses listed in `ALLOWED_IPS` go through the tunnel, so the tunnel-side resolver answers `*.servr.no` with the server's tunnel address `10.0.0.1` (option A above), with the services listening on it. Do not add the LAN address to `ALLOWED_IPS`.
-
-## 3. Names inside the tunnel
-
-Devices send queries for `*.servr.no` to `DNS_SERVER` while the tunnel is up (systemd-resolved routing domain `~servr.no`). That server needs to answer them with addresses reachable inside the tunnel. If your resolver is dnsmasq, a second dnsmasq instance listens on `10.0.0.1` only and answers `*.servr.no` with `10.0.0.1`.
-
-## 4. Per-device firewall rules (nftables sketch)
-
-```nft
-table inet filter {
-  chain input {
-    type filter hook input priority 0; policy drop;
-    ct state established,related accept
-    iif lo accept
-    udp dport 51820 accept                        # the tunnel itself
-    iifname "wg0" tcp dport { 443 } accept        # services reachable only through the tunnel
-    # tcp dport 22 ip saddr <your admin address> accept   # keep an emergency way in
-  }
-  chain forward {
-    type filter hook forward priority 0; policy drop;   # devices must not reach each other
-  }
-}
-```
-
-For finer control, restrict by source address: `ip saddr 10.0.0.12 tcp dport 443 accept` gives one device one service.
-
-## 5. Closing the public ports without locking yourself out
-
-1. Bring up the tunnel and enrol **your own** device first.
-2. Reach every service through the tunnel and check it all works (sync'r, minn'r, Authelia login flow, Nextcloud trusted domains).
-3. Restrict one service at a time. A softer first step than closing the port: in Caddy, allow only the tunnel subnet with a `remote_ip` matcher.
-4. Keep one way in that does not depend on the tunnel (SSH from a fixed address, or console access) until you trust the setup.
-5. Only then close the public port at the router.
-
-## 6. Devices that are not Tind
-
-Phones, Windows and macOS need the official WireGuard app and a peer of their own. If family and friends reach sync'r or minn'r from phones, plan that before closing anything. The iOS app can activate the tunnel on demand and Android has an always-on VPN setting.
-
-## 7. Risks to weigh (also in the build plan)
-
-- The WireGuard endpoint becomes a dependency of every service behind it, against the rule that one outage should not follow into the rest.
-- Every new device is an admin task (add a peer, assign an address).
-- Authelia stays the accepted exception to service independence.
+The admin deletes its key on the router. On the device, if it is at hand: `sudo tind-enroll remove --purge-key`.

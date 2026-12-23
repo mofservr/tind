@@ -64,7 +64,8 @@ sudo apt update && sudo apt upgrade
 - Only packages named `tind-*` (architecture `all`) are accepted, so this repository can never replace a Debian
   package.
 - DNS: `apt.servr.no` is a CNAME to GitHub Pages. While the servr.no tunnel is up, Tind computers resolve
-  `*.servr.no` through serv'r's DNS (which forwards this name upstream); if serv'r is down, updates pause until
-  it is back.
+  `*.servr.no` through serv'r's DNS (which forwards this name upstream). If that DNS stops answering (serv'r is
+  down, or the computer's key was removed), the watchdog gives the names back to the network's own DNS after
+  about three minutes, so updates keep coming (`tind-enroll names`, tind-wireguard 0.3.4).
 - Losing the signing key means every install needs a new keyring package and a manual step. Keep the Bitwarden
   copy and the revocation certificate.

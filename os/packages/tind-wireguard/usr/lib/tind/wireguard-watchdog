@@ -1,10 +1,11 @@
 #!/bin/bash
 # Keep the servr.no tunnel pointed at the right address, and reconnect it when it has gone silent.
-# 1. `tind-enroll refresh` looks the endpoint name up through the current network's DNS (the server's
-#    LAN address at home, the public one elsewhere) and reconnects when the address has changed, for
-#    example after moving between networks or a new home WAN IP.
+# 1. `tind-enroll refresh` looks the endpoint name up through the current network's DNS and reconnects
+#    when the address has changed, for example after moving between networks or a new home WAN IP.
 # 2. A healthy tunnel with keepalive renews its handshake about every two minutes, so a handshake older
 #    than MAX_AGE seconds means the tunnel is dead: take the connection down and up.
+# 3. `tind-enroll names` gives the names under servr.no back to the network's own DNS while the tunnel's
+#    DNS server does not answer, so Tind's updates keep coming.
 # A tunnel that is down stays down: switching it off (GNOME's VPN switch, nmcli connection down) holds
 # until the next boot, and `nmcli connection modify tind-servr connection.autoconnect no` holds across
 # boots. NetworkManager's autoconnect is what brings it up at boot, never this watchdog.
@@ -12,7 +13,12 @@
 set -u
 CONF=/etc/tind/servr-tunnel.conf
 MAX_AGE="${TIND_WG_MAX_AGE:-150}"
+# while the names are given back the server has been silent for minutes: try a reconnect less often, since
+# every reconnect hands the names to the tunnel again for a moment (WireGuard itself keeps trying anyway)
+MAX_AGE_RELEASED="${TIND_WG_MAX_AGE_RELEASED:-600}"
 STATE="${TIND_WG_STATE:-/run/tind-wireguard-watchdog}"
+ENROLL="${TIND_ENROLL:-/usr/bin/tind-enroll}"
+RUN_DIR="${TIND_WG_RUN:-/run/tind-wireguard}"
 
 CONNECTION_NAME="tind-servr"
 # shellcheck disable=SC1090
@@ -24,7 +30,7 @@ ip route show default 2>/dev/null | grep -q . || exit 0
 
 now="$(date +%s)"
 mkdir -p "$STATE"
-if [ "$("${TIND_ENROLL:-/usr/bin/tind-enroll}" refresh 2>/dev/null)" = changed ]; then
+if [ "$("$ENROLL" refresh 2>/dev/null)" = changed ]; then
     echo "$now" > "$STATE/ref"
     exit 0
 fi
@@ -39,7 +45,10 @@ bounce() {
 }
 
 # switched off (by the user, or autoconnect is off): leave it alone
-[ "$active" = "activated" ] || exit 0
+if [ "$active" != activated ]; then
+    "$ENROLL" names >/dev/null 2>&1   # only clears its notes
+    exit 0
+fi
 
 # the newest of: last handshake, our last reconnect, first time we saw it active
 hs="$(wg show "$CONNECTION_NAME" latest-handshakes 2>/dev/null | awk 'NR==1{print $2}')"
@@ -49,5 +58,11 @@ if [ -z "$ref" ]; then echo "$now" > "$STATE/ref"; ref="$now"; fi
 [ "$hs" -gt "$ref" ] && ref="$hs"
 
 age=$((now - ref))
-[ "$age" -gt "$MAX_AGE" ] && bounce "no handshake for ${age}s"
+[ -e "$RUN_DIR/names-released" ] && MAX_AGE="$MAX_AGE_RELEASED"
+if [ "$age" -gt "$MAX_AGE" ]; then
+    bounce "no handshake for ${age}s"
+    # NetworkManager hands the tunnel its DNS a moment after the connection is up
+    sleep "${TIND_WG_SETTLE:-2}"
+fi
+"$ENROLL" names >/dev/null 2>&1
 exit 0

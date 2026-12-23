@@ -1,5 +1,5 @@
 Package: tind-wireguard
-Version: 0.3.3
+Version: 0.3.4
 Architecture: all
 Maintainer: Morten <morten@servr.no>
 Section: net
@@ -12,9 +12,11 @@ Description: Always-on split-tunnel WireGuard to servr.no
  pair; no private key is ever shipped in the image. The tunnel only routes the
  server's own addresses (split tunnel), stays up in the background through
  NetworkManager, and resolves servr.no names through the tunnel (split DNS).
- At home it uses the server's LAN address (LAN_ENDPOINT, tried and proven on
- each network); elsewhere the endpoint name, looked up through the current
- network's DNS, never through the tunnel.
+ The server's address is looked up through the current network's DNS, never
+ through the tunnel. While the tunnel's DNS does not answer, servr.no names use
+ the network's own DNS, so updates from apt.servr.no keep coming.
+ .
+ Nothing is set up until someone enrols the device; Tind works fine without it.
  .
  Run: sudo tind-enroll init, send the public key to the server admin, then paste the
  enrolment block that comes back into: sudo tind-enroll apply

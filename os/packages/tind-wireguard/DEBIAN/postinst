@@ -1,4 +1,6 @@
 #!/bin/sh
 set -e
+# the home-network address (LAN_ENDPOINT) is gone since 0.3.4; tind-enroll looks the endpoint name up instead
+rm -f /etc/tind/wireguard/lan-endpoint
 systemctl enable tind-wireguard-watchdog.timer >/dev/null 2>&1 || true
 exit 0
