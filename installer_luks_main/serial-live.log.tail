@@ -1,3 +1,11 @@
+accent tooltip for the teal slot (Aurora): Aurora
+
+##### tind-enroll
+tind-enroll: set up this device's WireGuard split tunnel to servr.no.
+
+  sudo tind-enroll init              create this device's key pair, print the public key
+  sudo tind-enroll apply [FILE]      install the tunnel from the enrolment block the server admin sends
+                                     back (paste it, press Enter, then Ctrl-D; or pass a file)
   sudo tind-enroll status            show tunnel state
   sudo tind-enroll refresh           look the endpoint up again through this network's DNS
   sudo tind-enroll remove [--purge-key]
@@ -27,7 +35,7 @@ apt.servr.no before the fallback: does not resolve (expected)
 tunnel names, after three checks: FAIL: still with the dead tunnel
 names 2 s after a reconnect: Link 3 (tind-servr): ~servr.no
 tunnel names, after a reconnect: FAIL: still with the dead tunnel
-Connection 'tind-servr' (d95cf1a9-33b6-4d50-9499-26ca8367f1ca) successfully deleted.
+Connection 'tind-servr' (64f388fe-04d2-4f45-a1bf-5423900865ce) successfully deleted.
 Removed this device's private key.
 
 ##### wireguard watchdog
@@ -46,7 +54,7 @@ show.qml
 welcome.png
 
 ##### installer launcher
--rw-r--r-- 1 root root 227 Dec 23 14:59 /usr/share/applications/tind-install.desktop
+-rw-r--r-- 1 root root 227 Dec 24 23:31 /usr/share/applications/tind-install.desktop
 Name=Install Tind
 Exec=/usr/lib/tind/install-launcher
 Icon=tind-logo
@@ -58,36 +66,26 @@ NoDisplay=true
 ai.optin	     developer.optin	  gaming.optin	      security.optin
 communication.optin  entertainment.optin  hardware.optin
 creative.optin	     feeds.optin	  productivity.optin
--rwxr-xr-x 1 root root 6106 Dec 23 14:59 /usr/bin/tind-optins
--rwxr-xr-x 1 root root 2551 Dec 23 14:59 /usr/lib/tind/optin-install
+-rwxr-xr-x 1 root root 6193 Dec 24 23:31 /usr/bin/tind-optins
+-rwxr-xr-x 1 root root 3381 Dec 24 23:31 /usr/lib/tind/optin-install
 -- tind-optins --list (what Tind Apps shows as installed):
 
 ai               [missing]  AI assistant (0/1 installed)
   ai:tind-ai                   [ ]          AI assistant
 
-communication    [missing]  Communication (0/2 installed)
+communication    [missing]  Communication (0/1 installed)
   communication:signal         [ ]          Signal
-  communication:telegram       [ ]          Telegram
 
-creative         [missing]  Creative (0/8 installed)
+creative         [missing]  Creative (0/4 installed)
   creative:gimp                [ ]          GIMP
-  creative:inkscape            [ ]          Inkscape
   creative:krita               [ ]          Krita
-  creative:kdenlive            [ ]          Kdenlive
   creative:audacity            [ ]          Audacity
-  creative:obs                 [ ]          OBS Studio
-  creative:blender             [ ]          Blender
   creative:upscayl             [ ]          Upscayl
 
-developer        [missing]  Developer tools (0/8 installed)
+developer        [missing]  Developer tools (0/3 installed)
   developer:basics             [ ]          Command-line basics
   developer:vscode             [ ]          VS Code
   developer:claude             [ ]          Claude Desktop
-  developer:wireshark          [ ]          Wireshark
-  developer:nmap               [ ]          nmap
-  developer:mtr                [ ]          mtr
-  developer:remmina            [ ]          Remmina
-  developer:virt-manager       [ ]          virt-manager
 
 entertainment    [missing]  Entertainment (0/3 installed)
   entertainment:vlc            [ ]          VLC
@@ -97,14 +95,13 @@ entertainment    [missing]  Entertainment (0/3 installed)
 feeds            [missing]  News reader (0/1 installed)
   feeds:newsflash              [ ]          NewsFlash
 
-gaming           [missing]  Games (0/7 installed)
+gaming           [missing]  Games (0/6 installed)
   gaming:steam                 [ ]          Steam
   gaming:lutris                [ ]          Lutris
   gaming:wine                  [ ]          Wine
   gaming:discord               [ ]          Discord
   gaming:protonup              [ ]          ProtonUp-Qt
   gaming:gamemode              [ ]          GameMode
-  gaming:mangohud              [ ]          MangoHud
 
 hardware         [partial]  Printers and scanners (1/2 installed)
   hardware:hp                  [ ]          HP printers
@@ -164,7 +161,6 @@ dpkg-query: no packages found matching wine
 dpkg-query: no packages found matching wine32:i386
 dpkg-query: no packages found matching winetricks
 dpkg-query: no packages found matching gamemode
-dpkg-query: no packages found matching mangohud
 dpkg-query: no packages found matching code
 dpkg-query: no packages found matching gh
 dpkg-query: no packages found matching pipx
@@ -226,7 +222,7 @@ NTPSynchronized=no
 enabled
 static
 inactive
--rw-r--r-- 1 root root 0 Dec 23 15:38 /var/lib/tind/apt-refreshed
+-rw-r--r-- 1 root root 0 Dec 25 00:05 /var/lib/tind/apt-refreshed
 3
 APT::Periodic::Update-Package-Lists "1";
 APT::Periodic::Unattended-Upgrade "1";
@@ -250,7 +246,7 @@ Y
 ○ apparmor.service - Load AppArmor profiles
      Loaded: loaded (/usr/lib/systemd/system/apparmor.service; enabled; preset: enabled)
      Active: inactive (dead)
-  Condition: start condition unmet at Wed 2026-12-23 15:37:47 CET; 2min 29s ago
+  Condition: start condition unmet at Fri 2026-12-25 00:05:15 CET; 2min 32s ago
              └─ ConditionPathExists=!/run/live/overlay/work was not met
        Docs: man:apparmor(7)
              https://gitlab.com/apparmor/apparmor/wikis/home/
@@ -268,12 +264,12 @@ tcp 127.0.0.1:631
 tcp 127.0.0.53%lo:53
 tcp 127.0.0.54:53
 tcp [::1]:631
-udp 0.0.0.0:36893
+udp 0.0.0.0:39063
 udp 0.0.0.0:5353
 udp 127.0.0.53%lo:53
 udp 127.0.0.54:53
-udp [::]:48502
 udp [::]:5353
+udp [::]:55454
 
 ##### hardware basics
 active
@@ -290,7 +286,7 @@ intel-microcode 3.20260925.1~deb13u1 ii
 microcode	: 0xffffffff
 Report written to: /tmp/tind-report-test.txt
 Attach that file when you ask for help.
-644 /tmp/tind-report-test.txt
+640 /tmp/tind-report-test.txt
 18
 tind.sources
 proton in the base image (expected: none, it is the Security box): 
@@ -342,37 +338,41 @@ Name=Thunderbird | thunderbird | thunderbird.desktop
 installed packages: 1647
 
 ##### journal errors (this boot)
-Dec 23 15:37:49 tind adduser[1113]: The group `powerdev' does not exist.
-Dec 23 15:37:49 tind adduser[1129]: The group `debian-tor' does not exist.
-Dec 23 15:37:53 tind gdm-autologin][1543]: gkr-pam: couldn't unlock the login keyring.
-Dec 23 15:37:54 tind systemd[1555]: Failed to start app-gnome-gnome\x2dkeyring\x2dsecrets-1708.scope - Application launched by gnome-session-binary.
-Dec 23 15:37:58 tind systemd[1555]: Failed to start app-gnome-tind\x2dlive\x2ddock-1874.scope - Application launched by gnome-session-binary.
+Dec 25 00:05:17 tind adduser[1088]: The group `powerdev' does not exist.
+Dec 25 00:05:17 tind adduser[1104]: The group `debian-tor' does not exist.
+Dec 25 00:05:23 tind gdm-autologin][1527]: gkr-pam: couldn't unlock the login keyring.
+Dec 25 00:05:24 tind systemd[1540]: Failed to start app-gnome-gnome\x2dkeyring\x2dpkcs11-1688.scope - Application launched by gnome-session-binary.
+Dec 25 00:05:30 tind systemd[1540]: Failed to start app-gnome-tind\x2dgpu\x2dnotify-1889.scope - Application launched by gnome-session-binary.
+Dec 25 00:05:30 tind systemd[1540]: Failed to start app-gnome-tind\x2dlive\x2ddock-1851.scope - Application launched by gnome-session-binary.
 
 ##### gnome-shell journal
-Dec 23 15:37:54 tind gnome-shell[1722]: Running GNOME Shell (using mutter 48.7) as a Wayland display server
-Dec 23 15:37:54 tind gnome-shell[1722]: Enabling experimental feature 'scale-monitor-framebuffer'
-Dec 23 15:37:54 tind gnome-shell[1722]: Enabling experimental feature 'xwayland-native-scaling'
-Dec 23 15:37:56 tind gnome-shell[1722]: Thread 'KMS thread' will be using high priority scheduling
-Dec 23 15:37:56 tind gnome-shell[1722]: pci id for fd 12: 1234:1111, driver (null)
-Dec 23 15:37:56 tind gnome-shell[1722]: pci id for fd 13: 1234:1111, driver (null)
-Dec 23 15:37:56 tind gnome-shell[1722]: kmsro: driver missing
-Dec 23 15:37:56 tind gnome-shell[1722]: Added device '/dev/dri/card0' (bochs-drm) using atomic mode setting.
-Dec 23 15:37:56 tind gnome-shell[1722]: Failed to initialize accelerated iGPU/dGPU framebuffer sharing: Not hardware accelerated
-Dec 23 15:37:56 tind gnome-shell[1722]: Created gbm renderer for '/dev/dri/card0'
-Dec 23 15:37:56 tind gnome-shell[1722]: Boot VGA GPU /dev/dri/card0 selected as primary
-Dec 23 15:37:57 tind gnome-shell[1722]: Using public X11 display :0, (using :1 for managed services)
-Dec 23 15:37:57 tind gnome-shell[1722]: Using Wayland display name 'wayland-0'
-Dec 23 15:37:57 tind gnome-shell[1722]: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW cursor
-Dec 23 15:37:57 tind gnome-shell[1722]: Unset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.
-Dec 23 15:37:59 tind gnome-shell[1722]: Will monitor session 1
-Dec 23 15:37:59 tind gnome-shell[1722]: Error looking up permission: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for geolocation
-Dec 23 15:38:01 tind gnome-shell[1722]: GNOME Shell started at Wed Dec 23 2026 15:37:58 GMT+0100 (Central European Standard Time)
-Dec 23 15:38:01 tind gnome-shell[1722]: Registering session with GDM
-Dec 23 15:40:19 tind gnome-shell[1722]: Invalid sequence for VSYNC frame info
+Dec 25 00:05:24 tind gnome-shell[1708]: Running GNOME Shell (using mutter 48.7) as a Wayland display server
+Dec 25 00:05:24 tind gnome-shell[1708]: Enabling experimental feature 'scale-monitor-framebuffer'
+Dec 25 00:05:24 tind gnome-shell[1708]: Enabling experimental feature 'xwayland-native-scaling'
+Dec 25 00:05:27 tind gnome-shell[1708]: Thread 'KMS thread' will be using high priority scheduling
+Dec 25 00:05:27 tind gnome-shell[1708]: pci id for fd 12: 1234:1111, driver (null)
+Dec 25 00:05:27 tind gnome-shell[1708]: pci id for fd 13: 1234:1111, driver (null)
+Dec 25 00:05:27 tind gnome-shell[1708]: kmsro: driver missing
+Dec 25 00:05:27 tind gnome-shell[1708]: Added device '/dev/dri/card0' (bochs-drm) using atomic mode setting.
+Dec 25 00:05:27 tind gnome-shell[1708]: Failed to initialize accelerated iGPU/dGPU framebuffer sharing: Not hardware accelerated
+Dec 25 00:05:27 tind gnome-shell[1708]: Created gbm renderer for '/dev/dri/card0'
+Dec 25 00:05:27 tind gnome-shell[1708]: Boot VGA GPU /dev/dri/card0 selected as primary
+Dec 25 00:05:28 tind gnome-shell[1708]: Using public X11 display :0, (using :1 for managed services)
+Dec 25 00:05:28 tind gnome-shell[1708]: Using Wayland display name 'wayland-0'
+Dec 25 00:05:28 tind gnome-shell[1708]: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW cursor
+Dec 25 00:05:29 tind gnome-shell[1708]: Unset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.
+Dec 25 00:05:30 tind gnome-shell[1708]: Will monitor session 1
+Dec 25 00:05:30 tind gnome-shell[1708]: Error looking up permission: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for geolocation
+Dec 25 00:05:35 tind gnome-shell[1708]: GNOME Shell started at Fri Dec 25 2026 00:05:29 GMT+0100 (Central European Standard Time)
+Dec 25 00:05:35 tind gnome-shell[1708]: Registering session with GDM
+Dec 25 00:07:46 tind gnome-shell[1708]: Invalid sequence for VSYNC frame info
 
 ##### daily machine checks
 DAILY failed-units ok
 DAILY silent-updates-configured ok
+DAILY silent-updates-all-apps ok
+flatpak update job: no update now: no Flatpak apps here
+Software: format ['deb', 'flatpak'], notify false
 DAILY hotkeys-unique ok
 DAILY apt-update-quiet FAIL W: Failed to fetch http://deb.debian.org/debian/dists/trixie/InRelease  Temporary failure resolving 'deb.debian.org'|W: Failed to fetch http://security.debian.org/dists/trixie-security/InRelease  Temporary failure resolving 'security.debian.org'|W: Failed to fetch http://deb.debian.org/debian/dists/trixie-updates/InRelease  Temporary failure resolving 'deb.debian.org'|
 DAILY tind-report-clean ok
