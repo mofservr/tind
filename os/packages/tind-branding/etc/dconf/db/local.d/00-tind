@@ -163,7 +163,7 @@ binding='<Super>f'
 # Super+G: Lutris, the game portal (it also shows the Steam library; 17 Dec 2026, was Steam). The entry keeps the id
 # tind-steam so lists that users edited by hand keep working. Does nothing until Lutris is installed (Games box).
 [org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-steam]
-name='Lutris'
+name='Game launcher - Lutris'
 command='sh -c "exec $(command -v lutris || echo /usr/games/lutris)"'
 binding='<Super>g'
 
@@ -201,6 +201,11 @@ name='Power button'
 command='sh -c "command -v tind-suspend >/dev/null && exec tind-suspend --button || exec systemctl suspend"'
 binding='XF86PowerOff'
 enable-in-lockscreen=true
+
+# GNOME Software (24 Dec 2026): an app that exists both ways opens on Debian's version, and no message after silent updates
+[org/gnome/software]
+packaging-format-preference=['deb', 'flatpak']
+download-updates-notify=false
 
 [org/gnome/desktop/input-sources]
 sources=[('xkb', 'no')]

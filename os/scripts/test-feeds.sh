@@ -93,7 +93,7 @@ expect "Super+J is bound once" "$(grep -ci "binding='<Super>j'" "$dconf")" '^1$'
 expect "Hotkey overview lists the news reader" "$(grep -c "'tind-feeds', 'News reader'" "$repo/packages/tind-desktop/usr/bin/tind-hotkeys")" '^1$'
 if [ -e "$extras/usr/lib/systemd/user/tind-feeds-refresh.timer" ]; then fail "the refresh timer is still shipped"; else ok "no refresh timer shipped"; fi
 expect "postinst drops the old timer link" "$(cat "$extras/DEBIAN/postinst")" 'rm -f /etc/systemd/user/timers.target.wants/tind-feeds-refresh.timer'
-expect "the box names NewsFlash from Flathub" "$(grep '^newsflash|' "$repo/packages/tind-optins/usr/share/tind/optins.d/feeds.optin")" "flatpak:$app\$"
+expect "the box names NewsFlash from Flathub" "$(grep '^newsflash|' "$repo/packages/tind-optins/usr/share/tind/optins.d/feeds.optin")" "flatpak:$app\|[0-9]+\$"
 for f in usr/bin/tind-feeds usr/lib/tind/setup-feeds; do
     if [ -x "$extras/$f" ]; then ok "$f is executable"; else fail "$f is not executable"; fi
 done

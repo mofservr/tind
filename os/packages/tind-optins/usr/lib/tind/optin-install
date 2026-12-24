@@ -1,36 +1,56 @@
 #!/bin/bash
 # Root helper for Tind Apps: install boxes, or some apps of a box, in one go (one password prompt for all of them).
-# Called through pkexec or sudo:  optin-install SPEC...   SPEC = box (whole box) or box:app,app (only those apps)
+# Called through pkexec or sudo:  optin-install [--progress] SPEC...   SPEC = box (every app in it) or box:app,app
+# The apps are installed one after the other, so one that fails does not stop the others. Exit 0 only if all worked.
 # Output goes to the terminal and to /var/log/tind-optins.log (the Tind Apps window shows its tail on failure).
-# Progress lines for the window: "=== box: ID", then "=== done: ID" or "=== failed: ID". Exit 0 only if all worked.
+# With --progress (the window) stdout carries only progress lines, and the output goes to the log alone:
+#   @total N         how many apps
+#   @app I BOX APP   app number I starts
+#   @step, @wait, @flatpak PERCENT and apt's own dlstatus:/pmstatus: lines, from extras-lib.sh
+#   @done BOX APP or @failed BOX APP
 set -euo pipefail
 DIR=/usr/share/tind/optins.d
 LOG=/var/log/tind-optins.log
-[ "$#" -gt 0 ] || { echo "usage: optin-install BOX[:APP,APP]..." >&2; exit 1; }
-# check every spec before installing anything
+progress=0
+if [ "${1:-}" = --progress ]; then progress=1; shift; fi
+[ "$#" -gt 0 ] || { echo "usage: optin-install [--progress] BOX[:APP,APP]..." >&2; exit 1; }
+# box_apps BOX: "id|name" of every app in the box
+box_apps() {
+    ( unset APPS; # shellcheck disable=SC1090
+      . "$DIR/$1.optin"; printf '%s\n' "${APPS:-}" ) | awk -F'|' 'NF >= 4 {print $1 "|" $2}'
+}
+# check every spec before installing anything, and list the apps one by one
+todo=()
 for spec in "$@"; do
     [[ "$spec" =~ ^[a-z0-9-]+(:[a-z0-9-]+(,[a-z0-9-]+)*)?$ ]] || { echo "invalid opt-in: $spec" >&2; exit 1; }
     id="${spec%%:*}"
     [ -r "$DIR/$id.optin" ] || { echo "unknown opt-in: $id" >&2; exit 1; }
-    if [[ "$spec" == *:* ]]; then
-        known=" $( (unset APPS; # shellcheck disable=SC1090
-                   . "$DIR/$id.optin"; printf '%s\n' "${APPS:-}") | cut -d'|' -f1 | tr '\n' ' ') "
-        IFS=, read -ra apps <<< "${spec#*:}"
-        for a in "${apps[@]}"; do
-            [[ "$known" == *" $a "* ]] || { echo "unknown app in $id: $a" >&2; exit 1; }
-        done
-    fi
+    mapfile -t known < <(box_apps "$id")
+    if [[ "$spec" == *:* ]]; then IFS=, read -ra apps <<< "${spec#*:}"; else apps=("${known[@]%%|*}"); fi
+    for a in "${apps[@]}"; do
+        name=""
+        for k in "${known[@]}"; do if [ "${k%%|*}" = "$a" ]; then name="${k#*|}"; fi; done
+        [ -n "$name" ] || { echo "unknown app in $id: $a" >&2; exit 1; }
+        todo+=("$id|$a|$name")
+    done
 done
 touch "$LOG"; chmod 644 "$LOG"
-exec > >(tee -a "$LOG") 2>&1
+if [ "$progress" = 1 ]; then
+    exec 9>&1 >>"$LOG" 2>&1      # 9, not 3: debconf uses 3 for itself
+    export TIND_PROGRESS_FD=9
+else
+    exec > >(tee -a "$LOG") 2>&1
+fi
 # shellcheck source=/dev/null
-. /usr/lib/tind/extras-lib.sh   # apt-get that waits for the dpkg lock, Debian components
-failed=0
-for spec in "$@"; do
-    id="${spec%%:*}"; apps=()
-    if [[ "$spec" == *:* ]]; then IFS=, read -ra apps <<< "${spec#*:}"; fi
-    echo "=== $(date -Is) tind-optins: $spec"
-    echo "=== box: $id"
+. /usr/lib/tind/extras-lib.sh   # apt-get that waits for the dpkg lock, Debian components, progress_note
+echo "=== $(date -Is) tind-optins: $*"
+progress_note total "${#todo[@]}"
+failed=0; i=0
+for t in "${todo[@]}"; do
+    IFS='|' read -r id app name <<< "$t"
+    i=$((i + 1))
+    progress_note app "$i" "$id" "$app"
+    echo "=== Installing app $i of ${#todo[@]}: $name ($id:$app)"
     rc=0
     (
         set -euo pipefail
@@ -44,14 +64,17 @@ for spec in "$@"; do
             apt-get install -y "${pkgs[@]}"
         fi
         if [ -n "${FLATPAK_REF:-}" ]; then
-            flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
             read -ra refs <<< "$FLATPAK_REF"
-            flatpak install --system -y --noninteractive flathub "${refs[@]}"
+            flatpak_install "${refs[@]}"
         fi
         if [ -n "${SCRIPT:-}" ]; then
-            bash "$SCRIPT" "${apps[@]}"
+            bash "$SCRIPT" "$app"
         fi
     ) || rc=$?
-    if [ "$rc" -eq 0 ]; then echo "=== done: $id"; else echo "=== failed: $id"; failed=1; fi
+    if [ "$rc" -eq 0 ]; then
+        progress_note 'done' "$id" "$app"; echo "=== done: $id:$app"
+    else
+        progress_note failed "$id" "$app"; echo "=== failed: $id:$app"; failed=1
+    fi
 done
 exit "$failed"

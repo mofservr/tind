@@ -63,10 +63,16 @@ installer setup, boot fixes, the NVIDIA setup and the update channels.
   LibreOffice Writer, which is not on the ISO: checked outside the build only, not opened in a real Word.
 - **Tind Apps with single apps** (10 Nov): each box opens a list of its apps; installed apps are grey and locked, a
   box with everything installed is locked too, and one password covers everything ticked. The status check and single
-  installs (Nextcloud alone, Telegram alone, MangoHud alone) run in the build's container, and the window is checked under
+  installs (Nextcloud alone, GameMode alone) run in the build's container, and the window is checked under
   Xvfb (an older GTK than trixie's) and in the build's live-session screenshot only. Not yet run on a real machine: the
   window on trixie's GTK, the password prompt, the refresh after an install, and the Flathub apps (Spotify, Bitwarden)
   shown as installed after a real install. The Xbox controller drivers are not in Debian 13, so their tick is hidden.
+- **The progress bar in Tind Apps** (24 Dec): tried with real installs under Xvfb on another Debian-like system, and
+  apt's progress lines are checked in the build with trixie's own apt. Not yet run on a real machine; the time left is
+  an estimate, and nobody has compared it with a big box such as Games.
+- **Silent updates for Flatpak apps, Signal, VS Code, Claude Desktop and Proton VPN** (24 Dec): the build checks that they
+  are switched on. The updates themselves were tried against stand-in repositories only. Whether a Proton VPN update
+  interrupts a connection that is up is not known.
 - **The News reader box** (NewsFlash and nyhet'r, 22 Nov): NewsFlash from Flathub logs in to nyhet'r and follows the
   dark theme on Morten's desktop (tried by hand, through the Tind-VPN). The box script and `tind-feeds` are checked
   with faked commands. Not yet run: the box installed through Tind Apps on a real machine, the first-run notice, what

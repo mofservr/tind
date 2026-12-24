@@ -1,5 +1,5 @@
 #!/bin/bash
-# Games: native Steam, Lutris, Wine, 32-bit graphics, GameMode, MangoHud from Debian, Xbox controller drivers
+# Games: native Steam, Lutris, Wine, 32-bit graphics, GameMode from Debian, Xbox controller drivers
 # when Debian ships them, and Discord and ProtonUp-Qt from Flathub. Lutris also covers GOG and Epic, so there is no
 # separate Heroic.
 #   setup-gaming              the whole box
@@ -8,12 +8,12 @@ set -euo pipefail
 # shellcheck source=/dev/null
 . /usr/lib/tind/extras-lib.sh
 need_root
-pick_apps "steam lutris wine discord protonup gamemode mangohud xbox" "$@"
+pick_apps "steam lutris wine discord protonup gamemode xbox" "$@"
 # Lutris runs Windows games through Wine, so choosing Lutris brings Wine too
 if want lutris; then WANT+="wine "; fi
 echo "== Tind: gaming setup"
 
-if want steam lutris wine gamemode mangohud xbox; then
+if want steam lutris wine gamemode xbox; then
     ensure_components
     if want steam lutris wine; then dpkg --add-architecture i386; fi
     if want steam; then
@@ -34,7 +34,6 @@ if want steam; then pkgs+=(steam-installer steam-devices); fi
 if want lutris; then pkgs+=(lutris); fi
 if want wine; then pkgs+=(wine wine32:i386 winetricks); fi
 if want gamemode; then pkgs+=(gamemode); fi
-if want mangohud; then pkgs+=(mangohud); fi
 if [ "${#pkgs[@]}" -gt 0 ]; then apt_install "${pkgs[@]}"; fi
 
 # Xbox controllers beyond the kernel's built-in wired support: xpadneo (Bluetooth) and xone (wireless dongle),

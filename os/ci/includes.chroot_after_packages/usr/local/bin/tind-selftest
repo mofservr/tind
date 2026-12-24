@@ -182,7 +182,7 @@ sec "extras chosen in the installer"
 cat /var/lib/tind/pending-extras 2>&1; cat /var/lib/tind/extras-status 2>&1
 tail -40 /var/log/tind-extras.log 2>&1 | cut -c1-160
 dpkg --print-foreign-architectures
-dpkg-query -W -f='${Package} ${Version} ${db:Status-Abbrev}\n' steam-installer lutris wine wine32:i386 winetricks gamemode mangohud code git gh build-essential pipx 2>&1 | head -14
+dpkg-query -W -f='${Package} ${Version} ${db:Status-Abbrev}\n' steam-installer lutris wine wine32:i386 winetricks gamemode code git gh build-essential pipx 2>&1 | head -14
 ls /etc/apt/sources.list.d/ /etc/sysctl.d/ 2>&1; sysctl vm.max_map_count
 systemctl is-active tind-extras.service 2>&1
 sec "gaming and graphics"
@@ -248,6 +248,17 @@ if echo "$ua" | grep -q 'Unattended-Upgrade "1"' && systemctl is-enabled apt-dai
 else
     daily silent-updates-configured "FAIL (auto-upgrades file, apt-daily-upgrade.timer or the Tind origin is missing)"
 fi
+# silent updates for the rest (24 Dec 2026): the Flatpak job, for everyone and per user, and the vendors' repositories
+miss=""
+systemctl is-enabled tind-flatpak-update.timer >/dev/null 2>&1 || miss="$miss timer-off"
+systemctl is-active tind-flatpak-update.timer >/dev/null 2>&1 || miss="$miss timer-not-running"
+systemctl --global is-enabled tind-flatpak-update.timer >/dev/null 2>&1 || miss="$miss user-timer-off"
+for h in updates.signal.org packages.microsoft.com downloads.claude.ai repo.protonvpn.com; do
+    apt-config dump 2>/dev/null | grep -q "Origins-Pattern:: \"site=$h\"" || miss="$miss $h"
+done
+[ -z "$miss" ] && daily silent-updates-all-apps ok || daily silent-updates-all-apps "FAIL$miss"
+echo "flatpak update job: $(/usr/lib/tind/flatpak-update 2>&1 | tail -1)"
+echo "Software: format $(asuser gsettings get org.gnome.software packaging-format-preference 2>&1), notify $(asuser gsettings get org.gnome.software download-updates-notify 2>&1)"
 hk="$(asuser tind-hotkeys --check 2>&1)"
 [ "$hk" = "hotkeys unique" ] && daily hotkeys-unique ok || daily hotkeys-unique "FAIL $(echo "$hk" | head -3 | tr '\n' '|')"
 aptout="$(apt-get update 2>&1)"; aptmsg="$(echo "$aptout" | grep -E '^(W|E|N):' | head -3 | tr '\n' '|')"

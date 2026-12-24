@@ -17,6 +17,24 @@ Show or change the channel: `tind-channel`, `sudo tind-channel next`, `sudo tind
 `/etc/apt/apt.conf.d/52tind-unattended-upgrades`); nothing reboots by itself, and a new shell theme or
 extension shows after the next login.
 
+## Silent updates for every app (24 Dec 2026)
+
+| What | How | When |
+|---|---|---|
+| Debian and `tind-*` packages | unattended-upgrades | daily |
+| Signal, VS Code, Claude Desktop, Proton VPN (their makers' own repositories) | unattended-upgrades, the `site=` lines in `52tind-unattended-upgrades` | daily |
+| Flatpak apps | `tind-flatpak-update.timer` runs `/usr/lib/tind/flatpak-update`, once for everyone and once in each user's session | daily |
+| Firefox and Thunderbird extensions, Steam games, Tor Browser | they update themselves | |
+
+- The Flatpak job tries every other hour until it has worked, then rests for 20 hours. It waits for mains power and skips
+  a metered connection. An update may give a Flatpak app new permissions; that is not asked about.
+- **Not silent:** firmware (a click in Software, because a failed firmware update can stop a computer from starting),
+  repositories a user adds, and Debian's backports. They show up in Software.
+- A new box with its own repository needs its `site=` line; `os/scripts/test-updates.sh` fails without it.
+- See what happened: `journalctl -u tind-flatpak-update`, `journalctl --user -u tind-flatpak-update` and
+  `/var/log/unattended-upgrades/`. Switch the Flatpak job off: `sudo systemctl disable --now tind-flatpak-update.timer`
+  (a user's own apps: `systemctl --user mask --now tind-flatpak-update.timer`). It stays off when Tind updates.
+
 ## Rolling out and rolling back
 
 1. Push to `main`. When the `build` workflow is green (ISO boot test included), `publish-apt` puts the new

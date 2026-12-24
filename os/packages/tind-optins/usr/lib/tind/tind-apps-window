@@ -4,7 +4,8 @@
 Each box (Games, Developer tools, ...) is a row with a tick; tapping the row opens its apps, each with its own tick.
 Ticking a box ticks every app in it that is not installed yet. Installed apps are grey, ticked and locked; a box
 with everything installed has its tick locked too. One Install button installs everything ticked with one password
-prompt (pkexec /usr/lib/tind/optin-install box:app,app ...), then the window checks again and stays open.
+prompt (pkexec /usr/lib/tind/optin-install --progress box:app,app ...). Meanwhile the bottom of the window shows
+"Installing app 2 of 5", a bar and about how long is left (tind_apps_progress.py). Then it checks again and stays open.
 What is installed comes from `tind-optins --status` (no root, no network); the window has no list of its own.
 """
 import os
@@ -16,7 +17,11 @@ import sys
 import gi
 gi.require_version('Gtk', '4.0')
 gi.require_version('Adw', '1')
-from gi.repository import Adw, Gio, GLib, Gtk  # noqa: E402
+from gi.repository import Adw, Gio, GLib, Gtk, Pango  # noqa: E402
+
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+sys.dont_write_bytecode = True
+from tind_apps_progress import Progress  # noqa: E402
 
 HELPER = '/usr/lib/tind/optin-install'
 LOG = '/var/log/tind-optins.log'
@@ -38,7 +43,8 @@ def read_status():
             boxes.append(box)
             by_id[box['id']] = box
         elif f[0] == 'app' and len(f) >= 6 and f[1] in by_id:
-            by_id[f[1]]['apps'].append({'id': f[2], 'installed': f[3] == 'installed', 'name': f[4], 'about': f[5]})
+            by_id[f[1]]['apps'].append({'id': f[2], 'installed': f[3] == 'installed', 'name': f[4], 'about': f[5],
+                                       'size': int(f[6]) if len(f) > 6 and f[6].isdigit() else None})
     # a box with nothing to offer in this release is left out
     return [b for b in boxes if b['apps']]
 
@@ -153,6 +159,7 @@ class Window(Adw.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app, title='Tind Apps', default_width=600, default_height=660)
         self.installing = False
+        self.tick = 0
         self.rows = []
         self.toasts = Adw.ToastOverlay()
         view = Adw.ToolbarView()
@@ -167,12 +174,21 @@ class Window(Adw.ApplicationWindow):
         self.info = Gtk.Label(label='Needs internet. Big boxes like Games can take a while.', xalign=0, hexpand=True,
                               wrap=True, css_classes=['dim-label'])
         bar.append(self.info)
-        self.spinner = Gtk.Spinner(visible=False)
-        bar.append(self.spinner)
         self.button = Gtk.Button(label='Install', css_classes=['suggested-action', 'pill'], sensitive=False)
         self.button.connect('clicked', self.on_install)
         bar.append(self.button)
-        view.add_bottom_bar(bar)
+        # while installing, this takes the place of the row with the button
+        self.headline = Gtk.Label(xalign=0, ellipsize=Pango.EllipsizeMode.END, css_classes=['heading'])
+        self.bar = Gtk.ProgressBar()
+        self.detail = Gtk.Label(xalign=0, ellipsize=Pango.EllipsizeMode.END, css_classes=['dim-label', 'caption'])
+        busy = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, margin_start=16, margin_end=16, margin_top=12,
+                       margin_bottom=14, valign=Gtk.Align.CENTER)
+        for w in (self.headline, self.bar, self.detail):
+            busy.append(w)
+        self.bottom = Gtk.Stack(vhomogeneous=False)
+        self.bottom.add_named(bar, 'choose')
+        self.bottom.add_named(busy, 'busy')
+        view.add_bottom_bar(self.bottom)
 
         self.toasts.set_child(view)
         self.set_content(self.toasts)
@@ -223,69 +239,94 @@ class Window(Adw.ApplicationWindow):
             return True
         return False
 
-    def set_busy(self, busy, text=None):
+    def set_busy(self, busy):
         self.installing = busy
         self.scroller.set_sensitive(not busy)
-        self.spinner.set_visible(busy)
-        self.spinner.set_spinning(busy)
-        self.button.set_sensitive(not busy)
-        self.info.set_label(text or 'Needs internet. Big boxes like Games can take a while.')
+        self.bottom.set_visible_child_name('busy' if busy else 'choose')
         if busy:
-            self.button.set_label('Installing…')
+            self.show_progress()
+            self.tick = GLib.timeout_add_seconds(1, self.show_progress)
+        elif self.tick:
+            GLib.source_remove(self.tick)
+            self.tick = 0
+
+    def show_progress(self):
+        p = self.progress
+        self.headline.set_label(p.headline())
+        self.detail.set_label(p.detail())
+        self.bar.set_fraction(p.fraction())
+        return True
 
     def on_install(self, _button):
         specs = [s for s in (r.spec() for r in self.rows) if s]
         if not specs:
             return
-        self.names = {r.box['id']: r.box['name'] for r in self.rows}
+        self.wanted = [(r.box['id'], a['id'], a['name'], a['size'])
+                       for r in self.rows for a in r.box['apps'] if a['id'] in r.chosen()]
         self.open_boxes = [r.box['id'] for r in self.rows
                            if isinstance(r.row, Adw.ExpanderRow) and r.row.get_expanded()]
-        self.failed = []
+        self.progress = Progress(self.wanted)
         try:
             self.log_start = os.path.getsize(LOG)
         except OSError:
             self.log_start = 0
-        self.set_busy(True, 'Waiting for your password…')
+        self.set_busy(True)
         try:
-            proc = Gio.Subprocess.new(['pkexec', HELPER] + specs,
-                                      Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_MERGE)
+            proc = Gio.Subprocess.new(['pkexec', HELPER, '--progress'] + specs, Gio.SubprocessFlags.STDOUT_PIPE)
         except GLib.Error as err:
             self.set_busy(False)
             self.show_error('Could not start the install', err.message)
             return
+        # Done when the helper has ended and its last lines are read. A program that an installed package started could
+        # keep the pipe open, so after the helper has ended the window waits two seconds for the rest and no longer.
+        self.ended = self.read_all = False
+        self.cancel = Gio.Cancellable()
         stream = Gio.DataInputStream.new(proc.get_stdout_pipe())
-        stream.read_line_async(GLib.PRIORITY_DEFAULT, None, self.on_line, (proc, stream))
+        stream.read_line_async(GLib.PRIORITY_DEFAULT, self.cancel, self.on_line, (proc, stream))
+        proc.wait_async(None, self.on_ended)
 
     def on_line(self, stream, result, data):
-        proc, _ = data
         try:
             line, _len = stream.read_line_finish_utf8(result)
         except GLib.Error:
             line = None
         if line is None:
-            proc.wait_async(None, self.on_done)
+            self.read_all = True
+            self.finish(data[0])
             return
-        m = re.match(r'^=== (box|failed): ([a-z0-9-]+)', line)
-        if m and m.group(1) == 'box':
-            self.info.set_label(f'Installing {self.names.get(m.group(2), m.group(2))}…')
-        elif m:
-            self.failed.append(self.names.get(m.group(2), m.group(2)))
-        stream.read_line_async(GLib.PRIORITY_DEFAULT, None, self.on_line, data)
+        self.progress.feed(line)
+        if line.startswith('@'):
+            self.show_progress()
+        stream.read_line_async(GLib.PRIORITY_DEFAULT, self.cancel, self.on_line, data)
 
-    def on_done(self, proc, result):
+    def on_ended(self, proc, result):
         try:
             proc.wait_finish(result)
         except GLib.Error:
             pass
+        self.ended = True
+        if self.read_all:
+            self.finish(proc)
+        else:
+            GLib.timeout_add_seconds(2, lambda: self.cancel.cancel() or False)
+
+    def finish(self, proc):
+        if not (self.ended and self.read_all and self.installing):
+            return
         code = proc.get_exit_status() if proc.get_if_exited() else 1
         self.set_busy(False)
         self.refresh(keep_open=self.open_boxes)
-        if code in (126, 127) and not self.failed:
+        if code in (126, 127) and not self.progress.index:
             return                                      # password prompt dismissed or refused: nothing ran
-        if code == 0:
-            self.toasts.add_toast(Adw.Toast(title='Installed', timeout=4))
+        # An app can also be skipped without an error (a Flathub download that failed), so look at what is there now.
+        missing = {(r.box['id'], a) for r in self.rows for a in r.checks}
+        bad = [name for box, app, name, _size in self.wanted
+               if (box, app) in self.progress.failed or (box, app) in missing]
+        n = len(self.wanted) - len(bad)
+        if not bad and code == 0:
+            self.toasts.add_toast(Adw.Toast(title=f'Installed {n} app' + ('' if n == 1 else 's'), timeout=4))
             return
-        self.show_error('Could not install: ' + (', '.join(self.failed) or 'see the log'), self.log_excerpt())
+        self.show_error('Could not install: ' + (', '.join(bad) or 'see the log'), self.log_excerpt())
 
     def log_excerpt(self):
         # this run's error lines (or its last lines when none look like errors), kept short

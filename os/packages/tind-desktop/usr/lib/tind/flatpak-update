@@ -1,0 +1,35 @@
+#!/bin/bash
+# Silent updates for Flatpak apps, once a day (24 Dec 2026). Flatpak has no automatic updates of its own, and GNOME
+# Software only does them while it is running. apt's silent updates are unattended-upgrades; this follows its rules:
+# only on mains power, never on a metered connection.
+#   flatpak-update          the apps for everyone (root, tind-flatpak-update.timer)
+#   flatpak-update --user   the apps one user installed for themselves (the same timer in the user's session)
+# The timer comes every other hour and this script stops when the last update is less than 20 hours old, so a laptop that
+# was on battery at the first try gets its updates later the same day. Always exits 0: a failed try is only logged.
+# An update may give an app new permissions; that is not asked about (Morten, 24 Dec 2026).
+# Switch off: sudo systemctl disable --now tind-flatpak-update.timer
+set -u
+scope=--system
+stamp="${TIND_STAMP_DIR:-/var/lib/tind}/flatpak-updated"
+if [ "${1:-}" = --user ]; then
+    scope=--user
+    stamp="${XDG_STATE_HOME:-$HOME/.local/state}/tind/flatpak-updated"
+fi
+skip() { echo "no update now: $*"; exit 0; }
+
+command -v flatpak >/dev/null 2>&1 || skip "flatpak is not installed"
+if [ -n "$(find "$stamp" -mmin -1200 2>/dev/null)" ]; then skip "the last one is less than 20 hours old"; fi
+[ -n "$(flatpak list "$scope" --columns=ref 2>/dev/null)" ] || skip "no Flatpak apps here"
+if command -v systemd-ac-power >/dev/null 2>&1 && ! systemd-ac-power; then skip "on battery"; fi
+# NetworkManager: 1 is metered, 3 is probably metered (a phone's hotspot)
+metered="$(busctl get-property org.freedesktop.NetworkManager /org/freedesktop/NetworkManager \
+    org.freedesktop.NetworkManager Metered 2>/dev/null)"
+case "$metered" in "u 1"|"u 3") skip "the connection is metered" ;; esac
+
+if flatpak update "$scope" -y --noninteractive; then
+    mkdir -p "$(dirname "$stamp")" && touch "$stamp"
+    echo "Flatpak apps are up to date"
+else
+    echo "the update did not finish; the next try is in about two hours"
+fi
+exit 0

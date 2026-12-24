@@ -1,0 +1,9 @@
+[Unit]
+Description=Update the Flatpak apps this user installed, silently
+ConditionKernelCommandLine=!boot=live
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/tind/flatpak-update --user
+Nice=19
+IOSchedulingClass=idle

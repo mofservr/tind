@@ -55,6 +55,8 @@ jobs:
             os/scripts/test-wired-profiles.sh || rc=1
             echo "== Tind Apps: APPS lines match the box scripts, the status check, per-app choice (test-optins)"
             os/scripts/test-optins.sh || rc=1
+            echo "== silent updates: the Flatpak job and the vendor repositories (test-updates)"
+            os/scripts/test-updates.sh || rc=1
             echo "== installer: version text, encryption packages from the image, grub-pc on the disk (test-installer)"
             os/scripts/test-installer.sh || rc=1
             echo "== News reader: box script, launcher, Super+J (test-feeds)"
@@ -139,7 +141,7 @@ jobs:
               echo "-- $a: $(flatpak remote-info --system flathub $a 2>&1 | grep -i 'runtime' | head -2 | tr '\n' ' ')"
             done
             echo "== Flatpak refs used by the app-box scripts exist on Flathub"
-            for r in com.discordapp.Discord net.davidotek.pupgui2 com.spotify.Client com.bitwarden.desktop org.telegram.desktop org.strawberrymusicplayer.strawberry; do
+            for r in com.discordapp.Discord net.davidotek.pupgui2 com.spotify.Client com.bitwarden.desktop org.strawberrymusicplayer.strawberry; do
               if flatpak remote-info --system flathub "$r" >/dev/null 2>&1; then echo "ok       $r"; else echo "MISSING  $r"; fi
             done
             echo "== every opt-in Flatpak ref exists on Flathub"
@@ -155,10 +157,14 @@ jobs:
             echo "== Tind Apps: a single app installs only itself (before the whole boxes below)"
             /usr/lib/tind/setup-productivity nextcloud > logs/single-nextcloud.log 2>&1 && echo "setup-productivity nextcloud: OK" || { echo "setup-productivity nextcloud: FAILED"; tail -25 logs/single-nextcloud.log; rc=1; }
             if dpkg -s nextcloud-desktop >/dev/null 2>&1 && ! dpkg -s libreoffice-writer >/dev/null 2>&1; then echo "single app: Nextcloud without LibreOffice: ok"; else echo "single app: Nextcloud without LibreOffice: FAILED"; rc=1; fi
-            /usr/lib/tind/setup-communication telegram > logs/single-telegram.log 2>&1 && echo "setup-communication telegram: OK" || { echo "setup-communication telegram: FAILED"; tail -25 logs/single-telegram.log; rc=1; }
-            if { dpkg -s telegram-desktop >/dev/null 2>&1 || flatpak info --system org.telegram.desktop >/dev/null 2>&1; } && ! dpkg -s signal-desktop >/dev/null 2>&1 && [ ! -e /etc/apt/sources.list.d/signal-desktop.sources ]; then echo "single app: Telegram without Signal's repository: ok"; else echo "single app: Telegram without Signal's repository: FAILED"; rc=1; fi
-            /usr/lib/tind/setup-gaming mangohud > logs/single-mangohud.log 2>&1 && echo "setup-gaming mangohud: OK" || { echo "setup-gaming mangohud: FAILED"; tail -25 logs/single-mangohud.log; rc=1; }
-            if dpkg -s mangohud >/dev/null 2>&1 && ! dpkg -s steam-installer >/dev/null 2>&1 && ! dpkg -s wine >/dev/null 2>&1; then echo "single app: MangoHud without Steam and Wine: ok"; else echo "single app: MangoHud without Steam and Wine: FAILED"; rc=1; fi
+            /usr/lib/tind/setup-dev basics > logs/single-basics.log 2>&1 && echo "setup-dev basics: OK" || { echo "setup-dev basics: FAILED"; tail -25 logs/single-basics.log; rc=1; }
+            if dpkg -s gh >/dev/null 2>&1 && ! dpkg -s code >/dev/null 2>&1 && [ ! -e /etc/apt/sources.list.d/vscode.sources ]; then echo "single app: basics without Microsoft's repository: ok"; else echo "single app: basics without Microsoft's repository: FAILED"; rc=1; fi
+            /usr/lib/tind/setup-gaming gamemode > logs/single-gamemode.log 2>&1 && echo "setup-gaming gamemode: OK" || { echo "setup-gaming gamemode: FAILED"; tail -25 logs/single-gamemode.log; rc=1; }
+            if dpkg -s gamemode >/dev/null 2>&1 && ! dpkg -s steam-installer >/dev/null 2>&1 && ! dpkg -s wine >/dev/null 2>&1; then echo "single app: GameMode without Steam and Wine: ok"; else echo "single app: GameMode without Steam and Wine: FAILED"; rc=1; fi
+            echo "== Tind Apps: progress with trixie's own apt"
+            mkdir -p /usr/share/tind/optins.d; cp os/packages/tind-optins/usr/share/tind/optins.d/*.optin /usr/share/tind/optins.d/
+            os/packages/tind-optins/usr/lib/tind/optin-install --progress entertainment:strawberry hardware:scanners > logs/progress.log 2>&1 || { echo "optin-install --progress: FAILED"; tail -25 /var/log/tind-optins.log; rc=1; }
+            if grep -q '^@app 2 hardware scanners' logs/progress.log && grep -q '^@done hardware scanners' logs/progress.log && grep -q '^dlstatus:' logs/progress.log && grep -q '^pmstatus:' logs/progress.log; then echo "progress lines from apt: ok"; else echo "progress lines from apt: FAILED"; head -20 logs/progress.log; rc=1; fi
             /usr/lib/tind/setup-dev > logs/setup-dev.log 2>&1 && echo "setup-dev: OK" || { echo "setup-dev: FAILED"; tail -25 logs/setup-dev.log; rc=1; }
             /usr/lib/tind/setup-gaming > logs/setup-gaming.log 2>&1 && echo "setup-gaming: OK" || { echo "setup-gaming: FAILED"; tail -25 logs/setup-gaming.log; rc=1; }
             # the runner container has no systemd; some post-install scripts (Proton VPN daemon) call systemctl and fail
@@ -171,7 +177,7 @@ jobs:
             done
             rm -f /usr/bin/systemctl /usr/sbin/policy-rc.d; dpkg-divert --local --rename --remove /usr/bin/systemctl >/dev/null
             echo "== creative: simulated install only (a full install is too large for the runner)"
-            apt-get install -s gimp inkscape krita kdenlive frei0r-plugins breeze-icon-theme audacity obs-studio blender >/dev/null 2>&1 && echo "setup-creative packages: OK (simulated)" || { echo "setup-creative packages: FAILED"; rc=1; }
+            apt-get install -s gimp krita breeze-icon-theme audacity >/dev/null 2>&1 && echo "setup-creative packages: OK (simulated)" || { echo "setup-creative packages: FAILED"; rc=1; }
             echo "== Tind Apps: the status check sees what the box runs installed"
             TIND_OPTINS_DIR=os/packages/tind-optins/usr/share/tind/optins.d bash os/packages/tind-optins/usr/bin/tind-optins --list > logs/optins-status.log 2>&1 || { echo "tind-optins --list FAILED"; rc=1; }
             cat logs/optins-status.log
@@ -186,8 +192,8 @@ jobs:
             grep -E "Signal apt signing key|WARNING|NOTE:" logs/setup-*.log | head -20 || true
             cat /etc/apt/sources.list.d/signal-desktop.sources 2>&1 | head -10 || true
             flatpak list --system --columns=application 2>&1 | head -20 || true
-            dpkg-query -W -f='${Package} ${Version} ${db:Status-Abbrev}\n' vlc strawberry telegram-desktop signal-desktop libreoffice-writer nextcloud-desktop hplip sane-utils sane-airscan wireshark nmap mtr remmina virt-manager xpadneo-dkms xone-dkms 2>&1 | head -30 || true
-            dpkg-query -W -f='${Package} ${Version} ${db:Status-Abbrev}\n' git gh code steam-installer lutris wine wine32:i386 winetricks gamemode mangohud steam-devices 2>&1 | head -20 || true
+            dpkg-query -W -f='${Package} ${Version} ${db:Status-Abbrev}\n' vlc strawberry signal-desktop libreoffice-writer nextcloud-desktop hplip sane-utils sane-airscan xpadneo-dkms xone-dkms 2>&1 | head -30 || true
+            dpkg-query -W -f='${Package} ${Version} ${db:Status-Abbrev}\n' git gh code steam-installer lutris wine wine32:i386 winetricks gamemode steam-devices 2>&1 | head -20 || true
             code --version --no-sandbox --user-data-dir /tmp/codetest 2>&1 | head -2 || true
             ls /etc/apt/sources.list.d/ ; cat /etc/apt/sources.list.d/vscode.sources
             cat /etc/sysctl.d/99-tind-gaming.conf

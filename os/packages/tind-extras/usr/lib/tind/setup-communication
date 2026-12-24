@@ -1,12 +1,12 @@
 #!/bin/bash
-# Communication: Signal (Signal's own apt repository) and Telegram (Debian, Flathub if Debian lacks it).
+# Communication: Signal (Signal's own apt repository).
 #   setup-communication            the whole box
-#   setup-communication telegram   only those apps (ids: signal telegram, as in communication.optin)
+#   setup-communication signal     the same (ids: signal, as in communication.optin)
 set -euo pipefail
 # shellcheck source=/dev/null
 . /usr/lib/tind/extras-lib.sh
 need_root
-pick_apps "signal telegram" "$@"
+pick_apps "signal" "$@"
 echo "== Tind: communication setup"
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 
@@ -30,5 +30,4 @@ fi
 
 apt-get update
 if want signal; then apt_install signal-desktop; fi
-if want telegram; then apt_or_flatpak telegram-desktop org.telegram.desktop; fi
 echo "== Tind: communication setup done"

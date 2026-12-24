@@ -20,19 +20,19 @@ box_vars() {
 
 # status: one line per box and per app, tab-separated:
 #   box  ID   installed|partial|missing  N/M  NAME  DESC
-#   app  BOX  APP  installed|missing  NAME  ABOUT
+#   app  BOX  APP  installed|missing  NAME  ABOUT  SIZE   (SIZE: rough download in MB, for the time left)
 # An app is installed when any of its check alternatives is fully there (dpkg status "ii", or a Flatpak app in any
 # installation). An app whose only alternatives are apt? packages this Debian release does not have is left out.
 # No root, no network: one dpkg-query call, one flatpak call, apt-cache only for apt? packages.
 status() {
-    local id name desc apps app aname about check alt kind pkgs p ok any avail n_all n_inst state
+    local id name desc apps app aname about check size alt kind pkgs p ok any avail n_all n_inst state
     local -A dpkg_ok=() flat_ok=() apt_avail=()
     local -a apt_names=() maybe=() rows=()
     local -A box_name=() box_desc=() box_apps=()
     for id in $(ids); do
         { IFS= read -r -d '' name; IFS= read -r -d '' desc; IFS= read -r -d '' apps; } < <(box_vars "$id")
         box_name[$id]="$name"; box_desc[$id]="$desc"; box_apps[$id]="$apps"
-        while IFS='|' read -r app aname about check; do
+        while IFS='|' read -r app aname about check size; do
             [ -n "$app" ] || continue
             for alt in $check; do
                 kind="${alt%%:*}"; pkgs="${alt#*:}"
@@ -59,7 +59,7 @@ status() {
     done
     for id in $(ids); do
         n_all=0; n_inst=0; rows=()
-        while IFS='|' read -r app aname about check; do
+        while IFS='|' read -r app aname about check size; do
             [ -n "$app" ] || continue
             any=0; avail=0
             for alt in $check; do
@@ -79,7 +79,7 @@ status() {
             [ "$avail" = 1 ] || continue     # nothing to install in this release, so not offered
             n_all=$((n_all + 1))
             if [ "$any" = 1 ]; then n_inst=$((n_inst + 1)); state=installed; else state=missing; fi
-            rows+=("$(printf 'app\t%s\t%s\t%s\t%s\t%s' "$id" "$app" "$state" "$aname" "$about")")
+            rows+=("$(printf 'app\t%s\t%s\t%s\t%s\t%s\t%s' "$id" "$app" "$state" "$aname" "$about" "${size:-}")")
         done <<< "${box_apps[$id]}"
         if [ "$n_all" -gt 0 ] && [ "$n_inst" = "$n_all" ]; then state=installed
         elif [ "$n_inst" -gt 0 ]; then state=partial

@@ -17,15 +17,28 @@ ensure_components() {
     fi
 }
 
+# progress_note WORDS: one line for the Tind Apps window ("@step", "@wait", "@flatpak 43"); nothing without a window.
+progress_note() {
+    if [ -n "${TIND_PROGRESS_FD:-}" ]; then echo "@$*" >&"$TIND_PROGRESS_FD"; fi
+}
+
 # First boot often overlaps with another apt run (PackageKit, daily timers). Wait for the lock
 # instead of failing, but only retry on lock errors, never on real failures.
+# With TIND_PROGRESS_FD set (the Tind Apps window), apt's own progress lines go to that file descriptor, and a wait for
+# the lock is announced there: apt then gives up quickly itself, so the waiting happens here where it can be shown.
 apt-get() {
-    local n=0 out rc
+    local n=0 out rc lock=600 pause=10 progress=()
+    if [ -n "${TIND_PROGRESS_FD:-}" ]; then
+        lock=2; pause=8
+        if [[ " $* " == *" install "* ]]; then progress=(-o "APT::Status-Fd=$TIND_PROGRESS_FD"); fi
+    fi
     while :; do
-        out="$(command apt-get -o DPkg::Lock::Timeout=600 "$@" 2>&1)" && rc=0 || rc=$?   # survives set -e
+        progress_note step
+        out="$(command apt-get -o DPkg::Lock::Timeout="$lock" "${progress[@]}" "$@" 2>&1)" && rc=0 || rc=$?   # survives set -e
         printf '%s\n' "$out"
         if [ "$rc" -ne 0 ] && grep -q 'Could not get lock' <<<"$out" && [ $((n += 1)) -lt 60 ]; then
-            echo "apt is busy, waiting (try $n)..." >&2; sleep 10; continue
+            progress_note wait
+            echo "apt is busy, waiting (try $n)..." >&2; sleep "$pause"; continue
         fi
         return "$rc"
     done
@@ -37,7 +50,27 @@ apt_install() { apt-get install -y --no-install-recommends "$@"; }
 flatpak_install() {
     command -v flatpak >/dev/null 2>&1 || apt_install flatpak
     flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+    if [ -n "${TIND_PROGRESS_FD:-}" ]; then
+        # --noninteractive hides the percentages; -y alone asks nothing either
+        progress_note step
+        LANGUAGE='' LC_ALL=C.UTF-8 flatpak install --system -y flathub "$@" 2>&1 | flatpak_progress
+        return "${PIPESTATUS[0]}"
+    fi
     flatpak install --system -y --noninteractive flathub "$@"
+}
+# Turn flatpak's lines ("Installing 2/5...  43%  3.2 MB/s") into one percentage for the whole download; the rest is passed on.
+flatpak_progress() {
+    local line n=1 m=1 p
+    while IFS= read -r line; do
+        line="${line##*$'\r'}"
+        if [[ "$line" =~ ^(Installing|Updating)\ ([0-9]+)/([0-9]+) ]]; then n="${BASH_REMATCH[2]}"; m="${BASH_REMATCH[3]}"; fi
+        if [[ "$line" =~ ^(Installing|Updating).*[^0-9]([0-9]+)% ]]; then
+            p="${BASH_REMATCH[2]}"
+            progress_note flatpak $(( ((n - 1) * 100 + p) / m ))
+        else
+            printf '%s\n' "$line"
+        fi
+    done
 }
 
 # Run a nice-to-have step: a failure is logged but does not fail the whole stack.
@@ -68,13 +101,6 @@ want() {
     local a
     for a in "$@"; do [[ "$WANT" == *" $a "* ]] && return 0; done
     return 1
-}
-
-# add the regular users to a group (takes effect at their next login)
-add_users_to_group() {
-    local u
-    getent group "$1" >/dev/null || return 0
-    for u in $(awk -F: '$3>=1000 && $3<60000 {print $1}' /etc/passwd); do usermod -aG "$1" "$u"; done
 }
 
 # apt_or_flatpak PACKAGE FLATPAK_ID: Debian's package when this release has one, Flathub otherwise.

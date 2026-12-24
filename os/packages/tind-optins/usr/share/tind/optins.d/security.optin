@@ -2,11 +2,12 @@ NAME="Security"
 DESC="Bitwarden password manager, Proton VPN and Tor Browser (needs internet)"
 STATUS="ready"
 SCRIPT="/usr/lib/tind/setup-security"
-# APPS: one line per app the user can tick: id|name|about|check (Tind Apps, 10 Nov 2026).
+# APPS: one line per app the user can tick: id|name|about|check|size (Tind Apps, 10 Nov 2026).
 #   The ids are the ones the box script takes (pick_apps); check: space-separated alternatives, any one is enough;
 #   kind:pkg+pkg needs all of them; kinds apt, flatpak, and apt? (the app is hidden when this Debian release has none).
+#   size: the download in MB, a rough guess. Only used to estimate the time left while installing.
 APPS="
-bitwarden|Bitwarden|Password manager|flatpak:com.bitwarden.desktop
-protonvpn|Proton VPN|VPN app, from Proton’s repository|apt:proton-vpn-gnome-desktop
-torbrowser|Tor Browser|Private browsing over the Tor network (downloads Tor Browser on first start)|flatpak:org.torproject.torbrowser-launcher
+bitwarden|Bitwarden|Password manager|flatpak:com.bitwarden.desktop|150
+protonvpn|Proton VPN|VPN app, from Proton’s repository|apt:proton-vpn-gnome-desktop|60
+torbrowser|Tor Browser|Private browsing over the Tor network (downloads Tor Browser on first start)|flatpak:org.torproject.torbrowser-launcher|100
 "

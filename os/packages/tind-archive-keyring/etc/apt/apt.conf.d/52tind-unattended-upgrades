@@ -1,3 +1,9 @@
 // Tind packages (both channels) install silently with the Debian security updates.
 // "::" appends to the list in 50unattended-upgrades. No automatic reboot is switched on here.
 Unattended-Upgrade::Origins-Pattern:: "origin=Tind";
+// The apps in Tind Apps that come from their maker's own repository (24 Dec 2026): Signal, VS Code, Claude Desktop and
+// Proton VPN. A line does nothing on a computer without that repository. Repositories a user adds are not in this list.
+Unattended-Upgrade::Origins-Pattern:: "site=updates.signal.org";
+Unattended-Upgrade::Origins-Pattern:: "site=packages.microsoft.com";
+Unattended-Upgrade::Origins-Pattern:: "site=downloads.claude.ai";
+Unattended-Upgrade::Origins-Pattern:: "site=repo.protonvpn.com";

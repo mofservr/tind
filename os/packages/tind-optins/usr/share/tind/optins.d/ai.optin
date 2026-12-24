@@ -2,9 +2,10 @@ NAME="AI assistant"
 DESC="Ask an AI service about this computer on Super+K. Names, addresses and passwords are hidden before anything is sent, and you see the exact text when it comes from your system. Uses Scaleway in France or your own server. Needs an API key (needs internet)"
 STATUS="ready"
 APT_PACKAGES="tind-ai"
-# APPS: one line per app the user can tick: id|name|about|check (Tind Apps, 10 Nov 2026).
+# APPS: one line per app the user can tick: id|name|about|check|size (Tind Apps, 10 Nov 2026).
 #   The ids are the ones the box script takes (pick_apps); check: space-separated alternatives, any one is enough;
 #   kind:pkg+pkg needs all of them; kinds apt, flatpak, and apt? (the app is hidden when this Debian release has none).
+#   size: the download in MB, a rough guess. Only used to estimate the time left while installing.
 APPS="
-tind-ai|AI assistant||apt:tind-ai
+tind-ai|AI assistant||apt:tind-ai|5
 "

@@ -1,0 +1,13 @@
+[Unit]
+Description=Update Flatpak apps silently
+Documentation=https://github.com/mofservr/tind/blob/main/docs/UPDATES.md
+# the live session has nothing to update
+ConditionKernelCommandLine=!boot=live
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/tind/flatpak-update
+Nice=19
+IOSchedulingClass=idle

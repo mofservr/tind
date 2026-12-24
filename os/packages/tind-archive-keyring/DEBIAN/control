@@ -1,5 +1,5 @@
 Package: tind-archive-keyring
-Version: 0.1.2
+Version: 0.1.3
 Architecture: all
 Maintainer: Morten <morten@servr.no>
 Section: misc
@@ -14,4 +14,5 @@ Description: Tind update repository: signing key and apt source
  Channels: "stable" (the default; a package version arrives 14 days after it first appeared on
  "next") and "next" (immediately). Switch with: sudo tind-channel next|stable. A computer still
  on the old "test" channel is moved to "next".
- Updates install silently through unattended-upgrades.
+ Updates install silently through unattended-upgrades, and so do the apps in
+ Tind Apps that come from their maker's own repository.

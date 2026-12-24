@@ -1,32 +1,19 @@
 #!/bin/bash
-# Developer tools: command-line basics (git, compilers, Python tooling, GitHub CLI), VS Code (Microsoft apt repository),
-# Claude Desktop (Anthropic apt repository), Wireshark, nmap, mtr, Remmina and virt-manager.
+# Developer tools: command-line basics (git, compilers, Python tooling, GitHub CLI), VS Code (Microsoft apt repository)
+# and Claude Desktop (Anthropic apt repository).
 #   setup-dev               the whole box
-#   setup-dev vscode,nmap   only those apps (ids: see pick_apps below and developer.optin)
+#   setup-dev vscode,basics only those apps (ids: see pick_apps below and developer.optin)
 set -euo pipefail
 # shellcheck source=/dev/null
 . /usr/lib/tind/extras-lib.sh
 need_root
-pick_apps "basics vscode claude wireshark nmap mtr remmina virt-manager" "$@"
+pick_apps "basics vscode claude" "$@"
 echo "== Tind: developer tools setup"
 # Fingerprint of Microsoft's package signing key; the key is refused if it does not match.
 MS_FPR="BC528686B50D79E339D3721CEB3E94ADBE1229CF"
 apt-get update
 if want basics; then
     apt_install git build-essential python3-pip python3-venv pipx curl jq tmux openssh-client gh
-fi
-# Network and admin tools: Wireshark (capture without root), nmap, mtr, Remmina (RDP, VNC, SSH) and virt-manager.
-if want wireshark; then
-    echo "wireshark-common wireshark-common/install-setuid boolean true" | debconf-set-selections
-    apt_install wireshark
-    add_users_to_group wireshark   # capture without root, from the users' next login
-fi
-if want nmap; then apt_install nmap; fi
-if want mtr; then apt_install mtr; fi
-if want remmina; then apt_install remmina remmina-plugin-rdp remmina-plugin-vnc remmina-plugin-secret; fi
-if want virt-manager; then
-    apt_install virt-manager libvirt-daemon-system qemu-system-x86
-    add_users_to_group libvirt     # manage VMs without root, from the users' next login
 fi
 
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT

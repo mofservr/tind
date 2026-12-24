@@ -1,0 +1,9 @@
+[Unit]
+Description=Update Flatpak apps silently, once a day (tries every other hour until it has worked)
+
+[Timer]
+OnCalendar=*-*-* 00/2:15:00
+RandomizedDelaySec=45min
+
+[Install]
+WantedBy=timers.target
