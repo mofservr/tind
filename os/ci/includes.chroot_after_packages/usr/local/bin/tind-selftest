@@ -110,7 +110,7 @@ sec ublock origin; dpkg -L webext-ublock-origin-firefox | grep -E 'xpi|\.json|ex
 find /usr/share/mozilla/extensions /usr/lib/firefox-esr -iname '*ublock*' 2>/dev/null | head
 sec "firefox startup (headless, 40s)"
 tmp=$(mktemp -d); chown tind "$tmp"
-asuser timeout 40 firefox-esr --headless --profile "$tmp" about:policies >/dev/null 2>&1
+asuser timeout -k 10 40 firefox-esr --headless --profile "$tmp" about:policies >/dev/null 2>&1
 grep -E 'uBlock|ublock' "$tmp/extensions.json" 2>/dev/null | head -3 | cut -c1-200 || true
 echo "extensions.json present: $(test -e "$tmp/extensions.json" && echo yes || echo no)"
 if [ -e "$tmp/extensions.json" ]; then jq -r '.addons[]|"\(.id) active=\(.active) location=\(.location)"' "$tmp/extensions.json" 2>&1 | head; fi
