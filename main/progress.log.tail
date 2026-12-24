@@ -1,0 +1,400 @@
+pmstatus:libopenal1:88.7538:Installed libopenal1 (amd64)
+pmstatus:libonnxruntime1.21:88.7538:Preparing to configure libonnxruntime1.21 (amd64)
+pmstatus:libonnxruntime1.21:89.0577:Configuring libonnxruntime1.21 (amd64)
+pmstatus:libonnxruntime1.21:89.3617:Installed libonnxruntime1.21 (amd64)
+pmstatus:libsphinxbase3t64:89.3617:Preparing to configure libsphinxbase3t64 (amd64)
+pmstatus:libsphinxbase3t64:89.6656:Configuring libsphinxbase3t64 (amd64)
+pmstatus:libsphinxbase3t64:89.9696:Installed libsphinxbase3t64 (amd64)
+pmstatus:libgstreamer-gl1.0-0:89.9696:Preparing to configure libgstreamer-gl1.0-0 (amd64)
+pmstatus:libgstreamer-gl1.0-0:90.2736:Configuring libgstreamer-gl1.0-0 (amd64)
+pmstatus:libgstreamer-gl1.0-0:90.5775:Installed libgstreamer-gl1.0-0 (amd64)
+pmstatus:libass9:90.5775:Preparing to configure libass9 (amd64)
+pmstatus:libass9:90.8815:Configuring libass9 (amd64)
+pmstatus:libass9:91.1854:Installed libass9 (amd64)
+pmstatus:libopenexr-3-1-30:91.1854:Preparing to configure libopenexr-3-1-30 (amd64)
+pmstatus:libopenexr-3-1-30:91.4894:Configuring libopenexr-3-1-30 (amd64)
+pmstatus:libopenexr-3-1-30:91.7933:Installed libopenexr-3-1-30 (amd64)
+pmstatus:libdc1394-25:91.7933:Preparing to configure libdc1394-25 (amd64)
+pmstatus:libdc1394-25:92.0973:Configuring libdc1394-25 (amd64)
+pmstatus:libdc1394-25:92.4012:Installed libdc1394-25 (amd64)
+pmstatus:libgupnp-igd-1.6-0:92.4012:Preparing to configure libgupnp-igd-1.6-0 (amd64)
+pmstatus:libgupnp-igd-1.6-0:92.7052:Configuring libgupnp-igd-1.6-0 (amd64)
+pmstatus:libgupnp-igd-1.6-0:93.0091:Installed libgupnp-igd-1.6-0 (amd64)
+pmstatus:librubberband2:93.0091:Preparing to configure librubberband2 (amd64)
+pmstatus:librubberband2:93.3131:Configuring librubberband2 (amd64)
+pmstatus:librubberband2:93.6170:Installed librubberband2 (amd64)
+pmstatus:libjack-jackd2-0:93.6170:Preparing to configure libjack-jackd2-0 (amd64)
+pmstatus:libjack-jackd2-0:93.9210:Configuring libjack-jackd2-0 (amd64)
+pmstatus:libjack-jackd2-0:94.2249:Installed libjack-jackd2-0 (amd64)
+pmstatus:libsdl2-2.0-0:94.2249:Preparing to configure libsdl2-2.0-0 (amd64)
+pmstatus:libsdl2-2.0-0:94.5289:Configuring libsdl2-2.0-0 (amd64)
+pmstatus:libsdl2-2.0-0:94.8328:Installed libsdl2-2.0-0 (amd64)
+pmstatus:libfluidsynth3:94.8328:Preparing to configure libfluidsynth3 (amd64)
+pmstatus:libfluidsynth3:95.1368:Configuring libfluidsynth3 (amd64)
+pmstatus:libfluidsynth3:95.4407:Installed libfluidsynth3 (amd64)
+pmstatus:liblrdf0:95.4407:Preparing to configure liblrdf0 (amd64)
+pmstatus:liblrdf0:95.7447:Configuring liblrdf0 (amd64)
+pmstatus:liblrdf0:96.0486:Installed liblrdf0 (amd64)
+pmstatus:libpocketsphinx3:96.0486:Preparing to configure libpocketsphinx3 (amd64)
+pmstatus:libpocketsphinx3:96.3526:Configuring libpocketsphinx3 (amd64)
+pmstatus:libpocketsphinx3:96.6565:Installed libpocketsphinx3 (amd64)
+pmstatus:libnice10:96.6565:Preparing to configure libnice10 (amd64)
+pmstatus:libnice10:96.9605:Configuring libnice10 (amd64)
+pmstatus:libnice10:97.2644:Installed libnice10 (amd64)
+pmstatus:libavfilter10:97.2644:Preparing to configure libavfilter10 (amd64)
+pmstatus:libavfilter10:97.5684:Configuring libavfilter10 (amd64)
+pmstatus:libavfilter10:97.8723:Installed libavfilter10 (amd64)
+pmstatus:gstreamer1.0-libav:97.8723:Preparing to configure gstreamer1.0-libav (amd64)
+pmstatus:gstreamer1.0-libav:98.1763:Configuring gstreamer1.0-libav (amd64)
+pmstatus:gstreamer1.0-libav:98.4802:Installed gstreamer1.0-libav (amd64)
+pmstatus:libgstreamer-plugins-bad1.0-0:98.4802:Preparing to configure libgstreamer-plugins-bad1.0-0 (amd64)
+pmstatus:libgstreamer-plugins-bad1.0-0:98.7842:Configuring libgstreamer-plugins-bad1.0-0 (amd64)
+pmstatus:libgstreamer-plugins-bad1.0-0:99.0881:Installed libgstreamer-plugins-bad1.0-0 (amd64)
+pmstatus:gstreamer1.0-plugins-bad:99.0881:Preparing to configure gstreamer1.0-plugins-bad (amd64)
+pmstatus:gstreamer1.0-plugins-bad:99.3921:Configuring gstreamer1.0-plugins-bad (amd64)
+pmstatus:gstreamer1.0-plugins-bad:99.6960:Installed gstreamer1.0-plugins-bad (amd64)
+@step
+dlstatus:1:0.0000:Retrieving file 1 of 12
+dlstatus:1:0.0000:Retrieving file 1 of 12
+dlstatus:1:0.0000:Retrieving file 1 of 12
+dlstatus:1:0.0000:Retrieving file 1 of 12
+dlstatus:1:0.0000:Retrieving file 1 of 12
+dlstatus:1:0.0000:Retrieving file 1 of 12
+dlstatus:2:2.2198:Retrieving file 2 of 12
+dlstatus:2:2.2198:Retrieving file 2 of 12
+dlstatus:2:2.2198:Retrieving file 2 of 12
+dlstatus:3:4.2333:Retrieving file 3 of 12
+dlstatus:3:4.2333:Retrieving file 3 of 12
+dlstatus:3:4.2333:Retrieving file 3 of 12
+dlstatus:4:6.0904:Retrieving file 4 of 12
+dlstatus:4:6.1362:Retrieving file 4 of 12
+dlstatus:5:9.2609:Retrieving file 5 of 12
+dlstatus:5:9.2609:Retrieving file 5 of 12
+dlstatus:6:13.4695:Retrieving file 6 of 12
+dlstatus:6:13.4695:Retrieving file 6 of 12
+dlstatus:7:15.3504:Retrieving file 7 of 12
+dlstatus:7:15.4419:Retrieving file 7 of 12
+dlstatus:8:17.5419:Retrieving file 8 of 12
+dlstatus:8:17.5578:Retrieving file 8 of 12
+dlstatus:9:21.4967:Retrieving file 9 of 12
+dlstatus:9:21.6591:Retrieving file 9 of 12
+dlstatus:10:23.6224:Retrieving file 10 of 12
+dlstatus:10:23.6224:Retrieving file 10 of 12
+dlstatus:11:26.3309:Retrieving file 11 of 12
+dlstatus:11:26.3628:Retrieving file 11 of 12
+dlstatus:12:32.2885:Retrieving file 12 of 12
+dlstatus:12:32.2885:Retrieving file 12 of 12
+dlstatus:12:100.0000:Retrieving file 12 of 12
+pmstatus:dpkg-exec:0.0000:Running dpkg
+pmstatus:libplist-2.0-4:0.0000:Preparing libplist-2.0-4 (amd64)
+pmstatus:libplist-2.0-4:2.0408:Unpacking libplist-2.0-4 (amd64)
+pmstatus:libplist-2.0-4:4.0816:Installing libplist-2.0-4 (amd64)
+pmstatus:libimobiledevice-glue-1.0-0:4.0816:Preparing libimobiledevice-glue-1.0-0 (amd64)
+pmstatus:libimobiledevice-glue-1.0-0:6.1224:Unpacking libimobiledevice-glue-1.0-0 (amd64)
+pmstatus:libimobiledevice-glue-1.0-0:8.1633:Installing libimobiledevice-glue-1.0-0 (amd64)
+pmstatus:libusbmuxd-2.0-7:8.1633:Preparing libusbmuxd-2.0-7 (amd64)
+pmstatus:libusbmuxd-2.0-7:10.2041:Unpacking libusbmuxd-2.0-7 (amd64)
+pmstatus:libusbmuxd-2.0-7:12.2449:Installing libusbmuxd-2.0-7 (amd64)
+pmstatus:libimobiledevice-1.0-6:12.2449:Preparing libimobiledevice-1.0-6 (amd64)
+pmstatus:libimobiledevice-1.0-6:14.2857:Unpacking libimobiledevice-1.0-6 (amd64)
+pmstatus:libimobiledevice-1.0-6:16.3265:Installing libimobiledevice-1.0-6 (amd64)
+pmstatus:libgpod4t64:16.3265:Preparing libgpod4t64 (amd64)
+pmstatus:libgpod4t64:18.3673:Unpacking libgpod4t64 (amd64)
+pmstatus:libgpod4t64:20.4082:Installing libgpod4t64 (amd64)
+pmstatus:libkdsingleapplication-qt6-1.0:20.4082:Preparing libkdsingleapplication-qt6-1.0 (amd64)
+pmstatus:libkdsingleapplication-qt6-1.0:22.4490:Unpacking libkdsingleapplication-qt6-1.0 (amd64)
+pmstatus:libkdsingleapplication-qt6-1.0:24.4898:Installing libkdsingleapplication-qt6-1.0 (amd64)
+pmstatus:libmtp-common:24.4898:Preparing libmtp-common (amd64)
+pmstatus:libmtp-common:26.5306:Unpacking libmtp-common (amd64)
+pmstatus:libmtp-common:28.5714:Installing libmtp-common (amd64)
+pmstatus:libmtp9t64:28.5714:Preparing libmtp9t64 (amd64)
+pmstatus:libmtp9t64:30.6122:Unpacking libmtp9t64 (amd64)
+pmstatus:libmtp9t64:32.6531:Installing libmtp9t64 (amd64)
+pmstatus:libqt6concurrent6:32.6531:Preparing libqt6concurrent6 (amd64)
+pmstatus:libqt6concurrent6:34.6939:Unpacking libqt6concurrent6 (amd64)
+pmstatus:libqt6concurrent6:36.7347:Installing libqt6concurrent6 (amd64)
+pmstatus:qt6-qpa-plugins:36.7347:Preparing qt6-qpa-plugins (amd64)
+pmstatus:qt6-qpa-plugins:38.7755:Unpacking qt6-qpa-plugins (amd64)
+pmstatus:qt6-qpa-plugins:40.8163:Installing qt6-qpa-plugins (amd64)
+pmstatus:sqlite3:40.8163:Preparing sqlite3 (amd64)
+pmstatus:sqlite3:42.8571:Unpacking sqlite3 (amd64)
+pmstatus:sqlite3:44.8980:Installing sqlite3 (amd64)
+pmstatus:strawberry:44.8980:Preparing strawberry (amd64)
+pmstatus:strawberry:46.9388:Unpacking strawberry (amd64)
+pmstatus:strawberry:48.9796:Installing strawberry (amd64)
+pmstatus:dpkg-exec:48.9796:Running dpkg
+pmstatus:libqt6concurrent6:48.9796:Preparing to configure libqt6concurrent6 (amd64)
+pmstatus:libqt6concurrent6:51.0204:Configuring libqt6concurrent6 (amd64)
+pmstatus:libqt6concurrent6:53.0612:Installed libqt6concurrent6 (amd64)
+pmstatus:qt6-qpa-plugins:53.0612:Preparing to configure qt6-qpa-plugins (amd64)
+pmstatus:qt6-qpa-plugins:55.1020:Configuring qt6-qpa-plugins (amd64)
+pmstatus:qt6-qpa-plugins:57.1429:Installed qt6-qpa-plugins (amd64)
+pmstatus:libkdsingleapplication-qt6-1.0:57.1429:Preparing to configure libkdsingleapplication-qt6-1.0 (amd64)
+pmstatus:libkdsingleapplication-qt6-1.0:59.1837:Configuring libkdsingleapplication-qt6-1.0 (amd64)
+pmstatus:libkdsingleapplication-qt6-1.0:61.2245:Installed libkdsingleapplication-qt6-1.0 (amd64)
+pmstatus:libmtp-common:61.2245:Preparing to configure libmtp-common (amd64)
+pmstatus:libmtp-common:63.2653:Configuring libmtp-common (amd64)
+pmstatus:libmtp-common:65.3061:Installed libmtp-common (amd64)
+pmstatus:libplist-2.0-4:65.3061:Preparing to configure libplist-2.0-4 (amd64)
+pmstatus:libplist-2.0-4:67.3469:Configuring libplist-2.0-4 (amd64)
+pmstatus:libplist-2.0-4:69.3878:Installed libplist-2.0-4 (amd64)
+pmstatus:libmtp9t64:69.3878:Preparing to configure libmtp9t64 (amd64)
+pmstatus:libmtp9t64:71.4286:Configuring libmtp9t64 (amd64)
+pmstatus:libmtp9t64:73.4694:Installed libmtp9t64 (amd64)
+pmstatus:sqlite3:73.4694:Preparing to configure sqlite3 (amd64)
+pmstatus:sqlite3:75.5102:Configuring sqlite3 (amd64)
+pmstatus:sqlite3:77.5510:Installed sqlite3 (amd64)
+pmstatus:libimobiledevice-glue-1.0-0:77.5510:Preparing to configure libimobiledevice-glue-1.0-0 (amd64)
+pmstatus:libimobiledevice-glue-1.0-0:79.5918:Configuring libimobiledevice-glue-1.0-0 (amd64)
+pmstatus:libimobiledevice-glue-1.0-0:81.6327:Installed libimobiledevice-glue-1.0-0 (amd64)
+pmstatus:libusbmuxd-2.0-7:81.6327:Preparing to configure libusbmuxd-2.0-7 (amd64)
+pmstatus:libusbmuxd-2.0-7:83.6735:Configuring libusbmuxd-2.0-7 (amd64)
+pmstatus:libusbmuxd-2.0-7:85.7143:Installed libusbmuxd-2.0-7 (amd64)
+pmstatus:libimobiledevice-1.0-6:85.7143:Preparing to configure libimobiledevice-1.0-6 (amd64)
+pmstatus:libimobiledevice-1.0-6:87.7551:Configuring libimobiledevice-1.0-6 (amd64)
+pmstatus:libimobiledevice-1.0-6:89.7959:Installed libimobiledevice-1.0-6 (amd64)
+pmstatus:libgpod4t64:89.7959:Preparing to configure libgpod4t64 (amd64)
+pmstatus:libgpod4t64:91.8367:Configuring libgpod4t64 (amd64)
+pmstatus:libgpod4t64:93.8776:Installed libgpod4t64 (amd64)
+pmstatus:strawberry:93.8776:Preparing to configure strawberry (amd64)
+pmstatus:strawberry:95.9184:Configuring strawberry (amd64)
+pmstatus:strawberry:97.9592:Installed strawberry (amd64)
+@done entertainment strawberry
+@app 2 hardware scanners
+@step
+@step
+dlstatus:1:0.0000:Retrieving file 1 of 27
+dlstatus:1:0.0000:Retrieving file 1 of 27
+dlstatus:1:0.0000:Retrieving file 1 of 27
+dlstatus:1:0.0000:Retrieving file 1 of 27
+dlstatus:1:0.0000:Retrieving file 1 of 27
+dlstatus:1:0.0281:Retrieving file 1 of 27
+dlstatus:2:7.1612:Retrieving file 2 of 27
+dlstatus:2:7.1612:Retrieving file 2 of 27
+dlstatus:2:7.1753:Retrieving file 2 of 27
+dlstatus:3:8.0349:Retrieving file 3 of 27
+dlstatus:3:8.0349:Retrieving file 3 of 27
+dlstatus:3:8.0381:Retrieving file 3 of 27
+dlstatus:4:8.9140:Retrieving file 4 of 27
+dlstatus:4:8.9140:Retrieving file 4 of 27
+dlstatus:4:8.9280:Retrieving file 4 of 27
+dlstatus:5:9.9712:Retrieving file 5 of 27
+dlstatus:5:9.9712:Retrieving file 5 of 27
+dlstatus:5:10.0114:Retrieving file 5 of 27
+dlstatus:6:17.6805:Retrieving file 6 of 27
+dlstatus:6:17.6805:Retrieving file 6 of 27
+dlstatus:6:17.7610:Retrieving file 6 of 27
+dlstatus:7:20.4975:Retrieving file 7 of 27
+dlstatus:7:20.4975:Retrieving file 7 of 27
+dlstatus:7:20.5132:Retrieving file 7 of 27
+dlstatus:8:22.9720:Retrieving file 8 of 27
+dlstatus:8:23.1810:Retrieving file 8 of 27
+dlstatus:9:24.5660:Retrieving file 9 of 27
+dlstatus:9:24.6465:Retrieving file 9 of 27
+dlstatus:10:25.9607:Retrieving file 10 of 27
+dlstatus:10:26.0679:Retrieving file 10 of 27
+dlstatus:11:26.8086:Retrieving file 11 of 27
+dlstatus:11:26.8891:Retrieving file 11 of 27
+dlstatus:12:27.6681:Retrieving file 12 of 27
+dlstatus:12:27.6681:Retrieving file 12 of 27
+dlstatus:12:27.6891:Retrieving file 12 of 27
+dlstatus:13:32.5622:Retrieving file 13 of 27
+dlstatus:13:32.6602:Retrieving file 13 of 27
+dlstatus:14:33.4758:Retrieving file 14 of 27
+dlstatus:14:33.4758:Retrieving file 14 of 27
+dlstatus:14:33.6367:Retrieving file 14 of 27
+dlstatus:15:34.4912:Retrieving file 15 of 27
+dlstatus:15:34.7776:Retrieving file 15 of 27
+dlstatus:16:35.8578:Retrieving file 16 of 27
+dlstatus:16:35.8578:Retrieving file 16 of 27
+dlstatus:16:35.8718:Retrieving file 16 of 27
+dlstatus:17:38.6403:Retrieving file 17 of 27
+dlstatus:17:38.6403:Retrieving file 17 of 27
+dlstatus:17:38.6403:Retrieving file 17 of 27
+dlstatus:18:40.0528:Retrieving file 18 of 27
+dlstatus:18:40.0528:Retrieving file 18 of 27
+dlstatus:18:40.0528:Retrieving file 18 of 27
+dlstatus:19:44.5269:Retrieving file 19 of 27
+dlstatus:19:44.5550:Retrieving file 19 of 27
+dlstatus:20:46.9424:Retrieving file 20 of 27
+dlstatus:20:46.9424:Retrieving file 20 of 27
+dlstatus:21:57.6847:Retrieving file 21 of 27
+dlstatus:21:57.7020:Retrieving file 21 of 27
+dlstatus:22:59.1876:Retrieving file 22 of 27
+dlstatus:22:59.2220:Retrieving file 22 of 27
+dlstatus:23:60.1998:Retrieving file 23 of 27
+dlstatus:23:60.1998:Retrieving file 23 of 27
+dlstatus:24:69.6345:Retrieving file 24 of 27
+dlstatus:24:69.6485:Retrieving file 24 of 27
+dlstatus:25:83.0450:Retrieving file 25 of 27
+dlstatus:25:83.0590:Retrieving file 25 of 27
+dlstatus:26:96.8081:Retrieving file 26 of 27
+dlstatus:26:96.9682:Retrieving file 26 of 27
+dlstatus:27:98.6180:Retrieving file 27 of 27
+dlstatus:27:98.6250:Retrieving file 27 of 27
+dlstatus:27:100.0000:Retrieving file 27 of 27
+pmstatus:dpkg-exec:0.0000:Running dpkg
+pmstatus:libsane-common:0.0000:Preparing libsane-common (amd64)
+pmstatus:libsane-common:0.9174:Unpacking libsane-common (amd64)
+pmstatus:libsane-common:1.8349:Installing libsane-common (amd64)
+pmstatus:update-inetd:1.8349:Preparing update-inetd (amd64)
+pmstatus:update-inetd:2.7523:Unpacking update-inetd (amd64)
+pmstatus:update-inetd:3.6697:Installing update-inetd (amd64)
+pmstatus:libieee1284-3t64:3.6697:Preparing libieee1284-3t64 (amd64)
+pmstatus:libieee1284-3t64:4.5872:Unpacking libieee1284-3t64 (amd64)
+pmstatus:libieee1284-3t64:5.5046:Installing libieee1284-3t64 (amd64)
+pmstatus:acl:5.5046:Preparing acl (amd64)
+pmstatus:acl:6.4220:Unpacking acl (amd64)
+pmstatus:acl:7.3394:Installing acl (amd64)
+pmstatus:udev:7.3394:Preparing udev (amd64)
+pmstatus:udev:8.2569:Unpacking udev (amd64)
+pmstatus:udev:9.1743:Installing udev (amd64)
+pmstatus:libexif12:9.1743:Preparing libexif12 (amd64)
+pmstatus:libexif12:10.0917:Unpacking libexif12 (amd64)
+pmstatus:libexif12:11.0092:Installing libexif12 (amd64)
+pmstatus:libgav1-1:11.0092:Preparing libgav1-1 (amd64)
+pmstatus:libgav1-1:11.9266:Unpacking libgav1-1 (amd64)
+pmstatus:libgav1-1:12.8440:Installing libgav1-1 (amd64)
+pmstatus:libyuv0:12.8440:Preparing libyuv0 (amd64)
+pmstatus:libyuv0:13.7615:Unpacking libyuv0 (amd64)
+pmstatus:libyuv0:14.6789:Installing libyuv0 (amd64)
+pmstatus:libavif16:14.6789:Preparing libavif16 (amd64)
+pmstatus:libavif16:15.5963:Unpacking libavif16 (amd64)
+pmstatus:libavif16:16.5138:Installing libavif16 (amd64)
+pmstatus:libheif-plugin-libde265:16.5138:Preparing libheif-plugin-libde265 (amd64)
+pmstatus:libheif-plugin-libde265:17.4312:Unpacking libheif-plugin-libde265 (amd64)
+pmstatus:libheif-plugin-libde265:18.3486:Installing libheif-plugin-libde265 (amd64)
+pmstatus:libheif-plugin-dav1d:18.3486:Preparing libheif-plugin-dav1d (amd64)
+pmstatus:libheif-plugin-dav1d:19.2661:Unpacking libheif-plugin-dav1d (amd64)
+pmstatus:libheif-plugin-dav1d:20.1835:Installing libheif-plugin-dav1d (amd64)
+pmstatus:libheif1:20.1835:Preparing libheif1 (amd64)
+pmstatus:libheif1:21.1009:Unpacking libheif1 (amd64)
+pmstatus:libheif1:22.0183:Installing libheif1 (amd64)
+pmstatus:libimagequant0:22.0183:Preparing libimagequant0 (amd64)
+pmstatus:libimagequant0:22.9358:Unpacking libimagequant0 (amd64)
+pmstatus:libimagequant0:23.8532:Installing libimagequant0 (amd64)
+pmstatus:libxpm4:23.8532:Preparing libxpm4 (amd64)
+pmstatus:libxpm4:24.7706:Unpacking libxpm4 (amd64)
+pmstatus:libxpm4:25.6881:Installing libxpm4 (amd64)
+pmstatus:libgd3:25.6881:Preparing libgd3 (amd64)
+pmstatus:libgd3:26.6055:Unpacking libgd3 (amd64)
+pmstatus:libgd3:27.5229:Installing libgd3 (amd64)
+pmstatus:libltdl7:27.5229:Preparing libltdl7 (amd64)
+pmstatus:libltdl7:28.4404:Unpacking libltdl7 (amd64)
+pmstatus:libltdl7:29.3578:Installing libltdl7 (amd64)
+pmstatus:libgphoto2-port12t64:29.3578:Preparing libgphoto2-port12t64 (amd64)
+pmstatus:libgphoto2-port12t64:30.2752:Unpacking libgphoto2-port12t64 (amd64)
+pmstatus:libgphoto2-port12t64:31.1927:Installing libgphoto2-port12t64 (amd64)
+pmstatus:libgphoto2-6t64:31.1927:Preparing libgphoto2-6t64 (amd64)
+pmstatus:libgphoto2-6t64:32.1101:Unpacking libgphoto2-6t64 (amd64)
+pmstatus:libgphoto2-6t64:33.0275:Installing libgphoto2-6t64 (amd64)
+pmstatus:libgpgmepp6t64:33.0275:Preparing libgpgmepp6t64 (amd64)
+pmstatus:libgpgmepp6t64:33.9450:Unpacking libgpgmepp6t64 (amd64)
+pmstatus:libgpgmepp6t64:34.8624:Installing libgpgmepp6t64 (amd64)
+pmstatus:libpoppler147:34.8624:Preparing libpoppler147 (amd64)
+pmstatus:libpoppler147:35.7798:Unpacking libpoppler147 (amd64)
+pmstatus:libpoppler147:36.6972:Installing libpoppler147 (amd64)
+pmstatus:libpoppler-glib8t64:36.6972:Preparing libpoppler-glib8t64 (amd64)
+pmstatus:libpoppler-glib8t64:37.6147:Unpacking libpoppler-glib8t64 (amd64)
+pmstatus:libpoppler-glib8t64:38.5321:Installing libpoppler-glib8t64 (amd64)
+pmstatus:libwrap0:38.5321:Preparing libwrap0 (amd64)
+pmstatus:libwrap0:39.4495:Unpacking libwrap0 (amd64)
+pmstatus:libwrap0:40.3670:Installing libwrap0 (amd64)
+pmstatus:libsnmp-base:40.3670:Preparing libsnmp-base (amd64)
+pmstatus:libsnmp-base:41.2844:Unpacking libsnmp-base (amd64)
+pmstatus:libsnmp-base:42.2018:Installing libsnmp-base (amd64)
+pmstatus:libsnmp40t64:42.2018:Preparing libsnmp40t64 (amd64)
+pmstatus:libsnmp40t64:43.1193:Unpacking libsnmp40t64 (amd64)
+pmstatus:libsnmp40t64:44.0367:Installing libsnmp40t64 (amd64)
+pmstatus:libsane1:44.0367:Preparing libsane1 (amd64)
+pmstatus:libsane1:44.9541:Unpacking libsane1 (amd64)
+pmstatus:libsane1:45.8716:Installing libsane1 (amd64)
+pmstatus:sane-utils:45.8716:Preparing sane-utils (amd64)
+pmstatus:sane-utils:46.7890:Unpacking sane-utils (amd64)
+pmstatus:sane-utils:47.7064:Installing sane-utils (amd64)
+pmstatus:sane-airscan:47.7064:Preparing sane-airscan (amd64)
+pmstatus:sane-airscan:48.6239:Unpacking sane-airscan (amd64)
+pmstatus:sane-airscan:49.5413:Installing sane-airscan (amd64)
+pmstatus:dpkg-exec:49.5413:Running dpkg
+pmstatus:libgpgmepp6t64:49.5413:Preparing to configure libgpgmepp6t64 (amd64)
+pmstatus:libgpgmepp6t64:50.4587:Configuring libgpgmepp6t64 (amd64)
+pmstatus:libgpgmepp6t64:51.3761:Installed libgpgmepp6t64 (amd64)
+pmstatus:libieee1284-3t64:51.3761:Preparing to configure libieee1284-3t64 (amd64)
+pmstatus:libieee1284-3t64:52.2936:Configuring libieee1284-3t64 (amd64)
+pmstatus:libieee1284-3t64:53.2110:Installed libieee1284-3t64 (amd64)
+pmstatus:libxpm4:53.2110:Preparing to configure libxpm4 (amd64)
+pmstatus:libxpm4:54.1284:Configuring libxpm4 (amd64)
+pmstatus:libxpm4:55.0459:Installed libxpm4 (amd64)
+pmstatus:libpoppler147:55.0459:Preparing to configure libpoppler147 (amd64)
+pmstatus:libpoppler147:55.9633:Configuring libpoppler147 (amd64)
+pmstatus:libpoppler147:56.8807:Installed libpoppler147 (amd64)
+pmstatus:sane-airscan:56.8807:Preparing to configure sane-airscan (amd64)
+pmstatus:sane-airscan:57.7982:Configuring sane-airscan (amd64)
+pmstatus:sane-airscan:58.7156:Installed sane-airscan (amd64)
+pmstatus:libsnmp-base:58.7156:Preparing to configure libsnmp-base (amd64)
+pmstatus:libsnmp-base:59.6330:Configuring libsnmp-base (amd64)
+pmstatus:libsnmp-base:60.5505:Installed libsnmp-base (amd64)
+pmstatus:update-inetd:60.5505:Preparing to configure update-inetd (amd64)
+pmstatus:update-inetd:61.4679:Configuring update-inetd (amd64)
+pmstatus:update-inetd:62.3853:Installed update-inetd (amd64)
+pmstatus:acl:62.3853:Preparing to configure acl (amd64)
+pmstatus:acl:63.3027:Configuring acl (amd64)
+pmstatus:acl:64.2202:Installed acl (amd64)
+pmstatus:libpoppler-glib8t64:64.2202:Preparing to configure libpoppler-glib8t64 (amd64)
+pmstatus:libpoppler-glib8t64:65.1376:Configuring libpoppler-glib8t64 (amd64)
+pmstatus:libpoppler-glib8t64:66.0550:Installed libpoppler-glib8t64 (amd64)
+pmstatus:libwrap0:66.0550:Preparing to configure libwrap0 (amd64)
+pmstatus:libwrap0:66.9725:Configuring libwrap0 (amd64)
+pmstatus:libwrap0:67.8899:Installed libwrap0 (amd64)
+pmstatus:libexif12:67.8899:Preparing to configure libexif12 (amd64)
+pmstatus:libexif12:68.8073:Configuring libexif12 (amd64)
+pmstatus:libexif12:69.7248:Installed libexif12 (amd64)
+pmstatus:libimagequant0:69.7248:Preparing to configure libimagequant0 (amd64)
+pmstatus:libimagequant0:70.6422:Configuring libimagequant0 (amd64)
+pmstatus:libimagequant0:71.5596:Installed libimagequant0 (amd64)
+pmstatus:udev:71.5596:Preparing to configure udev (amd64)
+pmstatus:udev:72.4771:Configuring udev (amd64)
+pmstatus:udev:73.3945:Installed udev (amd64)
+pmstatus:libgav1-1:73.3945:Preparing to configure libgav1-1 (amd64)
+pmstatus:libgav1-1:74.3119:Configuring libgav1-1 (amd64)
+pmstatus:libgav1-1:75.2294:Installed libgav1-1 (amd64)
+pmstatus:libltdl7:75.2294:Preparing to configure libltdl7 (amd64)
+pmstatus:libltdl7:76.1468:Configuring libltdl7 (amd64)
+pmstatus:libltdl7:77.0642:Installed libltdl7 (amd64)
+pmstatus:libgphoto2-port12t64:77.0642:Preparing to configure libgphoto2-port12t64 (amd64)
+pmstatus:libgphoto2-port12t64:77.9817:Configuring libgphoto2-port12t64 (amd64)
+pmstatus:libgphoto2-port12t64:78.8991:Installed libgphoto2-port12t64 (amd64)
+pmstatus:libsane-common:78.8991:Preparing to configure libsane-common (amd64)
+pmstatus:libsane-common:79.8165:Configuring libsane-common (amd64)
+pmstatus:libsane-common:80.7339:Installed libsane-common (amd64)
+pmstatus:libyuv0:80.7339:Preparing to configure libyuv0 (amd64)
+pmstatus:libyuv0:81.6514:Configuring libyuv0 (amd64)
+pmstatus:libyuv0:82.5688:Installed libyuv0 (amd64)
+pmstatus:libavif16:82.5688:Preparing to configure libavif16 (amd64)
+pmstatus:libavif16:83.4862:Configuring libavif16 (amd64)
+pmstatus:libavif16:84.4037:Installed libavif16 (amd64)
+pmstatus:libsnmp40t64:84.4037:Preparing to configure libsnmp40t64 (amd64)
+pmstatus:libsnmp40t64:85.3211:Configuring libsnmp40t64 (amd64)
+pmstatus:libsnmp40t64:86.2385:Installed libsnmp40t64 (amd64)
+pmstatus:libheif-plugin-dav1d:86.2385:Preparing to configure libheif-plugin-dav1d (amd64)
+pmstatus:libheif-plugin-dav1d:87.1560:Configuring libheif-plugin-dav1d (amd64)
+pmstatus:libheif-plugin-dav1d:88.0734:Installed libheif-plugin-dav1d (amd64)
+pmstatus:libheif-plugin-libde265:88.0734:Preparing to configure libheif-plugin-libde265 (amd64)
+pmstatus:libheif-plugin-libde265:88.9908:Configuring libheif-plugin-libde265 (amd64)
+pmstatus:libheif-plugin-libde265:89.9083:Installed libheif-plugin-libde265 (amd64)
+pmstatus:libheif1:89.9083:Preparing to configure libheif1 (amd64)
+pmstatus:libheif1:90.8257:Configuring libheif1 (amd64)
+pmstatus:libheif1:91.7431:Installed libheif1 (amd64)
+pmstatus:libgd3:91.7431:Preparing to configure libgd3 (amd64)
+pmstatus:libgd3:92.6606:Configuring libgd3 (amd64)
+pmstatus:libgd3:93.5780:Installed libgd3 (amd64)
+pmstatus:libgphoto2-6t64:93.5780:Preparing to configure libgphoto2-6t64 (amd64)
+pmstatus:libgphoto2-6t64:94.4954:Configuring libgphoto2-6t64 (amd64)
+pmstatus:libgphoto2-6t64:95.4128:Installed libgphoto2-6t64 (amd64)
+pmstatus:libsane1:95.4128:Preparing to configure libsane1 (amd64)
+pmstatus:libsane1:96.3303:Configuring libsane1 (amd64)
+pmstatus:libsane1:97.2477:Installed libsane1 (amd64)
+pmstatus:sane-utils:97.2477:Preparing to configure sane-utils (amd64)
+pmstatus:sane-utils:98.1651:Configuring sane-utils (amd64)
+pmstatus:sane-utils:99.0826:Installed sane-utils (amd64)
+@done hardware scanners
