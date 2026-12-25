@@ -83,6 +83,11 @@ installer setup, boot fixes, the NVIDIA setup and the update channels.
   nothing else is removed with it), and it leaves the default extension list. Checked with faked commands and on a fresh
   install in the build's virtual machine, not yet on an upgraded real machine. Claude Desktop on Linux can also block
   suspend while a chat is linked to the computer; that is the app's own bug, not Tind's.
+- **uBlock Origin from Mozilla** (25 Dec): Firefox installs uBlock Origin from addons.mozilla.org on its first start,
+  like Bitwarden, because Debian's version has a security hole without a fix. Until Firefox has been online once, a new
+  install has no ad blocker. Machines installed earlier lose Debian's copy at the next boot after the update
+  (`tind-drop-debian-ublock`); your own filters stay. Tried with Tind's Firefox version and a stand-in for Mozilla's site,
+  not yet on an upgraded real machine. If ads show up after the update, restart Firefox.
 - **32-bit and ARM machines**: not supported.
 
 When a friend with one of these setups reports that it works, the line moves up to "tested".

@@ -106,14 +106,13 @@ sec firefox policies
 for f in /etc/firefox/policies/policies.json /usr/lib/firefox-esr/distribution/policies.json; do echo "$f: $(test -e "$f" && echo present || echo MISSING)"; done
 jq -e . /etc/firefox/policies/policies.json >/dev/null && echo "firefox policies.json: valid JSON"
 ls -l /usr/lib/firefox-esr/distribution 2>&1 | head -5
-sec ublock origin; dpkg -L webext-ublock-origin-firefox | grep -E 'xpi|\.json|extensions/' | head -8
-find /usr/share/mozilla/extensions /usr/lib/firefox-esr -iname '*ublock*' 2>/dev/null | head
 sec "firefox startup (headless, 40s)"
 tmp=$(mktemp -d); chown tind "$tmp"
 asuser timeout -k 10 40 firefox-esr --headless --profile "$tmp" about:policies >/dev/null 2>&1
-grep -E 'uBlock|ublock' "$tmp/extensions.json" 2>/dev/null | head -3 | cut -c1-200 || true
 echo "extensions.json present: $(test -e "$tmp/extensions.json" && echo yes || echo no)"
-if [ -e "$tmp/extensions.json" ]; then jq -r '.addons[]|"\(.id) active=\(.active) location=\(.location)"' "$tmp/extensions.json" 2>&1 | head; fi
+if [ -e "$tmp/extensions.json" ]; then jq -r '.addons[]|"\(.id) active=\(.active) location=\(.location) version=\(.version)"' "$tmp/extensions.json" 2>&1 | head -40; fi
+# uBlock Origin comes from Mozilla on Firefox's first start (25 Dec 2026). INFO only: it needs the internet and addons.mozilla.org
+echo "INFO ublock-from-mozilla: $(jq -r '[.addons[]|select(.id=="uBlock0@raymondhill.net")|"\(.version) active=\(.active) location=\(.location)"]|if length==0 then "not there" else join(", ") end' "$tmp/extensions.json" 2>&1 | tail -1)"
 grep -E 'browser.search|isUserDisabled' "$tmp/prefs.js" 2>/dev/null | head -5
 echo "policy keys:"; jq -r '.policies|keys|join(", ")' /etc/firefox/policies/policies.json
 grep -E 'datareporting|toolkit.telemetry|autoDisableScopes|browser.search.region' "$tmp/prefs.js" 2>/dev/null | cut -c1-160 | head -8
@@ -294,6 +293,14 @@ echo "$wp" | sed 's/^/wired-profiles: /'
 cf="$(dpkg-query -W -f='${db:Status-Abbrev}' gnome-shell-extension-caffeine 2>/dev/null || true)"
 echo "caffeine: package ${cf:-not known}, unit $(systemctl is-enabled tind-drop-caffeine.service 2>&1), stamp $(test -e /var/lib/tind/caffeine-removed && echo yes || echo no)"
 case "$cf" in ii*) daily no-caffeine "FAIL (gnome-shell-extension-caffeine is installed)" ;; *) daily no-caffeine ok ;; esac
+# Debian's uBlock Origin 1.67.0 has a public security hole: Firefox gets it from Mozilla by policy (tind-apps 0.1.2)
+ub="$(dpkg-query -W -f='${db:Status-Abbrev}' webext-ublock-origin-firefox 2>/dev/null || true)"
+echo "debian-ublock: package ${ub:-not known}, unit $(systemctl is-enabled tind-drop-debian-ublock.service 2>&1), stamp $(test -e /var/lib/tind/debian-ublock-removed && echo yes || echo no)"
+if ! jq -e '.policies.ExtensionSettings["uBlock0@raymondhill.net"].install_url' /etc/firefox/policies/policies.json >/dev/null 2>&1; then
+    daily ublock-from-mozilla "FAIL (not in Firefox's policy)"
+else
+    case "$ub" in ii*) daily ublock-from-mozilla "FAIL (webext-ublock-origin-firefox is installed)" ;; *) daily ublock-from-mozilla ok ;; esac
+fi
 # the sleep guard (tind-desktop 0.1.24, 12 Dec 2026): a user service in every graphical session, the power button
 # bound to tind-suspend, and tind-suspend --check reading the real gnome-session and logind
 sgg="$(systemctl --global is-enabled tind-sleep-guard.service 2>&1)"; sgu="$(asuser systemctl --user is-active tind-sleep-guard.service 2>&1)"

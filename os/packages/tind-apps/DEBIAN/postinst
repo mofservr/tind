@@ -1,0 +1,7 @@
+#!/bin/sh
+set -e
+# Debian's uBlock Origin is no longer used (0.1.2): removed once at the next boot, see /usr/lib/tind/drop-debian-ublock
+if [ "$1" = "configure" ] && { [ -z "${2:-}" ] || dpkg --compare-versions "$2" lt 0.1.2; }; then
+    systemctl enable tind-drop-debian-ublock.service >/dev/null 2>&1 || true
+fi
+exit 0

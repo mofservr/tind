@@ -12,7 +12,7 @@ Status after CI runs on GitHub Actions (Debian 13 container build, then a UEFI b
 - Flathub remote is present.
 - dconf defaults apply: prefer-dark, pink accent, dark wallpaper, extensions enabled, dock on the left.
 - Tind Ice extension is ACTIVE and Dash to Dock is enabled (UUID confirmed).
-- Firefox policy files are present at both paths and are valid JSON. uBlock Origin loads and is active in Firefox ESR (`app-system-share`).
+- Firefox policy files are present at both paths and are valid JSON. uBlock Origin comes from addons.mozilla.org by policy (`INFO ublock-from-mozilla` in the self-test: active, `app-profile`), and Debian's package is not installed.
 - Thunderbird policy file is valid JSON.
 - `tind-enroll` help, `init`, `status` and `remove` work; `apply` refuses cleanly on an empty enrolment block.
 - Calamares `branding: tind` is set and the branding files are installed.

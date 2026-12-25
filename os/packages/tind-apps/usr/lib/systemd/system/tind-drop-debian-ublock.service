@@ -1,0 +1,13 @@
+[Unit]
+Description=Tind: remove Debian's uBlock Origin (once, machines installed before 25 Dec 2026)
+Documentation=file:///usr/lib/tind/drop-debian-ublock
+ConditionPathExists=!/var/lib/tind/debian-ublock-removed
+After=tind-debian-components.service tind-drop-caffeine.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/tind/drop-debian-ublock
+TimeoutStartSec=420
+
+[Install]
+WantedBy=multi-user.target

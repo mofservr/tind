@@ -14,8 +14,6 @@ if command -v lb >/dev/null; then
         lb config --help 2>&1 | grep -q -- "$o" && echo "ok       $o" || echo "UNKNOWN  $o"
     done
 fi
-echo; echo "== uBlock Origin package: where does it install?"
-dpkg -L webext-ublock-origin-firefox 2>/dev/null | head -20 || apt-cache show webext-ublock-origin-firefox | head -5
 echo; echo "== Firefox ESR: policy locations it will read (after install)"
 ls -ld /etc/firefox/policies /usr/lib/firefox-esr/distribution 2>&1
 echo "(open about:policies in Firefox ESR: Active should list Tind's policies)"

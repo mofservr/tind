@@ -4,7 +4,7 @@
 |---|---|---|---|
 | LibreOffice | opt-in (Productivity and cloud, ticked by default) | Debian | to verify |
 | Firefox ESR, Thunderbird | pre-installed | Debian | ready, restricted by `tind-mozilla-config` |
-| uBlock Origin | pre-installed | Debian package `webext-ublock-origin-firefox` (1.67.0 in trixie) | auto-enable behaviour to verify |
+| uBlock Origin | installed by Firefox on its first start | addons.mozilla.org, through the policy in `tind-mozilla-config`; updates itself from there. Not Debian's package: its 1.67.0 has a public security hole without a fix (GHSA-cmqw-9r2w-6wv2) | see `KNOWN-UNTESTED.md` |
 | WireGuard | pre-installed | Debian | ready, tooling in `tind-wireguard` |
 | Proton VPN | opt-in (Security box, Tind Apps) | Proton's apt repository; `setup-security` fetches Proton's release package and checks its SHA-256 against Proton's install page (pinned in the script) | installs in CI (`proton-vpn-gnome-desktop`) |
 | Nextcloud client | opt-in (Productivity and cloud) | Debian `nextcloud-desktop`, global config pre-fills `https://lagrr.servr.no` | ready, `overrideServerUrl` to verify |
