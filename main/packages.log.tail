@@ -1,3 +1,11 @@
+runtime/org.freedesktop.Platform.VulkanLayer.vkBasalt/x86_64/23.08
+runtime/org.freedesktop.Platform.VulkanLayer.vkBasalt/x86_64/24.08
+runtime/org.freedesktop.Platform.VulkanLayer.vkBasalt/x86_64/25.08
+runtime/org.freedesktop.Platform.VulkanLayer.vkBasalt/x86_64/26.08
+== flatpak runtimes of game apps
+-- com.valvesoftware.Steam:    Runtime: org.freedesktop.Platform/x86_64/26.08 
+-- net.lutris.Lutris:    Runtime: org.gnome.Platform/x86_64/51 
+== Flatpak refs used by the app-box scripts exist on Flathub
 ok       com.discordapp.Discord
 ok       net.davidotek.pupgui2
 ok       com.spotify.Client
@@ -214,13 +222,6 @@ not available (VM tests will be slow)
 == live-build
 not installed
 
-== uBlock Origin package: where does it install?
-Package: webext-ublock-origin-firefox
-Source: ublock-origin
-Version: 1.67.0+dfsg-1~deb13u1
-Installed-Size: 14290
-Maintainer: Debian Mozilla Extension Maintainers <pkg-mozext-maintainers@lists.alioth.debian.org>
-
 == Firefox ESR: policy locations it will read (after install)
 ls: cannot access '/etc/firefox/policies': No such file or directory
 ls: cannot access '/usr/lib/firefox-esr/distribution': No such file or directory
@@ -326,7 +327,6 @@ ok       ufw
 ok       unattended-upgrades
 ok       usbutils
 ok       vulkan-tools
-ok       webext-ublock-origin-firefox
 ok       wireguard-tools
 ok       xserver-xorg-video-fbdev
 ok       zenity

@@ -1,9 +1,9 @@
 == Tind: entertainment setup
-Hit:1 https://packages.microsoft.com/repos/code stable InRelease
-Hit:2 http://deb.debian.org/debian trixie-backports InRelease
-Hit:3 http://deb.debian.org/debian trixie InRelease
-Hit:4 http://deb.debian.org/debian trixie-updates InRelease
-Hit:5 http://deb.debian.org/debian-security trixie-security InRelease
+Hit:1 http://deb.debian.org/debian trixie-backports InRelease
+Hit:2 http://deb.debian.org/debian trixie InRelease
+Hit:3 http://deb.debian.org/debian trixie-updates InRelease
+Hit:4 http://deb.debian.org/debian-security trixie-security InRelease
+Hit:5 https://packages.microsoft.com/repos/code stable InRelease
 Hit:6 https://downloads.claude.ai/claude-desktop/apt/stable stable InRelease
 Reading package lists...
 Reading package lists...
@@ -83,7 +83,7 @@ Get:35 http://deb.debian.org/debian trixie/main amd64 vlc-plugin-base amd64 3.0.
 Get:36 http://deb.debian.org/debian trixie/main amd64 vlc-plugin-qt amd64 3.0.24-0+deb13u1 [1206 kB]
 Get:37 http://deb.debian.org/debian trixie/main amd64 vlc-plugin-video-output amd64 3.0.24-0+deb13u1 [235 kB]
 Get:38 http://deb.debian.org/debian trixie/main amd64 vlc amd64 3.0.24-0+deb13u1 [115 kB]
-Fetched 16.4 MB in 0s (96.4 MB/s)
+Fetched 16.4 MB in 0s (57.8 MB/s)
 Selecting previously unselected package libaribb24-0t64:amd64.
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 43461 files and directories currently installed.)
 Preparing to unpack .../00-libaribb24-0t64_1.0.3-2.1+b2_amd64.deb ...
