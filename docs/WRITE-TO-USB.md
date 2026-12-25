@@ -22,7 +22,7 @@ The ISO file is over 2 GB. If the checksum differs, download again.
 ## 4. Boot it
 
 - Open the boot menu at power-on (often F12, F10, Esc or F8) and pick the USB stick.
-- UEFI and old BIOS machines both work. Secure Boot can stay on: the live ISO and the installed system were tested with it on.
+- UEFI and old BIOS machines both work. Turn Secure Boot off in the computer's firmware settings before you install Tind. You can turn it on again afterwards: the installed system starts with it on.
 - NVIDIA graphics with Secure Boot on: after install, run `tind-gpu secureboot` once to enrol the driver signing key (a reboot and a short blue MOK screen follow). Until then the NVIDIA module cannot load under Secure Boot and the open-source driver should take over (not yet tried on real hardware).
 - Something wrong? Run `tind-report` in a terminal and attach the file it writes.
 
