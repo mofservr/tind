@@ -46,8 +46,8 @@ by-id	 event0  event2  event4  event6  mouse0  mouse2
 by-path  event1  event3  event5  mice	 mouse1
 
 ##### session
-1 1000 tind seat0 1538 user    tty2 no -
-2 1000 tind -     1547 manager -    no -
+1 1000 tind seat0 1521 user    tty2 no -
+2 1000 tind -     1530 manager -    no -
 Name=tind Seat=seat0 Type=wayland Active=yes State=active 
 Name=tind Seat= Type=unspecified Active=yes State=active 
 
@@ -60,7 +60,7 @@ ufw: active
 gdm: active
 
 ##### resolv.conf
-lrwxrwxrwx 1 root root 39 Dec 25 00:05 /etc/resolv.conf -> ../run/systemd/resolve/stub-resolv.conf
+lrwxrwxrwx 1 root root 39 Dec 25 01:34 /etc/resolv.conf -> ../run/systemd/resolve/stub-resolv.conf
 
 ##### ufw
 Status: active
@@ -100,8 +100,8 @@ System: ['proton.vpn.app.gtk.desktop', 'org.gnome.Extensions.desktop', 'tind-opt
 Utilities: ['org.gnome.Calculator.desktop', 'org.gnome.TextEditor.desktop', 'org.gnome.SystemMonitor.desktop', 'org.gnome.DiskUtility.desktop', 'org.gnome.Loupe.desktop', 'org.gnome.Papers.desktop', 'org.gnome.FileRoller.desktop']
 live-only override files (should exist only in the live session):
 total 1
--rw-r--r-- 1 root root  13 Dec 24 23:31 mimeinfo.cache
--rw-r--r-- 1 root root 128 Dec 24 23:31 tind-optins.desktop
+-rw-r--r-- 1 root root  13 Dec 25 00:57 mimeinfo.cache
+-rw-r--r-- 1 root root 128 Dec 25 00:57 tind-optins.desktop
 showtime: dpkg-query: no packages found matching showtime
 
 ##### wallpapers

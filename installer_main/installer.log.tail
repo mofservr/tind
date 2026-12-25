@@ -96,7 +96,7 @@ Secure Boot: ON (OVMF secboot code, Microsoft keys)
 90 {'shot': '50-install-16'}
 91 {'wait': 60}
 92 {'shot': '50-install-17'}
-disk used after install: 8159870976 bytes
+disk used after install: 8068272128 bytes
 == phase 2: boot the installed disk
 0 {'wait': 150}
 1 {'shot': '600-installed-00'}
@@ -109,8 +109,8 @@ disk used after install: 8159870976 bytes
 8 {'wait': 90}
 9 {'shot': '604-installed-04'}
 10 {'wait': 90}
-disk size: 8.52 GiB
-    disk size: 8.52 GiB
+disk size: 8.58 GiB
+    disk size: 8.58 GiB
 == daily-machine checks of the installed system (roadmap d1; the installer test fails if one is not ok)
 DAILY failed-units ok
 DAILY silent-updates-configured ok
@@ -127,10 +127,10 @@ DAILY sleep-guard ok
 DAILY gpu-driver ok
 DAILY info autostart-update-entries: none
 == phase 3: boot again with the network card renamed (an extra PCIe root port in front of it)
-RENAME-SETUP saved 08b09a35-b5c4-3208-8dff-e0a397edc0b7 on enp1s0: interface-name=enp1s0 mac=
+RENAME-SETUP saved 2aba57ee-f03e-36f1-b845-c2a855364e85 on enp1s0: interface-name=enp1s0 mac=
 DAILY uplink-dns ok
 wired-profiles: ok: every saved wired profile matches a card here (wired cards: enp2s0)
-wired-profiles: moved earlier: 2026-12-25 00:39 'Wired connection 1' moved from enp1s0 to enp2s0 (now tied to the card's MAC address)
+wired-profiles: moved earlier: 2026-12-25 02:09 'Wired connection 1' moved from enp1s0 to enp2s0 (now tied to the card's MAC address)
 DAILY wired-profiles ok
-saved profile 08b09a35-b5c4-3208-8dff-e0a397edc0b7 was on enp1s0, active now on: enp2s0
+saved profile 2aba57ee-f03e-36f1-b845-c2a855364e85 was on enp1s0, active now on: enp2s0
 RENAME-TEST ok enp1s0 -> enp2s0, saved settings moved and active

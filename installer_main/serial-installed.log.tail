@@ -18,8 +18,8 @@ grep: /usr/share/applications/calamares-install-debian.desktop: No such file or 
 ai.optin	     developer.optin	  gaming.optin	      security.optin
 communication.optin  entertainment.optin  hardware.optin
 creative.optin	     feeds.optin	  productivity.optin
--rwxr-xr-x 1 root root 6193 Dec 24 23:31 /usr/bin/tind-optins
--rwxr-xr-x 1 root root 3381 Dec 24 23:31 /usr/lib/tind/optin-install
+-rwxr-xr-x 1 root root 6193 Dec 25 00:57 /usr/bin/tind-optins
+-rwxr-xr-x 1 root root 3381 Dec 25 00:57 /usr/lib/tind/optin-install
 -- tind-optins --list (what Tind Apps shows as installed):
 
 ai               [missing]  AI assistant (0/1 installed)
@@ -79,7 +79,7 @@ overrideServerUrl=https://lagrr.servr.no
 tind
 bgrt ceratopsian debian-theme details emerald fade-in futureprototype glow homeworld joy lines moonlight script softwaves solar spacefun spinfinity spinner text tind tribar 
 default.plymouth: /usr/share/plymouth/themes/default.plymouth
-cmdline: BOOT_IMAGE=/boot/vmlinuz-6.12.122+deb13-amd64 root=UUID=6790b68c-adb8-4f98-bd83-083d73135106 ro quiet splash resume=UUID=2614e6dc-ce48-41e5-bc33-cfc998b3e97a
+cmdline: BOOT_IMAGE=/boot/vmlinuz-6.12.122+deb13-amd64 root=UUID=5c821ba7-4206-4d16-ac33-636be91ff108 ro quiet splash resume=UUID=0728ed35-824e-4ba8-8dd6-e94b8af31bd9
 
 ##### grub defaults
 90-tind.cfg
@@ -137,7 +137,7 @@ The following NEW packages will be installed:
 Need to get 3,812 kB of archives.
 After this operation, 6,112 kB of additional disk space will be used.
 Get:1 http://deb.debian.org/debian trixie/main amd64 hunspell-no all 1:25.2.3-1 [3,812 kB]
-Fetched 3,812 kB in 0s (64.3 MB/s)
+Fetched 3,812 kB in 0s (43.7 MB/s)
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading
 Removing myspell-nb (2.2-4) ...
 Removing myspell-nn (2.2-4) ...
@@ -211,7 +211,7 @@ NTPSynchronized=yes
 enabled
 static
 inactive
--rw-r--r-- 1 root root 0 Dec 25 00:29 /var/lib/tind/apt-refreshed
+-rw-r--r-- 1 root root 0 Dec 25 01:58 /var/lib/tind/apt-refreshed
 52
 APT::Periodic::Update-Package-Lists "1";
 APT::Periodic::Unattended-Upgrade "1";
@@ -233,12 +233,12 @@ lsm: lockdown,capability,landlock,yama,apparmor,tomoyo,bpf,ipe,ima,evm
 Y
 ● apparmor.service - Load AppArmor profiles
      Loaded: loaded (/usr/lib/systemd/system/apparmor.service; enabled; preset: enabled)
-     Active: active (exited) since Fri 2026-12-25 00:29:20 CET; 3min 1s ago
- Invocation: 38cc7016ac5945b39ef772cfbf9f804d
+     Active: active (exited) since Fri 2026-12-25 01:58:49 CET; 2min 44s ago
+ Invocation: 483f4c48a8124908b411c06c9215b0fc
        Docs: man:apparmor(7)
              https://gitlab.com/apparmor/apparmor/wikis/home/
-    Process: 551 ExecStart=/lib/apparmor/apparmor.systemd reload (code=exited, status=0/SUCCESS)
    Main PID: 551 (code=exited, status=0/SUCCESS)
+   Mem peak: 52.5M
 apparmor module is loaded.
 142 profiles are loaded.
 20 profiles are in enforce mode.
@@ -255,11 +255,11 @@ tcp 127.0.0.1:631
 tcp 127.0.0.53%lo:53
 tcp 127.0.0.54:53
 tcp [::1]:631
-udp 0.0.0.0:48265
 udp 0.0.0.0:5353
+udp 0.0.0.0:59517
 udp 127.0.0.53%lo:53
 udp 127.0.0.54:53
-udp [::]:40221
+udp [::]:34402
 udp [::]:5353
 
 ##### hardware basics
@@ -274,10 +274,10 @@ firmware-brcm80211 20250410-2 ii
 firmware-mediatek 20250410-2 ii 
 fwupd 2.0.20-1~deb13u1 ii 
 intel-microcode 3.20260925.1~deb13u1 ii 
-microcode	: 0xffffffff
+microcode	: 0x1000434
 Report written to: /tmp/tind-report-test.txt
 Attach that file when you ask for help.
-702 /tmp/tind-report-test.txt
+708 /tmp/tind-report-test.txt
 18
 tind.sources
 proton in the base image (expected: none, it is the Security box): 
@@ -334,30 +334,30 @@ Name=Tind Apps | tind-optins | tind-optins.desktop
 installed packages: 1566
 
 ##### journal errors (this boot)
-Dec 25 00:29:21 tindtest gdm-autologin][1122]: gkr-pam: couldn't unlock the login keyring.
+Dec 25 01:58:50 tindtest gdm-autologin][1121]: gkr-pam: couldn't unlock the login keyring.
 
 ##### gnome-shell journal
-Dec 25 00:29:22 tindtest gnome-shell[1376]: Running GNOME Shell (using mutter 48.7) as a Wayland display server
-Dec 25 00:29:22 tindtest gnome-shell[1376]: Enabling experimental feature 'scale-monitor-framebuffer'
-Dec 25 00:29:22 tindtest gnome-shell[1376]: Enabling experimental feature 'xwayland-native-scaling'
-Dec 25 00:29:22 tindtest gnome-shell[1376]: pci id for fd 12: 1234:1111, driver (null)
-Dec 25 00:29:22 tindtest gnome-shell[1376]: pci id for fd 13: 1234:1111, driver (null)
-Dec 25 00:29:22 tindtest gnome-shell[1376]: kmsro: driver missing
-Dec 25 00:29:22 tindtest gnome-shell[1376]: Thread 'KMS thread' will be using high priority scheduling
-Dec 25 00:29:22 tindtest gnome-shell[1376]: Added device '/dev/dri/card0' (bochs-drm) using atomic mode setting.
-Dec 25 00:29:22 tindtest gnome-shell[1376]: Failed to initialize accelerated iGPU/dGPU framebuffer sharing: Not hardware accelerated
-Dec 25 00:29:22 tindtest gnome-shell[1376]: Created gbm renderer for '/dev/dri/card0'
-Dec 25 00:29:22 tindtest gnome-shell[1376]: Boot VGA GPU /dev/dri/card0 selected as primary
-Dec 25 00:29:23 tindtest gnome-shell[1376]: Using public X11 display :0, (using :1 for managed services)
-Dec 25 00:29:23 tindtest gnome-shell[1376]: Using Wayland display name 'wayland-0'
-Dec 25 00:29:23 tindtest gnome-shell[1376]: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW cursor
-Dec 25 00:29:23 tindtest gnome-shell[1376]: Unset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.
-Dec 25 00:29:23 tindtest gnome-shell[1376]: Will monitor session 1
-Dec 25 00:29:24 tindtest gnome-shell[1376]: Error looking up permission: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for geolocation
-Dec 25 00:29:27 tindtest gnome-shell[1376]: GNOME Shell started at Fri Dec 25 2026 00:29:23 GMT+0100 (Central European Standard Time)
-Dec 25 00:29:27 tindtest gnome-shell[1376]: Registering session with GDM
-Dec 25 00:29:52 tindtest gnome-shell[1376]: Error calling StartServiceByName for org.freedesktop.UPower.PowerProfiles: Timeout was reached
-Dec 25 00:30:19 tindtest gnome-shell[1376]: Received property Actions with type aa{sv} does not match expected type as in the expected interface
+Dec 25 01:58:50 tindtest gnome-shell[1306]: Running GNOME Shell (using mutter 48.7) as a Wayland display server
+Dec 25 01:58:50 tindtest gnome-shell[1306]: Enabling experimental feature 'scale-monitor-framebuffer'
+Dec 25 01:58:50 tindtest gnome-shell[1306]: Enabling experimental feature 'xwayland-native-scaling'
+Dec 25 01:58:50 tindtest gnome-shell[1306]: pci id for fd 12: 1234:1111, driver (null)
+Dec 25 01:58:50 tindtest gnome-shell[1306]: pci id for fd 14: 1234:1111, driver (null)
+Dec 25 01:58:50 tindtest gnome-shell[1306]: kmsro: driver missing
+Dec 25 01:58:50 tindtest gnome-shell[1306]: Thread 'KMS thread' will be using high priority scheduling
+Dec 25 01:58:50 tindtest gnome-shell[1306]: Added device '/dev/dri/card0' (bochs-drm) using atomic mode setting.
+Dec 25 01:58:50 tindtest gnome-shell[1306]: Failed to initialize accelerated iGPU/dGPU framebuffer sharing: Not hardware accelerated
+Dec 25 01:58:50 tindtest gnome-shell[1306]: Created gbm renderer for '/dev/dri/card0'
+Dec 25 01:58:50 tindtest gnome-shell[1306]: Boot VGA GPU /dev/dri/card0 selected as primary
+Dec 25 01:58:51 tindtest gnome-shell[1306]: Using public X11 display :0, (using :1 for managed services)
+Dec 25 01:58:51 tindtest gnome-shell[1306]: Using Wayland display name 'wayland-0'
+Dec 25 01:58:51 tindtest gnome-shell[1306]: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW cursor
+Dec 25 01:58:51 tindtest gnome-shell[1306]: Unset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.
+Dec 25 01:58:52 tindtest gnome-shell[1306]: Will monitor session 1
+Dec 25 01:58:52 tindtest gnome-shell[1306]: Error looking up permission: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for geolocation
+Dec 25 01:58:53 tindtest gnome-shell[1306]: GNOME Shell started at Fri Dec 25 2026 01:58:51 GMT+0100 (Central European Standard Time)
+Dec 25 01:58:53 tindtest gnome-shell[1306]: Registering session with GDM
+Dec 25 01:59:20 tindtest gnome-shell[1306]: Error calling StartServiceByName for org.freedesktop.UPower.PowerProfiles: Timeout was reached
+Dec 25 01:59:32 tindtest gnome-shell[1306]: Received property Actions with type aa{sv} does not match expected type as in the expected interface
 
 ##### daily machine checks
 DAILY failed-units ok
@@ -394,7 +394,7 @@ DAILY info autostart-update-entries: none
 INFO vulkan-nvidia-icd: tind diversions=0 nvidia icd files= vulkaninfo loader errors=0
 
 ##### wired profile rename test
-[32mWired connection 1[0m:[32m08b09a35-b5c4-3208-8dff-e0a397edc0b7[0m:[32m802-3-ethernet[0m:[32menp1s0[0m:[32m/run/NetworkManager/system-connections/Wired connection 1.nmconnection[0m
-[32;2mlo[0m:[32;2mf0042d50-1663-4429-b103-a8a8b4fccb53[0m:[32;2mloopback[0m:[32;2mlo[0m:[32;2m/run/NetworkManager/system-connections/lo.nmconnection[0m
-RENAME-SETUP saved 08b09a35-b5c4-3208-8dff-e0a397edc0b7 on enp1s0: interface-name=enp1s0 mac=
+[32mWired connection 1[0m:[32m2aba57ee-f03e-36f1-b845-c2a855364e85[0m:[32m802-3-ethernet[0m:[32menp1s0[0m:[32m/run/NetworkManager/system-connections/Wired connection 1.nmconnection[0m
+[32;2mlo[0m:[32;2m0018daa5-9a53-45e3-82cd-d2d9ad0600a3[0m:[32;2mloopback[0m:[32;2mlo[0m:[32;2m/run/NetworkManager/system-connections/lo.nmconnection[0m
+RENAME-SETUP saved 2aba57ee-f03e-36f1-b845-c2a855364e85 on enp1s0: interface-name=enp1s0 mac=
 =====TIND-SELFTEST-END=====
