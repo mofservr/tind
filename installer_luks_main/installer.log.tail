@@ -105,18 +105,14 @@ Secure Boot: ON (OVMF secboot code, Microsoft keys)
 99 {'shot': '50-install-16'}
 100 {'wait': 60}
 101 {'shot': '50-install-17'}
-disk used after install: 7825489920 bytes
+disk used after install: 200704 bytes
+INSTALL DID NOT HAPPEN
 == the root partition on the disk itself
-NAME      SIZE FSTYPE
-nbd0       30G 
-├─nbd0p1  300M vfat
-├─nbd0p2 21.4G crypto_LUKS
-└─nbd0p3  8.3G crypto_LUKS
-/dev/nbd0p1: vfat
-/dev/nbd0p2: crypto_LUKS
-/dev/nbd0p3: crypto_LUKS
+NAME SIZE FSTYPE
+nbd0  30G 
+/dev/nbd0p*: 
 /dev/nbd0 disconnected
-ENCRYPTED: yes, and no plain ext4 or swap
+ENCRYPTED: NO
 == phase 2: boot the installed disk
 0 {'wait': 30}
 1 {'shot': '590-passphrase'}
@@ -135,21 +131,9 @@ ENCRYPTED: yes, and no plain ext4 or swap
 14 {'wait': 90}
 15 {'shot': '604-installed-04'}
 16 {'wait': 90}
-disk size: 8.35 GiB
-    disk size: 8.35 GiB
+disk size: 196 KiB
+    disk size: 196 KiB
 == daily-machine checks of the installed system (roadmap d1; the installer test fails if one is not ok)
-DAILY failed-units ok
-DAILY silent-updates-configured ok
-DAILY silent-updates-all-apps ok
-DAILY hotkeys-unique ok
-DAILY apt-update-quiet ok
-DAILY tind-report-clean ok
-DAILY firmware-installed ok
-DAILY debian-non-free ok
-DAILY uplink-dns ok
-DAILY wired-profiles ok
-DAILY no-caffeine ok
-DAILY sleep-guard ok
-DAILY gpu-driver ok
-DAILY disk-encryption ok
-DAILY info autostart-update-entries: none
+DAILY CHECKS: fewer than four passed (see above)
+GPU DRIVER: the installer left NVIDIA's driver on a computer without such a card
+DISK ENCRYPTION: the installed system did not unlock and pass (see 590 and 591 screenshots)
