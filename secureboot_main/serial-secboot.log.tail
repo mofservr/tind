@@ -1,263 +1,400 @@
-[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
-BdsDxe: starting Boot0001 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
-=====TIND-SELFTEST-BEGIN=====
+##### tind-enroll
+tind-enroll: set up this device's WireGuard split tunnel to servr.no.
 
-##### os-release
-PRETTY_NAME="Tind 1.1 (Stetind)"
-NAME="Tind"
-VERSION_ID="1.1"
-VERSION="1.1 (Stetind)"
-VERSION_CODENAME=trixie
-ID=tind
-ID_LIKE=debian
-DEBIAN_CODENAME=trixie
-ANSI_COLOR="38;2;246;169;188"
-LOGO=tind-logo
+  sudo tind-enroll init              create this device's key pair, print the public key
+  sudo tind-enroll apply [FILE]      install the tunnel from the enrolment block the server admin sends
+                                     back (paste it, press Enter, then Ctrl-D; or pass a file)
+  sudo tind-enroll status            show tunnel state
+  sudo tind-enroll refresh           look the endpoint up again through this network's DNS
+  sudo tind-enroll remove [--purge-key]
+DNS_DOMAIN="servr.no"
+KEEPALIVE="25"
+CONNECTION_NAME="tind-servr"
 
-##### tind packages
-ii tind-apps 0.1.1
-ii tind-archive-keyring 0.1.3
-ii tind-branding 0.1.54
-ii tind-desktop 0.1.30
-ii tind-extensions 0.1.1
-ii tind-extras 0.1.15
-ii tind-graphics 0.1.11
-ii tind-installer 0.1.16
-ii tind-mozilla-config 0.1.5
-ii tind-optins 0.1.15
-ii tind-wireguard 0.3.4
+##### enroll init/apply smoke test
 
-##### input devices
-N: Name="AT Translated Set 2 keyboard"
-H: Handlers=sysrq kbd leds event0 
-N: Name="Power Button"
-H: Handlers=kbd event1 
-N: Name="VirtualPS/2 VMware VMMouse"
-H: Handlers=mouse0 event2 
-N: Name="VirtualPS/2 VMware VMMouse"
-H: Handlers=mouse1 event3 
-N: Name="PC Speaker"
-H: Handlers=kbd event4 
-by-path  event0  event1  event2  event3  event4  mice  mouse0  mouse1
+The admin will reply with an enrolment block (a few KEY=value lines).
+Then run:  sudo tind-enroll apply      and paste it, or:  sudo tind-enroll apply FILE
+tind-enroll: ADDRESS is missing from the enrolment block
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/4)
 
-##### session
-1 1000 tind seat0 1493 user    tty2 no -
-2 1000 tind -     1501 manager -    no -
-Name=tind Seat=seat0 Type=wayland Active=yes State=active 
-Name=tind Seat= Type=unspecified Active=yes State=active 
+Tunnel 'tind-servr' is installed and will start automatically.
+Only traffic to 198.51.100.0/24 and names under servr.no uses it.
+The server has NOT answered yet. Either this device's key is not added on the server, or this
+network blocks the VPN. The tunnel keeps trying by itself. Check later: sudo tind-enroll status
+The watchdog checks the tunnel every minute and follows you between networks.
+tind-enroll apply: ok: says the server did not answer
+tind-enroll apply: no shell errors
+tind-enroll apply: temp dir removed
+  persistent keepalive: every 25 seconds
+Link 3 (tind-servr): ~servr.no
+names before: Link 3 (tind-servr): ~servr.no
+apt.servr.no before the fallback: does not resolve (expected)
+apt.servr.no: 185.199.109.153                               -- link: enp0s2
+tunnel names, after three checks: ok
+names 2 s after a reconnect: Link 4 (tind-servr): ~servr.no
+apt.servr.no: 185.199.111.153                               -- link: enp0s2
+tunnel names, after a reconnect: ok
+Connection 'tind-servr' (2bbfd0d9-0af4-4a53-8f39-60617e0e9779) successfully deleted.
+Removed this device's private key.
 
-##### failed units
+##### wireguard watchdog
+enabled
+watchdog with no tunnel installed: exit 0
 
-##### services
-NetworkManager: active
-systemd-resolved: active
-ufw: active
-gdm: active
+##### gnome-tour removed?
+dpkg-query: no packages found matching gnome-tour
 
-##### resolv.conf
-lrwxrwxrwx 1 root root 39 Dec 25 01:31 /etc/resolv.conf -> ../run/systemd/resolve/stub-resolv.conf
+##### calamares branding
+107:branding: tind
+branding.desc
+icon.png
+logo.png
+show.qml
+welcome.png
 
-##### ufw
+##### installer launcher
+-rw-r--r-- 1 root root 227 Dec 25 20:15 /usr/share/applications/tind-install.desktop
+Name=Install Tind
+Exec=/usr/lib/tind/install-launcher
+Icon=tind-logo
+-- original:
+Name=Install Debian
+NoDisplay=true
+
+##### optins
+ai.optin	     developer.optin	  gaming.optin	      security.optin
+communication.optin  entertainment.optin  hardware.optin
+creative.optin	     feeds.optin	  productivity.optin
+-rwxr-xr-x 1 root root 6193 Dec 25 20:15 /usr/bin/tind-optins
+-rwxr-xr-x 1 root root 3381 Dec 25 20:15 /usr/lib/tind/optin-install
+-- tind-optins --list (what Tind Apps shows as installed):
+
+ai               [missing]  AI assistant (0/1 installed)
+  ai:tind-ai                   [ ]          AI assistant
+
+communication    [missing]  Communication (0/1 installed)
+  communication:signal         [ ]          Signal
+
+creative         [missing]  Creative (0/4 installed)
+  creative:gimp                [ ]          GIMP
+  creative:krita               [ ]          Krita
+  creative:audacity            [ ]          Audacity
+  creative:upscayl             [ ]          Upscayl
+
+developer        [missing]  Developer tools (0/3 installed)
+  developer:basics             [ ]          Command-line basics
+  developer:vscode             [ ]          VS Code
+  developer:claude             [ ]          Claude Desktop
+
+entertainment    [missing]  Entertainment (0/3 installed)
+  entertainment:vlc            [ ]          VLC
+  entertainment:strawberry     [ ]          Strawberry
+  entertainment:spotify        [ ]          Spotify
+
+feeds            [missing]  News reader (0/1 installed)
+  feeds:newsflash              [ ]          NewsFlash
+
+gaming           [missing]  Games (0/6 installed)
+  gaming:steam                 [ ]          Steam
+  gaming:lutris                [ ]          Lutris
+  gaming:wine                  [ ]          Wine
+  gaming:discord               [ ]          Discord
+  gaming:protonup              [ ]          ProtonUp-Qt
+  gaming:gamemode              [ ]          GameMode
+
+hardware         [partial]  Printers and scanners (1/2 installed)
+  hardware:hp                  [ ]          HP printers
+  hardware:scanners            [installed]  Scanners
+
+productivity     [missing]  Productivity and cloud (0/2 installed)
+  productivity:libreoffice     [ ]          LibreOffice
+  productivity:nextcloud       [ ]          Nextcloud
+
+security         [missing]  Security (0/3 installed)
+  security:bitwarden           [ ]          Bitwarden
+  security:protonvpn           [ ]          Proton VPN
+  security:torbrowser          [ ]          Tor Browser
+
+
+##### nextcloud config
+# Tind: global Nextcloud desktop client defaults.
+# Pre-fills the server address in the account wizard. Users still log in themselves.
+[General]
+overrideServerUrl=https://lagrr.servr.no
+
+##### plymouth
+tind
+bgrt ceratopsian debian-theme details emerald fade-in futureprototype glow homeworld joy lines moonlight script softwaves solar spacefun spinfinity spinner text tind tribar 
+default.plymouth: /usr/share/plymouth/themes/default.plymouth
+cmdline: BOOT_IMAGE=/live/vmlinuz-6.12.122+deb13-amd64 boot=live components quiet splash locales=en_US.UTF-8 keyboard-layouts=no timezone=Europe/Oslo username=tind hostname=tind findiso=
+
+##### grub defaults
+90-tind.cfg
+
+##### boot mode and bootloader
+booted via: UEFI
+grub-efi-amd64 2.12-9+deb13u4 ii 
+grub-efi-amd64-bin 2.12-9+deb13u4 ii 
+grub-pc  un 
+grub-pc-bin 2.12-9+deb13u4 ii 
+ntfs-3g 1:2022.10.3-5+deb13u3 ii 
+os-prober 1.83 ii 
+offline grub-pc and encryption files: grub-pc_2.12-9+deb13u4_amd64.deb cryptsetup-initramfs_2%3a2.7.5-2_all.deb 
+grub-pc debconf: 
+#GRUB_DISABLE_OS_PROBER=false
+GRUB_DISABLE_OS_PROBER=false
+themes unicode.pf2 
+grep: /boot/grub/grub.cfg: No such file or directory
+NAME   SIZE FSTYPE   MOUNTPOINT
+loop0    2G squashfs /run/live/rootfs/filesystem.squashfs
+sr0    2.2G iso9660  /run/live/medium
+
+##### extras chosen in the installer
+cat: /var/lib/tind/pending-extras: No such file or directory
+cat: /var/lib/tind/extras-status: No such file or directory
+tail: cannot open '/var/log/tind-extras.log' for reading: No such file or directory
+dpkg-query: no packages found matching steam-installer
+dpkg-query: no packages found matching lutris
+dpkg-query: no packages found matching wine
+dpkg-query: no packages found matching wine32:i386
+dpkg-query: no packages found matching winetricks
+dpkg-query: no packages found matching gamemode
+dpkg-query: no packages found matching code
+dpkg-query: no packages found matching gh
+dpkg-query: no packages found matching pipx
+build-essential 12.12 ii 
+git  un 
+/etc/apt/sources.list.d/:
+tind.sources
+
+/etc/sysctl.d/:
+README.sysctl
+vm.max_map_count = 1048576
+inactive
+
+##### gaming and graphics
+== GPUs
+00:01.0 VGA compatible controller [0300]: Device [1234:1111] (rev 02)
+	Subsystem: Red Hat, Inc. Device [1af4:1100]
+	Kernel driver in use: bochs-drm
+	Kernel modules: bochs
+
+== Secure Boot
+SecureBoot enabled
+
+== NVIDIA
+no NVIDIA GPU
+automatic: card none, driver 550.163.01-2, last no change
+
+== Vulkan
+	deviceName         = llvmpipe (LLVM 19.1.7, 256 bits)
+	driverName         = llvmpipe
+vm.max_map_count=1048576
+nvidia-current/550.163.01, 6.12.122+deb13-amd64, x86_64: installed
+550.163.01
+nvidia-current-drm.ko.xz
+nvidia-current.ko.xz
+nvidia-current-modeset.ko.xz
+nvidia-current-peermem.ko.xz
+nvidia-current-uvm.ko.xz
+amd64-microcode-blacklist.conf dkms.conf intel-microcode-blacklist.conf nvidia-options.conf 
+enabled
+masked
+login logo: Tind logo-128.png logo-256.png logo-64.png logo.svg logo-text-128.png logo-text-256.png logo-text-64.png logo-text.svg logo-text-version-128.png logo-text-version-128.png.debian logo-text-version-256.png logo-text-version-64.png logo-text-version-64.png.debian logo-text-version.svg 
+login background alternative: Status: auto Value: /usr/share/tind/login-background.svg 
+nvidia-upgrade: removed
+firmware-intel-graphics	20250410-2
+firmware-misc-nonfree	20250410-2
+firmware-sof-signed	2025.01-1
+ls: cannot access '/var/lib/dkms/mok.key': No such file or directory
+	apiVersion         = 1.4.305
+	deviceName         = llvmpipe (LLVM 19.1.7, 256 bits)
+	driverName         = llvmpipe
+
+##### time sync
+systemd-timesyncd: ii  enabled=enabled active=active
+NTP=yes
+NTPSynchronized=yes
+
+##### updates
+enabled
+static
+inactive
+-rw-r--r-- 1 root root 0 Dec 25 20:51 /var/lib/tind/apt-refreshed
+57
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+APT::Periodic::AutocleanInterval "7";
+enabled
+enabled
+Percentage:	100
+Status: 	Querying
+Status: 	Loading cache
+Percentage:	10
+Percentage:	100
+Status: 	Finished
+Results:
+There are no updates available at this time.
+gnome-software 48.3
+
+##### security baseline
+lsm: lockdown,capability,landlock,yama,apparmor,tomoyo,bpf,ipe,ima,evm
+Y
+○ apparmor.service - Load AppArmor profiles
+     Loaded: loaded (/usr/lib/systemd/system/apparmor.service; enabled; preset: enabled)
+     Active: inactive (dead)
+  Condition: start condition unmet at Fri 2026-12-25 20:51:33 CET; 2min 36s ago
+             └─ ConditionPathExists=!/run/live/overlay/work was not met
+       Docs: man:apparmor(7)
+             https://gitlab.com/apparmor/apparmor/wikis/home/
+
+Failed to get profiles: 2....
+apparmor module is loaded.
+Global: no
+Link 2 (enp0s2): no
+apparmor: inactive ; profiles loaded: 
 Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+listening sockets:
+tcp 127.0.0.1:631
+tcp 127.0.0.53%lo:53
+tcp 127.0.0.54:53
+tcp [::1]:631
+udp 0.0.0.0:52240
+udp 0.0.0.0:5353
+udp 127.0.0.53%lo:53
+udp 127.0.0.54:53
+udp [::]:5353
+udp [::]:55574
 
-##### flatpak remotes
-[1mName    Options[22m
-flathub system
+##### hardware basics
+active
+* balanced:
+    PlatformDriver:	placeholder
 
-##### gnome settings
-org.gnome.desktop.interface color-scheme = 'prefer-dark'
-org.gnome.desktop.interface accent-color = 'teal'
-org.gnome.desktop.background picture-uri-dark = 'file:///usr/share/backgrounds/tind/stetind-dark.png'
-org.gnome.shell enabled-extensions = ['tind-ice@tind.no', 'dash-to-dock@micxgx.gmail.com', 'ubuntu-appindicators@ubuntu.com', 'system-monitor-panel@naimur', 'multi-monitors-bar@frederykabryan']
-org.gnome.shell favorite-apps = ['tind-install.desktop', 'firefox-esr.desktop', 'thunderbird.desktop', 'org.gnome.Nautilus.desktop']
-org.gnome.shell.extensions.dash-to-dock dock-position = 'LEFT'
-org.gnome.shell.extensions.dash-to-dock dock-fixed = true
-org.gnome.shell.extensions.dash-to-dock intellihide = false
-org.gnome.shell.extensions.dash-to-dock autohide = false
-org.gnome.shell.extensions.dash-to-dock extend-height = true
-org.gnome.desktop.interface clock-format = '24h'
-org.gnome.desktop.datetime automatic-timezone = false
-org.gnome.system.location enabled = false
-org.gnome.desktop.wm.preferences button-layout = ':minimize,close'
-org.gnome.mutter dynamic-workspaces = false
-org.gnome.desktop.wm.preferences num-workspaces = 9
-org.gnome.shell.app-switcher current-workspace-only = true
-org.gnome.shell.extensions.dash-to-dock hot-keys = false
-org.gnome.shell.extensions.dash-to-dock app-hotkey-1 = ['<Super><Control>1']
-org.gnome.settings-daemon.plugins.media-keys custom-keybindings = ['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-terminal/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-terminal-super/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-browser/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-browser-private/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-terminal-help/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-editor/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-files/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-steam/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-help/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-software/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-system-monitor/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-ai/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-feeds/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-power/']
-org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-terminal/ binding = '<Primary><Alt>t'
-org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tind-terminal/ command = 'gnome-terminal'
+  power-saver:
+    PlatformDriver:	placeholder
+amd64-microcode 3.20250311.1 ii 
+firmware-brcm80211 20250410-2 ii 
+firmware-mediatek 20250410-2 ii 
+fwupd 2.0.20-1~deb13u1 ii 
+intel-microcode 3.20260925.1~deb13u1 ii 
+microcode	: 0xffffffff
+Report written to: /tmp/tind-report-test.txt
+Attach that file when you ask for help.
+654 /tmp/tind-report-test.txt
+18
+tind.sources
+proton in the base image (expected: none, it is the Security box): 
 
-##### app grid folders
-folder-children = ['Office', 'System', 'Utilities']
-Office: ['libreoffice-writer.desktop', 'libreoffice-calc.desktop', 'libreoffice-impress.desktop', 'libreoffice-startcenter.desktop']
-System: ['proton.vpn.app.gtk.desktop', 'org.gnome.Extensions.desktop', 'tind-optins.desktop']
-Utilities: ['org.gnome.Calculator.desktop', 'org.gnome.TextEditor.desktop', 'org.gnome.SystemMonitor.desktop', 'org.gnome.DiskUtility.desktop', 'org.gnome.Loupe.desktop', 'org.gnome.Papers.desktop', 'org.gnome.FileRoller.desktop']
-live-only override files (should exist only in the live session):
-total 1
--rw-r--r-- 1 root root  13 Dec 25 00:57 mimeinfo.cache
--rw-r--r-- 1 root root 128 Dec 25 00:57 tind-optins.desktop
-showtime: dpkg-query: no packages found matching showtime
+##### desktop entries shown in the app grid (name, package)
+Name=Calculator | gnome-calculator | org.gnome.Calculator.desktop
+Name=Camera | gnome-snapshot | org.gnome.Snapshot.desktop
+Name=Disks | gnome-disk-utility | org.gnome.DiskUtility.desktop
+Name=Extensions | gnome-shell-extension-prefs | org.gnome.Extensions.desktop
+Name=File Roller | file-roller | org.gnome.FileRoller.desktop
+Name=Files | nautilus | org.gnome.Nautilus.desktop
+Name=Firefox ESR | firefox-esr | firefox-esr.desktop
+Name=Image Viewer | loupe | org.gnome.Loupe.desktop
+Name=Install Tind | tind-installer | tind-install.desktop
+Name=Papers | papers | org.gnome.Papers.desktop
+Name=Settings | gnome-control-center | org.gnome.Settings.desktop
+Name=Software | gnome-software | org.gnome.Software.desktop
+Name=System Monitor | gnome-system-monitor | org.gnome.SystemMonitor.desktop
+Name=Terminal | gnome-terminal | org.gnome.Terminal.desktop
+Name=Text Editor | gnome-text-editor | org.gnome.TextEditor.desktop
+Name=Thunderbird | thunderbird | thunderbird.desktop
 
-##### wallpapers
-picker lists: tind.xml 
-gnome-backgrounds: dpkg-query: no packages found matching gnome-backgrounds
-tind.xml: 9 entries
-desktop-base: ii 
-backgrounds dirs: tind 
-active-theme
-ceratopsian-theme
-foreign picker lists: 0
-wallpapers: only Tind in the picker
+##### largest installed packages
+309662	thunderbird
+300995	firefox-esr
+187357	papirus-icon-theme
+143940	firmware-netronome
+134337	ibus-data
+126696	libllvm19
+114123	firmware-iwlwifi
+109194	linux-image-6.12.122+deb13-amd64
+97521	libwebkit2gtk-4.1-0
+97239	firmware-atheros
+91908	firmware-amd-graphics
+91217	fonts-noto-cjk
+81104	mesa-vulkan-drivers
+74739	libnvidia-rtcore
+71212	nvidia-kernel-dkms
+68460	gcc-14-x86-64-linux-gnu
+64591	firmware-nvidia-graphics
+61764	linux-headers-6.12.122+deb13-common
+60869	firmware-nvidia-tesla-535-gsp
+60698	firmware-nvidia-gsp
+60463	firmware-marvell-prestera
+46319	firmware-mediatek
+43166	libdnnl3.6
+42827	libnvidia-gpucomp
+42551	fonts-noto-core
+installed packages: 1646
 
-##### keyboard (what Calamares preselects)
-input-sources = [('xkb', 'no')]
-setxkbmap: 
-XKBMODEL="pc105"
-XKBLAYOUT="no"
+##### journal errors (this boot)
+Dec 25 20:51:36 tind adduser[1089]: The group `powerdev' does not exist.
+Dec 25 20:51:36 tind adduser[1105]: The group `debian-tor' does not exist.
+Dec 25 20:51:42 tind gdm-autologin][1497]: gkr-pam: couldn't unlock the login keyring.
+Dec 25 20:51:43 tind systemd[1506]: Failed to start app-gnome-gnome\x2dkeyring\x2dpkcs11-1715.scope - Application launched by gnome-session-binary.
+Dec 25 20:51:43 tind systemd[1506]: Failed to start app-gnome-gnome\x2dkeyring\x2dsecrets-1716.scope - Application launched by gnome-session-binary.
+Dec 25 20:51:50 tind systemd[1506]: Failed to start app-gnome-tind\x2dlive\x2ddock-1908.scope - Application launched by gnome-session-binary.
 
-##### hotkeys
-dash-to-dock version: 100
-Alt+Above Tab	org.gnome.desktop.wm.keybindings switch-group	Switch windows of the app
-Alt+Esc	org.gnome.desktop.wm.keybindings cycle-windows	Switch windows directly
-Alt+F10	org.gnome.desktop.wm.keybindings toggle-maximized	Maximize / restore window
-Alt+F2	org.gnome.desktop.wm.keybindings panel-run-dialog	Run a command
-Alt+F4	org.gnome.desktop.wm.keybindings close	Close window
-Alt+F5	org.gnome.desktop.wm.keybindings unmaximize	Restore window
-Alt+F6	org.gnome.desktop.wm.keybindings cycle-group	Switch windows of an app directly
-Alt+F7	org.gnome.desktop.wm.keybindings begin-move	Move window
-Alt+F8	org.gnome.desktop.wm.keybindings begin-resize	Resize window
-Alt+Print	org.gnome.shell.keybindings screenshot-window	Screenshot of a window
-Alt+Shift+Above Tab	org.gnome.desktop.wm.keybindings switch-group-backward	Switch windows of the app (backwards)
-Alt+Shift+Esc	org.gnome.desktop.wm.keybindings cycle-windows-backward	Reverse switch windows directly
-Alt+Shift+F6	org.gnome.desktop.wm.keybindings cycle-group-backward	Reverse switch windows of an app directly
-Alt+Shift+Tab	org.gnome.desktop.wm.keybindings switch-applications-backward	Switch application (backwards)
-Alt+Space	org.gnome.desktop.wm.keybindings activate-window-menu	Activate the window menu
-Alt+Tab	org.gnome.desktop.wm.keybindings switch-applications	Switch application
-Alt+XF86AudioLowerVolume	org.gnome.settings-daemon.plugins.media-keys volume-down-quiet-static	Quiet volume down
-Alt+XF86AudioMute	org.gnome.settings-daemon.plugins.media-keys volume-mute-quiet-static	Quiet volume mute/unmute
-Alt+XF86AudioRaiseVolume	org.gnome.settings-daemon.plugins.media-keys volume-up-quiet-static	Quiet volume up
-Ctrl+Alt+Delete	org.gnome.settings-daemon.plugins.media-keys logout	Log out
-Ctrl+Alt+Down	org.gnome.desktop.wm.keybindings switch-to-workspace-down	Workspace below
-Ctrl+Alt+Esc	org.gnome.desktop.wm.keybindings cycle-panels	Switch system controls directly
-Ctrl+Alt+F1	org.gnome.mutter.wayland.keybindings switch-to-session-1	Switch to text console 1
-Ctrl+Alt+F10	org.gnome.mutter.wayland.keybindings switch-to-session-10	Switch to text console 10
-Ctrl+Alt+F11	org.gnome.mutter.wayland.keybindings switch-to-session-11	Switch to text console 11
-Ctrl+Alt+F12	org.gnome.mutter.wayland.keybindings switch-to-session-12	Switch to text console 12
-Ctrl+Alt+F2	org.gnome.mutter.wayland.keybindings switch-to-session-2	Switch to text console 2
-Ctrl+Alt+F3	org.gnome.mutter.wayland.keybindings switch-to-session-3	Switch to text console 3
-Ctrl+Alt+F4	org.gnome.mutter.wayland.keybindings switch-to-session-4	Switch to text console 4
-Ctrl+Alt+F5	org.gnome.mutter.wayland.keybindings switch-to-session-5	Switch to text console 5
-Ctrl+Alt+F6	org.gnome.mutter.wayland.keybindings switch-to-session-6	Switch to text console 6
-Ctrl+Alt+F7	org.gnome.mutter.wayland.keybindings switch-to-session-7	Switch to text console 7
-Ctrl+Alt+F8	org.gnome.mutter.wayland.keybindings switch-to-session-8	Switch to text console 8
-Ctrl+Alt+F9	org.gnome.mutter.wayland.keybindings switch-to-session-9	Switch to text console 9
-Ctrl+Alt+Left	org.gnome.desktop.wm.keybindings switch-to-workspace-left	Previous workspace
-Ctrl+Alt+Right	org.gnome.desktop.wm.keybindings switch-to-workspace-right	Next workspace
-Ctrl+Alt+Shift+Down	org.gnome.desktop.wm.keybindings move-to-workspace-down	Send window to workspace below
-Ctrl+Alt+Shift+Esc	org.gnome.desktop.wm.keybindings cycle-panels-backward	Reverse switch system controls directly
-Ctrl+Alt+Shift+Left	org.gnome.desktop.wm.keybindings move-to-workspace-left	Send window to previous workspace
-Ctrl+Alt+Shift+R	org.gnome.shell.keybindings show-screen-recording-ui	Screen recording
-Ctrl+Alt+Shift+Right	org.gnome.desktop.wm.keybindings move-to-workspace-right	Send window to next workspace
-Ctrl+Alt+Shift+Tab	org.gnome.desktop.wm.keybindings switch-panels-backward	Reverse switch system controls
-Ctrl+Alt+Shift+Up	org.gnome.desktop.wm.keybindings move-to-workspace-up	Send window to workspace above
-Ctrl+Alt+T	org.gnome.settings-daemon.plugins.media-keys.custom-keybinding tind-terminal	Terminal
-Ctrl+Alt+Tab	org.gnome.desktop.wm.keybindings switch-panels	Switch system controls
-Ctrl+Alt+Up	org.gnome.desktop.wm.keybindings switch-to-workspace-up	Workspace above
-Ctrl+Alt+XF86AudioLowerVolume	org.gnome.settings-daemon.plugins.media-keys volume-down-quiet-static	Quiet volume down
-Ctrl+Alt+XF86AudioRaiseVolume	org.gnome.settings-daemon.plugins.media-keys volume-up-quiet-static	Quiet volume up
-Ctrl+Shift+Esc	org.gnome.settings-daemon.plugins.media-keys.custom-keybinding tind-system-monitor	System Monitor
-Ctrl+Shift+XF86AudioLowerVolume	org.gnome.settings-daemon.plugins.media-keys volume-down-precise-static	Precise volume down
-Ctrl+Shift+XF86AudioRaiseVolume	org.gnome.settings-daemon.plugins.media-keys volume-up-precise-static	Precise volume up
-Ctrl+XF86AudioLowerVolume	org.gnome.settings-daemon.plugins.media-keys volume-down-static	Volume down
-Ctrl+XF86AudioNext	org.gnome.settings-daemon.plugins.media-keys next-static	Next track
-Ctrl+XF86AudioPlay	org.gnome.settings-daemon.plugins.media-keys play-static	Play (or play/pause)
-Ctrl+XF86AudioPrev	org.gnome.settings-daemon.plugins.media-keys previous-static	Previous track
-Ctrl+XF86AudioRaiseVolume	org.gnome.settings-daemon.plugins.media-keys volume-up-static	Volume up
-Print	org.gnome.shell.keybindings show-screenshot-ui	Screenshot
-Shift+Print	org.gnome.shell.keybindings screenshot	Screenshot of the screen
-Shift+XF86AudioLowerVolume	org.gnome.settings-daemon.plugins.media-keys volume-down-precise-static	Precise volume down
-Shift+XF86AudioRaiseVolume	org.gnome.settings-daemon.plugins.media-keys volume-up-precise-static	Precise volume up
-Shift+XF86Keyboard	org.gnome.desktop.wm.keybindings switch-input-source-backward	Switch keyboard layout (backwards)
-Super+1	org.gnome.desktop.wm.keybindings switch-to-workspace-1	Go to workspace 1
-Super+2	org.gnome.desktop.wm.keybindings switch-to-workspace-2	Go to workspace 2
-Super+3	org.gnome.desktop.wm.keybindings switch-to-workspace-3	Go to workspace 3
-Super+4	org.gnome.desktop.wm.keybindings switch-to-workspace-4	Go to workspace 4
-Super+5	org.gnome.desktop.wm.keybindings switch-to-workspace-5	Go to workspace 5
-Super+6	org.gnome.desktop.wm.keybindings switch-to-workspace-6	Go to workspace 6
-Super+7	org.gnome.desktop.wm.keybindings switch-to-workspace-7	Go to workspace 7
-Super+8	org.gnome.desktop.wm.keybindings switch-to-workspace-8	Go to workspace 8
-Super+9	org.gnome.desktop.wm.keybindings switch-to-workspace-9	Go to workspace 9
-Super+A	org.gnome.shell.keybindings toggle-application-view	Show applications
-Super+Above Tab	org.gnome.desktop.wm.keybindings switch-group	Switch windows of the app
-Super+Alt+-	org.gnome.settings-daemon.plugins.media-keys magnifier-zoom-out	Magnifier zoom out
-Super+Alt+1	org.gnome.desktop.wm.keybindings move-to-workspace-1	Send window to workspace 1
-Super+Alt+2	org.gnome.desktop.wm.keybindings move-to-workspace-2	Send window to workspace 2
-Super+Alt+3	org.gnome.desktop.wm.keybindings move-to-workspace-3	Send window to workspace 3
-Super+Alt+4	org.gnome.desktop.wm.keybindings move-to-workspace-4	Send window to workspace 4
-Super+Alt+5	org.gnome.desktop.wm.keybindings move-to-workspace-5	Send window to workspace 5
-Super+Alt+6	org.gnome.desktop.wm.keybindings move-to-workspace-6	Send window to workspace 6
-Super+Alt+7	org.gnome.desktop.wm.keybindings move-to-workspace-7	Send window to workspace 7
-hotkeys unique
+##### gnome-shell journal
+Dec 25 20:51:44 tind gnome-shell[1735]: Running GNOME Shell (using mutter 48.7) as a Wayland display server
+Dec 25 20:51:44 tind gnome-shell[1735]: Enabling experimental feature 'scale-monitor-framebuffer'
+Dec 25 20:51:44 tind gnome-shell[1735]: Enabling experimental feature 'xwayland-native-scaling'
+Dec 25 20:51:46 tind gnome-shell[1735]: Thread 'KMS thread' will be using high priority scheduling
+Dec 25 20:51:46 tind gnome-shell[1735]: pci id for fd 12: 1234:1111, driver (null)
+Dec 25 20:51:46 tind gnome-shell[1735]: pci id for fd 13: 1234:1111, driver (null)
+Dec 25 20:51:46 tind gnome-shell[1735]: kmsro: driver missing
+Dec 25 20:51:47 tind gnome-shell[1735]: Added device '/dev/dri/card0' (bochs-drm) using atomic mode setting.
+Dec 25 20:51:47 tind gnome-shell[1735]: Failed to initialize accelerated iGPU/dGPU framebuffer sharing: Not hardware accelerated
+Dec 25 20:51:47 tind gnome-shell[1735]: Created gbm renderer for '/dev/dri/card0'
+Dec 25 20:51:47 tind gnome-shell[1735]: Boot VGA GPU /dev/dri/card0 selected as primary
+Dec 25 20:51:47 tind gnome-shell[1735]: Using public X11 display :0, (using :1 for managed services)
+Dec 25 20:51:47 tind gnome-shell[1735]: Using Wayland display name 'wayland-0'
+Dec 25 20:51:47 tind gnome-shell[1735]: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW cursor
+Dec 25 20:51:48 tind gnome-shell[1735]: Unset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.
+Dec 25 20:51:51 tind gnome-shell[1735]: Will monitor session 1
+Dec 25 20:51:51 tind gnome-shell[1735]: Error looking up permission: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for geolocation
+Dec 25 20:51:58 tind gnome-shell[1735]: GNOME Shell started at Fri Dec 25 2026 20:51:49 GMT+0100 (Central European Standard Time)
+Dec 25 20:51:58 tind gnome-shell[1735]: Registering session with GDM
 
-##### gnome-shell extensions
-dash-to-dock@micxgx.gmail.com
-multi-monitors-bar@frederykabryan
-system-monitor-panel@naimur
-tind-ice@tind.no
-ubuntu-appindicators@ubuntu.com
-tind-ice@tind.no
-  Name: Tind Ice
-  Description: Tind's ice-glass styling for the top bar, dock, menus and Quick Settings. Pure CSS overlay on top of the stock GNOME Shell theme.
-  Path: /usr/share/gnome-shell/extensions/tind-ice@tind.no
-  Version: 10
-  Enabled: Yes
-  State: ACTIVE
-extension dirs: dash-to-dock@micxgx.gmail.com multi-monitors-bar@frederykabryan system-monitor-panel@naimur tind-ice@tind.no ubuntu-appindicators@ubuntu.com 
-ubuntu-appindicators@ubuntu.com: files present, schema none-or-NOT-COMPILED, ENABLED
-  State: ACTIVE
-system-monitor-panel@naimur: files present, schema compiled, ENABLED
-  Version: 2.2
-  State: ACTIVE
-multi-monitors-bar@frederykabryan: files present, schema compiled, ENABLED
-  Version: 56
-  State: ACTIVE
-dbusmenu typelib: ii   geoclue: ii 
-file-roller: installed
-
-##### tind update repository (static checks; the live site is not required to exist yet)
-tind-archive-keyring: 0.1.3 ii 
-# Tind update repository. Channel: stable (default) or next, change it with: sudo tind-channel next|stable
-Types: deb
-URIs: https://apt.servr.no/
-Suites: stable
-Components: main
-Signed-By: /usr/share/keyrings/tind-archive-keyring.gpg
-Tind update channel: stable
-tind repo key fingerprint: 0F04FB12B3F97F21F3772F7FFE162F9E34C4D769
-tind repo key: OK
-unattended-upgrades origins: 1 Tind entry
-
-##### firefox policies
-/etc/firefox/policies/policies.json: present
-/usr/lib/firefox-esr/distribution/policies.json: present
-firefox policies.json: valid JSON
-lrwxrwxrwx 1 root root 36 Dec  8 20:01 /usr/lib/firefox-esr/distribution -> ../../share/firefox-esr/distribution
-
-##### ublock origin
-/usr/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}
-/usr/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/uBlock0@raymondhill.net
-/usr/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/uBlock0@raymondhill.net/1p-filters.html
-/usr/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/uBlock0@raymondhill.net/3p-filters.html
-/usr/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/uBlock0@raymondhill.net/_locales
-/usr/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/uBlock0@raymondhill.net/_locales/ar
-/usr/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/uBlock0@raymondhill.net/_locales/ar/messages.json
-/usr/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/uBlock0@raymondhill.net/_locales/az
-grep: write error: Broken pipe
-/usr/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/uBlock0@raymondhill.net
-/usr/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/uBlock0@raymondhill.net/assets/ublock
-/usr/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/uBlock0@raymondhill.net/img/ublock-defs.svg
-/usr/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/uBlock0@raymondhill.net/img/ublock.svg
-/usr/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/uBlock0@raymondhill.net/js/ublock.js
-
-##### firefox startup (headless, 40s)
+##### daily machine checks
+DAILY failed-units ok
+DAILY silent-updates-configured ok
+DAILY silent-updates-all-apps ok
+flatpak update job: no update now: no Flatpak apps here
+Software: format ['deb', 'flatpak'], notify false
+DAILY hotkeys-unique ok
+DAILY apt-update-quiet ok
+DAILY tind-report-clean ok
+DAILY firmware-installed ok
+sources /etc/apt/sources.list: deb http://deb.debian.org/debian/ trixie main contrib non-free non-free-firmware
+sources /etc/apt/sources.list: deb http://security.debian.org/ trixie-security main contrib non-free non-free-firmware
+sources /etc/apt/sources.list: deb http://deb.debian.org/debian/ trixie-updates main contrib non-free non-free-firmware
+sources /etc/apt/sources.list: deb http://deb.debian.org/debian/ trixie-backports main contrib non-free non-free-firmware
+DAILY debian-non-free ok
+uplink-dns: enp0s2: 10.0.2.3
+DAILY uplink-dns ok
+wired-profiles: ok: every saved wired profile matches a card here (wired cards: enp0s2)
+DAILY wired-profiles ok
+caffeine: package not known, unit enabled, stamp yes
+DAILY no-caffeine ok
+debian-ublock: package not known, unit enabled, stamp yes
+DAILY ublock-from-mozilla ok
+sleep-guard: global enabled, user service active, power key 'XF86PowerOff', power-static @as []
+sleep-guard check: Sleep allowed by logind: challenge
+sleep-guard check: Sleep guard: on
+sleep-guard check: No app holds a lock.
+sleep-guard check: Automatic suspend: after 15 min
+sleep-guard menu: tind-ice  Version: 10  State: ACTIVE, warnings: none
+DAILY sleep-guard ok
+DAILY info autostart-update-entries: none
+INFO vulkan-nvidia-icd: tind diversions=1 nvidia icd files=/usr/share/vulkan/icd.d/nvidia_icd.json.tind-no-nvidia  vulkaninfo loader errors=0
+=====TIND-SELFTEST-END=====
