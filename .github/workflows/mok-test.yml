@@ -8,6 +8,12 @@ on:
     branches-ignore: [ci-logs]
     paths: ['os/packages/tind-graphics/**', 'os/packages/tind-extras/usr/lib/tind/setup-security', 'os/packages/tind-extras/usr/lib/tind/extras-lib.sh', 'os/ci/mok/**', 'os/ci/proton/**', 'os/ci/vm/**', '.github/workflows/mok-test.yml']
   workflow_dispatch:
+    inputs:
+      test:
+        description: 'Which test'
+        type: choice
+        options: [all, mok, proton]
+        default: all
 
 defaults:
   run:
@@ -23,7 +29,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: [mok, proton]
+        test: ${{ fromJSON((inputs.test || 'all') == 'all' && '["mok", "proton"]' || format('["{0}"]', inputs.test)) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
