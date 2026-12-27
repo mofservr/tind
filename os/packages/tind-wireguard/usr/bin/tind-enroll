@@ -385,7 +385,7 @@ cmd_status() {
     command -v wg >/dev/null 2>&1 && wg show "$CONNECTION_NAME" 2>/dev/null || true
     command -v resolvectl >/dev/null 2>&1 && resolvectl domain "$CONNECTION_NAME" 2>/dev/null || true
     if [ -e "$RUN_DIR/names-released" ]; then
-        echo "The tunnel's DNS server does not answer. Names under $DNS_DOMAIN use this network's DNS until it does."
+        echo "The tunnel's DNS server does not answer. Names under $DNS_DOMAIN use this network's DNS, or another VPN's, until it does."
     fi
 }
 

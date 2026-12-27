@@ -18,6 +18,8 @@ installer setup, boot fixes, the NVIDIA setup and the update channels.
   `tind-fix` (a fault in the laptop's BIOS); with it the laptop sleeps properly.
 - **The Tind-VPN** (tind-wireguard 0.3.4): on two laptops, at home, on guest Wi-Fi and on a phone's hotspot, also moving
   from one to another.
+- **Proton VPN's split tunneling** (27 Dec): on a laptop with a kernel from backports, an excluded Firefox goes past Proton,
+  and pages on servr.no open through the Tind-VPN while Proton is on.
 - **The hotkey set** (28 Oct), including Super+G for Lutris and Super+J for the news reader (22 Dec).
 - **The sleep guard** (22 Dec): Suspend in the menu, the automatic timer and the power button, with Steam and Claude
   Desktop open. See `docs/SLEEP-GUARD.md`.
@@ -79,8 +81,8 @@ installer setup, boot fixes, the NVIDIA setup and the update channels.
 - **Silent updates for Flatpak apps, Signal, VS Code, Claude Desktop and Proton VPN** (24 Dec): the build checks that they
   are switched on. The updates themselves were tried against stand-in repositories only. Whether a Proton VPN update
   interrupts a connection that is up is not known.
-- **Proton VPN's split tunneling with a real account** (27 Dec): whether a chosen app really goes past the VPN, also with the
-  Tind-VPN on, and whether it works on a kernel from backports.
+- **Updates while Proton VPN is on and the Tind-VPN's server is silent** (27 Dec, tind-wireguard 0.3.5): the names then go to
+  Proton's DNS. Tested in a virtual machine with a stand-in for Proton.
 - **The News reader box** (NewsFlash and nyhet'r, 22 Nov): NewsFlash from Flathub logs in to nyhet'r and follows the
   dark theme on Morten's desktop (tried by hand, through the Tind-VPN). The box script and `tind-feeds` are checked
   with faked commands. Not yet run: the box installed through Tind Apps on a real machine, the first-run notice, what
