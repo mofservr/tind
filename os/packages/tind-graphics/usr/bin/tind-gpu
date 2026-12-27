@@ -32,14 +32,14 @@ secureboot() {
 
     if mokutil --test-key "$pub" 2>&1 | grep -qi 'already enrolled'; then echo "The key is enrolled already. Restart if the driver is not in use yet."; return 0; fi
     echo
-    echo "Choose a one-time password and type it twice. You need it once, after the restart."
+    echo "Choose a one-time password and type it twice (nothing shows while you type). You need it once, after the restart."
     echo "Use only the letters a to z and digits: that screen has an American keyboard."
     mokutil --import "$pub" || { echo "The key was not registered. Run this again."; return 1; }
     echo
     echo "Now restart. A blue screen waits 10 seconds for you:"
     echo "  1. Press any key"
-    echo "  2. Choose Enroll MOK, then Continue, then Yes"
-    echo "  3. Type the password, then choose Reboot"
+    echo "  2. With the arrow keys and Enter, choose Enroll MOK, then Continue, then Yes"
+    echo "  3. Type the password (nothing shows while you type) and press Enter, then choose Reboot"
     echo "If you miss it, run this again."
 }
 
