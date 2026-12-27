@@ -29,6 +29,10 @@ installer setup, boot fixes, the NVIDIA setup and the update channels.
 - Installs with **Encrypt system** ticked on legacy BIOS, and without internet (22 Dec): the disk is unlocked with the
   passphrase at the start. Use only the letters a to z and digits in the passphrase: the boot menu asks for it with
   an American keyboard layout.
+- All eight app boxes ticked in the installer (27 Dec): all 22 apps are there after the first start. Proton VPN's split
+  tunneling does not start, because it needs kernel headers on Debian; the VPN itself does not.
+- The Secure Boot key for NVIDIA's driver, `tind-gpu secureboot` (27 Dec): Debian's real driver is refused before and
+  accepted after the blue screen, without a card in the machine.
 - NVIDIA's driver following the hardware (22 Dec): removed by the installer without a card, removed and installed with
   Debian's real packages for made-up computers. No real NVIDIA card has been in a Tind computer yet.
 - Hiding NVIDIA's Vulkan file on machines without an NVIDIA card (the logic is tested with faked commands).
