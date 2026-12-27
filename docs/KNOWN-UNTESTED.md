@@ -29,8 +29,9 @@ installer setup, boot fixes, the NVIDIA setup and the update channels.
 - Installs with **Encrypt system** ticked on legacy BIOS, and without internet (22 Dec): the disk is unlocked with the
   passphrase at the start. Use only the letters a to z and digits in the passphrase: the boot menu asks for it with
   an American keyboard layout.
-- All eight app boxes ticked in the installer (27 Dec): all 22 apps are there after the first start. Proton VPN's split
-  tunneling does not start, because it needs kernel headers on Debian; the VPN itself does not.
+- All eight app boxes ticked in the installer (27 Dec): all 22 apps are there after the first start.
+- Proton VPN's split tunneling service (27 Dec, tind-extras 0.1.16): it starts, also after a restart and with Secure Boot
+  on, and it notices when an app starts. The kernel headers it needs come along with Proton VPN. Tested on kernel 6.12.
 - The Secure Boot key for NVIDIA's driver, `tind-gpu secureboot` (27 Dec): Debian's real driver is refused before and
   accepted after the blue screen, without a card in the machine.
 - NVIDIA's driver following the hardware (22 Dec): removed by the installer without a card, removed and installed with
@@ -78,6 +79,8 @@ installer setup, boot fixes, the NVIDIA setup and the update channels.
 - **Silent updates for Flatpak apps, Signal, VS Code, Claude Desktop and Proton VPN** (24 Dec): the build checks that they
   are switched on. The updates themselves were tried against stand-in repositories only. Whether a Proton VPN update
   interrupts a connection that is up is not known.
+- **Proton VPN's split tunneling with a real account** (27 Dec): whether a chosen app really goes past the VPN, also with the
+  Tind-VPN on, and whether it works on a kernel from backports.
 - **The News reader box** (NewsFlash and nyhet'r, 22 Nov): NewsFlash from Flathub logs in to nyhet'r and follows the
   dark theme on Morten's desktop (tried by hand, through the Tind-VPN). The box script and `tind-feeds` are checked
   with faked commands. Not yet run: the box installed through Tind Apps on a real machine, the first-run notice, what

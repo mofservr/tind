@@ -8,6 +8,6 @@ SCRIPT="/usr/lib/tind/setup-security"
 #   size: the download in MB, a rough guess. Only used to estimate the time left while installing.
 APPS="
 bitwarden|Bitwarden|Password manager|flatpak:com.bitwarden.desktop|150
-protonvpn|Proton VPN|VPN app, from Proton’s repository|apt:proton-vpn-gnome-desktop|60
+protonvpn|Proton VPN|VPN app, from Proton’s repository|apt:proton-vpn-gnome-desktop|130
 torbrowser|Tor Browser|Private browsing over the Tor network (downloads Tor Browser on first start)|flatpak:org.torproject.torbrowser-launcher|100
 "

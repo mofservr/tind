@@ -179,8 +179,8 @@ jobs:
             cat logs/daily.log
             [ "$(grep -ac '^DAILY [a-z-]* ok' logs/daily.log)" -ge 4 ] || { echo "DAILY CHECKS: fewer than four passed (see above)"; touch logs/DAILY_FAILED; }
             # Known with every app box ticked: the screen has locked by then, and GNOME switches extensions off behind the lock
-            # screen; Proton's split tunneling needs kernel headers on Debian, the VPN itself does not.
-            known='^$'; [ "$EX" != yes ] || known='^DAILY sleep-guard FAIL .*State: INACTIVE|^DAILY failed-units FAIL me\.proton\.vpn\.split_tunneling\.service *$'
+            # screen.
+            known='^$'; [ "$EX" != yes ] || known='^DAILY sleep-guard FAIL .*State: INACTIVE'
             if grep -a '^DAILY [a-z-]* FAIL' logs/daily.log | grep -avE "$known"; then echo "DAILY CHECKS: the ones above failed"; touch logs/DAILY_FAILED; fi
             grep -aq '^DAILY gpu-driver ok' logs/daily.log || { echo "GPU DRIVER: the installer left NVIDIA's driver on a computer without such a card"; touch logs/GPU_FAILED; }
             if [ "$EX" = yes ]; then
