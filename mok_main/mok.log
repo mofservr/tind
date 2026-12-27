@@ -7,7 +7,7 @@ EFI stub: UEFI Secure Boot is enabled.
 =====MOK-STAGE 1 (6.12.122+deb13-amd64)
 SecureBoot enabled
 CHECK ok: Secure Boot is on
-Fetched 45.3 MB in 2s (24.3 MB/s)
+Fetched 45.3 MB in 2s (19.7 MB/s)
 Reading package lists...
 linux-image-amd64 is already the newest version (6.12.122-1).
 0 upgraded, 0 newly installed, 0 to remove and 1 not upgraded.
@@ -35,7 +35,7 @@ dkms-3.2.2
 74:--list-enrolled
 9:--no-await
 modprobe: ERROR: could not insert 'nvidia_current': Key was rejected by service
-  dmesg: [  151.510836] Loading of module with unavailable key is rejected
+  dmesg: [  122.113527] Loading of module with unavailable key is rejected
 CHECK ok: before: Secure Boot refuses the module
 spawn tind-gpu secureboot
 Making this computer's signing key
@@ -46,7 +46,7 @@ Sign command: /lib/modules/6.12.122+deb13-amd64/build/scripts/sign-file
 Signing key: /var/lib/dkms/mok.key
 Public certificate (MOK): /var/lib/dkms/mok.pub
 
-Building module(s)..................... done.
+Building module(s)....................... done.
 Signing module /var/lib/dkms/nvidia-current/550.163.01/build/nvidia.ko
 Signing module /var/lib/dkms/nvidia-current/550.163.01/build/nvidia-modeset.ko
 Signing module /var/lib/dkms/nvidia-current/550.163.01/build/nvidia-drm.ko
@@ -59,21 +59,21 @@ Installing /lib/modules/6.12.122+deb13-amd64/updates/dkms/nvidia-current-uvm.ko.
 Installing /lib/modules/6.12.122+deb13-amd64/updates/dkms/nvidia-current-peermem.ko.xz
 Running depmod.... done.
 
-Choose a one-time password and type it twice. You need it once, after the restart.
+Choose a one-time password and type it twice (nothing shows while you type). You need it once, after the restart.
 Use only the letters a to z and digits: that screen has an American keyboard.
 input password: 
 input password again: 
 
 Now restart. A blue screen waits 10 seconds for you:
   1. Press any key
-  2. Choose Enroll MOK, then Continue, then Yes
-  3. Type the password, then choose Reboot
+  2. With the arrow keys and Enter, choose Enroll MOK, then Continue, then Yes
+  3. Type the password (nothing shows while you type) and press Enter, then choose Reboot
 If you miss it, run this again.
 CHECK ok: tind-gpu secureboot finishes without an error (exit 0)
-signing key before 10:99:E7:CA:47:DF:45:2F:60:EB:A7:62:12:9F:29:8E:8B:6A:42:21
-signing key after  4D:C2:BA:9C:56:6E:CC:04:3F:F2:59:C5:E2:1C:06:78:2D:B4:AE:D0
+signing key before 34:C8:78:1B:B6:B5:3C:38:3C:FD:D1:FE:6D:23:ED:1B:49:9C:C3:D4
+signing key after  60:5B:1A:D9:D0:8A:3D:F4:3E:B7:17:E3:93:11:E9:66:4B:7C:01:09
 CHECK ok: the module is signed with this computer's own key
-SHA1 Fingerprint: e4:0b:5a:8b:23:c3:d0:b7:56:f6:3d:ad:d1:f0:69:ab:20:21:36:cd
+SHA1 Fingerprint: a7:90:e1:24:db:3c:82:95:f2:f6:4f:9f:f2:ed:df:67:d7:3d:7b:84
         Subject: CN=DKMS module signing key
 CHECK ok: the key waits for the blue screen
 =====MOK-REBOOT
@@ -92,11 +92,11 @@ SecureBoot enabled
 /var/lib/dkms/mok.pub is already enrolled
 CHECK ok: after: the key is enrolled
 modprobe: ERROR: could not insert 'nvidia_current': No such device
-  dmesg: [    8.575330] nvidia: module license 'NVIDIA' taints kernel.
-  dmesg: [    8.577003] nvidia: module license taints kernel.
-  dmesg: [    9.050198] nvidia-nvlink: Nvlink Core is being initialized, major device number 242
-  dmesg: [    9.053583] NVRM: No NVIDIA GPU found.
-  dmesg: [    9.056584] nvidia-nvlink: Unregistered Nvlink Core, major device number 242
+  dmesg: [    8.871763] nvidia: module license 'NVIDIA' taints kernel.
+  dmesg: [    8.874264] nvidia: module license taints kernel.
+  dmesg: [    9.605920] nvidia-nvlink: Nvlink Core is being initialized, major device number 240
+  dmesg: [    9.607760] NVRM: No NVIDIA GPU found.
+  dmesg: [    9.610499] nvidia-nvlink: Unregistered Nvlink Core, major device number 240
 CHECK ok: after: Secure Boot accepts the module
 CHECK ok: after: the module looks for a card and finds none
 The key is enrolled already. Restart if the driver is not in use yet.
