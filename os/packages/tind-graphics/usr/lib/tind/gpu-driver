@@ -42,10 +42,14 @@ OURS='^nvidia-(driver|driver-full|driver-libs|kernel-dkms|open-kernel-dkms|vulka
 # installed packages, also half installed ones; the computer's own architecture has no suffix, as in apt's output
 packages() { dpkg-query -W -f='${db:Status-Abbrev} ${binary:Package}\n' 2>/dev/null | awk '$1 !~ /^.[nc]/ {print $2}' | sed "s/:$(dpkg --print-architecture)\$//" | sort -u; }
 nvidia_packages() { packages | grep -E "$NAMES" | grep -v '^nvidia-detect'; }
-# dkms and the kernel headers, unless another module needs them or somebody installed them by hand
+# true when the headers were asked for on their own: by hand, or with Proton VPN (setup-security)
+headers_wanted() { installed linux-headers-amd64 && apt-mark showmanual 2>/dev/null | grep -qx linux-headers-amd64; }
+# dkms and the kernel headers, unless another module needs them or somebody asked for them
 tools() {
+    local which='^(dkms|linux-headers-.*|linux-kbuild-.*)$'
     packages | grep -E -- '-dkms(:|$)' | grep -qv '^nvidia-' && return
-    comm -12 <(packages | grep -E '^(dkms|linux-headers-.*|linux-kbuild-.*)$') <(apt-mark showauto 2>/dev/null | sort -u)
+    if headers_wanted; then which='^dkms$'; fi
+    comm -12 <(packages | grep -E "$which") <(apt-mark showauto 2>/dev/null | sort -u)
 }
 gone() { awk '$1 == "Remv" || $1 == "Purg" {print $2}' | sort -u; }
 
@@ -75,7 +79,8 @@ remove() {
 }
 
 install_driver() {
-    local want=(nvidia-driver nvidia-kernel-dkms nvidia-vulkan-icd nvidia-settings linux-headers-amd64) try
+    local want=(nvidia-driver nvidia-kernel-dkms nvidia-vulkan-icd nvidia-settings linux-headers-amd64) try keep=""
+    if headers_wanted; then keep=1; fi
     # 32-bit libraries for Steam and Wine, as in setup-gaming
     if dpkg --print-foreign-architectures | grep -qx i386 && { installed steam-installer || installed wine32:i386; }; then want+=(nvidia-driver-libs:i386); fi
     # after a failed build, only try again when the kernel changed
@@ -87,7 +92,8 @@ install_driver() {
     fi
     if "${APT[@]}" install "${want[@]}"; then
         # not "installed by hand": tind-graphics recommends them, and they may go again
-        apt-mark auto nvidia-driver nvidia-kernel-dkms nvidia-vulkan-icd nvidia-settings linux-headers-amd64 >/dev/null 2>&1
+        apt-mark auto nvidia-driver nvidia-kernel-dkms nvidia-vulkan-icd nvidia-settings >/dev/null 2>&1
+        [ -n "$keep" ] || apt-mark auto linux-headers-amd64 >/dev/null 2>&1
         rm -f "$STATE/gpu-driver-failed"; say installed; log "NVIDIA's driver installed: it is used after a restart"; return 0
     fi
     # never leave apt broken: take it out again and stay on the open driver

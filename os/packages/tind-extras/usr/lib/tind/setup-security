@@ -7,6 +7,29 @@ set -euo pipefail
 . /usr/lib/tind/extras-lib.sh
 need_root
 pick_apps "bitwarden protonvpn torbrowser" "$@"
+# Proton's split tunneling builds a small program for the running kernel when its service starts. On Debian that needs the
+# kernel headers, and Proton leaves them to the user (protonvpn.com/support/linux-vpn-debian-ubuntu). linux-headers-amd64
+# follows every kernel update. Without the headers only split tunneling is missing, so a failure here stops nothing.
+kernel_headers() {
+    local v run; run="$(uname -r)"
+    # the version of the installed kernel package: a kernel from backports gets the headers from there too
+    v="$(dpkg-query -W -f='${Version}' linux-image-amd64 2>/dev/null)" || v=""
+    if [ -n "$v" ] && apt-cache madison linux-headers-amd64 | awk '{print $3}' | grep -qxF "$v"; then
+        apt_install "linux-headers-amd64=$v" || return 1
+    else
+        apt_install linux-headers-amd64 || return 1
+    fi
+    apt-mark manual linux-headers-amd64 >/dev/null     # they stay when NVIDIA's driver goes (gpu-driver)
+    # the running kernel can be older than the package: its own headers, until the next restart
+    if [ ! -e "/lib/modules/$run/build" ]; then
+        if apt-cache show "linux-headers-$run" >/dev/null 2>&1 && apt_install "linux-headers-$run"; then
+            apt-mark auto "linux-headers-$run" >/dev/null
+        else
+            echo "No headers for the running kernel $run: split tunneling works after the next kernel update and a restart."
+        fi
+    fi
+}
+
 echo "== Tind: security setup"
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 if want bitwarden; then optional "Bitwarden" flatpak_install com.bitwarden.desktop; fi
@@ -21,7 +44,12 @@ if want protonvpn; then
     echo "$PROTON_RELEASE_SHA256  $tmp/protonvpn-release.deb" | sha256sum -c -
     dpkg -i "$tmp/protonvpn-release.deb"
     apt-get update
+    optional "Kernel headers for Proton VPN's split tunneling" kernel_headers
     apt-get install -y proton-vpn-gnome-desktop
+    # Proton VPN was here before the headers: its service has given up, so start it again
+    if systemctl is-failed --quiet me.proton.vpn.split_tunneling.service 2>/dev/null; then
+        optional "Proton VPN's split tunneling service" systemctl restart me.proton.vpn.split_tunneling.service
+    fi
 fi
 if want torbrowser; then optional "Tor Browser" flatpak_install org.torproject.torbrowser-launcher; fi
 echo "== Tind: security setup done"

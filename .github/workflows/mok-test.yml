@@ -1,11 +1,12 @@
-name: mok-test
-# The Secure Boot key for NVIDIA's driver (tind-gpu secureboot) in a Debian 13 virtual machine with Secure Boot on: refused
-# before, accepted after the blue MOK screen. No NVIDIA card needed (os/ci/mok/guest says why). Runs when tind-graphics or
-# the test changes, and by hand. About 15 minutes; logs in mok_<branch> on ci-logs.
+name: vm-tests
+# What only a real start-up can show, in a Debian 13 virtual machine with Secure Boot on (os/ci/vm/run):
+#   mok     the Secure Boot key for NVIDIA's driver, without a card (os/ci/mok/guest says why that works)
+#   proton  Proton VPN's split tunneling service, with and without kernel headers (os/ci/proton/guest)
+# Runs when one of the parts changes, and by hand. Logs in mok_<branch> and proton_<branch> on ci-logs.
 on:
   push:
     branches-ignore: [ci-logs]
-    paths: ['os/packages/tind-graphics/**', 'os/ci/mok/**', '.github/workflows/mok-test.yml']
+    paths: ['os/packages/tind-graphics/**', 'os/packages/tind-extras/usr/lib/tind/setup-security', 'os/packages/tind-extras/usr/lib/tind/extras-lib.sh', 'os/ci/mok/**', 'os/ci/proton/**', 'os/ci/vm/**', '.github/workflows/mok-test.yml']
   workflow_dispatch:
 
 defaults:
@@ -13,11 +14,16 @@ defaults:
     shell: bash
 
 concurrency:
-  group: mok-test
+  group: vm-tests
   cancel-in-progress: false
 
 jobs:
-  mok:
+  vm:
+    name: ${{ matrix.test }}
+    strategy:
+      fail-fast: false
+      matrix:
+        test: [mok, proton]
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
@@ -31,11 +37,16 @@ jobs:
           base=https://cloud.debian.org/images/cloud/trixie/latest
           curl -fsSL --retry 3 -o debian-13-generic-amd64.qcow2 "$base/debian-13-generic-amd64.qcow2"
           curl -fsSL --retry 3 "$base/SHA512SUMS" | grep ' debian-13-generic-amd64.qcow2$' | sha512sum -c -
-      - name: Enrol the key and load the module
+      - name: Run the test
         run: |
-          find os/packages/tind-graphics -type d -exec chmod 755 {} +
-          dpkg-deb --root-owner-group --build os/packages/tind-graphics tind-graphics.deb
-          os/ci/mok/run debian-13-generic-amd64.qcow2 tind-graphics.deb logs 2>&1 | tee run.log
+          case ${{ matrix.test }} in
+            mok)
+              find os/packages/tind-graphics -type d -exec chmod 755 {} +
+              dpkg-deb --root-owner-group --build os/packages/tind-graphics tind-graphics.deb
+              files=(tind-graphics.deb) ;;
+            proton) files=(os/packages/tind-extras/usr/lib/tind/setup-security os/packages/tind-extras/usr/lib/tind/extras-lib.sh) ;;
+          esac
+          os/ci/vm/run debian-13-generic-amd64.qcow2 logs os/ci/${{ matrix.test }}/guest "${files[@]}" 2>&1 | tee run.log
       - name: Push logs to ci-logs branch
         if: always()
         env:
@@ -45,12 +56,12 @@ jobs:
         run: |
           set -eu
           git clone -q --depth 1 --branch ci-logs "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" out
-          d="out/mok_${GH_REF//\//_}"
+          d="out/${{ matrix.test }}_${GH_REF//\//_}"
           rm -rf "$d"; mkdir -p "$d"
           printf 'ref: %s\nsha: %s\nrun: %s\n' "$GH_REF" "$GH_SHA" "$GH_RUN" > "$d/STATUS"
-          cp run.log logs/mok.log logs/*.png "$d/" 2>/dev/null || true
+          cp run.log logs/vm.log logs/*.png "$d/" 2>/dev/null || true
           [ ! -e logs/serial.log ] || gzip -9 -c logs/serial.log > "$d/serial.log.gz"
           cd out; git config user.name ci; git config user.email ci@users.noreply.github.com
-          git add -A; git commit -qm "mok logs run $GH_RUN" || exit 0
+          git add -A; git commit -qm "${{ matrix.test }} logs run $GH_RUN" || exit 0
           ok=no; for n in 1 2 3 4 5; do if git pull -q --rebase origin ci-logs && git push -q origin ci-logs; then ok=yes; break; fi; git rebase --abort 2>/dev/null || true; sleep $((n * 3)); done
           [ "$ok" = yes ] || echo "::warning::the logs could not be pushed to ci-logs"

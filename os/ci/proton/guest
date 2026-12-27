@@ -1,0 +1,45 @@
+#!/bin/bash
+# Proton VPN's split tunneling service with and without the kernel headers that setup-security installs. Runs in a Debian 13
+# virtual machine with Secure Boot on (os/ci/vm/run), once per boot, and reports on the second serial port. No Proton
+# account: whether the traffic of an app really goes past the VPN is not tested here.
+exec >/dev/ttyS1 2>&1 </dev/null
+export DEBIAN_FRONTEND=noninteractive LC_ALL=C HOME=/root PATH=/usr/sbin:/usr/bin:/sbin:/bin
+cd / || exit 1
+stage="$(cat /var/lib/vm-stage 2>/dev/null || echo 1)"
+echo; echo "=====VM-STAGE $stage ($(uname -r))"
+S=me.proton.vpn.split_tunneling.service
+check() { if [ "$2" = yes ]; then echo "CHECK ok: $1"; else echo "CHECK FAILED: $1"; fi; }
+next() { echo "$1" > /var/lib/vm-stage; sync; echo "=====VM-REBOOT"; sleep 1; systemctl reboot; exit 0; }
+finish() { echo "=====VM-END"; sync; sleep 1; systemctl poweroff; exit 0; }
+state() { sleep 15; systemctl show -p ActiveState,SubState,Result,NRestarts "$S" | tr '\n' ' '; echo; journalctl -b -u "$S" --no-pager -o cat | tail -12 | cut -c1-220 | sed 's/^/  service: /'; }
+headers() { dpkg-query -W -f='${db:Status-Abbrev} ${Package} ${Version} ${Installed-Size} KB\n' 'linux-headers-*' 'linux-kbuild-*' 2>/dev/null | grep '^ii'; }
+
+case "$stage" in
+1)  mokutil --sb-state
+    check "Secure Boot is on" "$(mokutil --sb-state | grep -q 'SecureBoot enabled' && echo yes)"
+    apt-get update -q | tail -2
+    apt-get install -y -q linux-image-amd64 systemd-resolved 2>&1 | tail -2
+    next 2 ;;
+2)  install -D -m 755 /root/vm/setup-security /usr/lib/tind/setup-security; install -m 644 /root/vm/extras-lib.sh /usr/lib/tind/extras-lib.sh
+    check "no headers before" "$([ -z "$(headers)" ] && echo yes)"
+    df -k --output=used / | tail -1
+    /usr/lib/tind/setup-security protonvpn > /root/setup.log 2>&1; rc=$?
+    grep -iE 'need to get|disk space|newly installed|warning|headers' /root/setup.log | cut -c1-200 | head -20
+    check "Tind Apps' script ends without an error (exit $rc)" "$([ "$rc" = 0 ] && echo yes)"
+    headers
+    check "headers for the running kernel are there" "$([ -e "/lib/modules/$(uname -r)/build" ] && echo yes)"
+    state; dpkg-query -W 'proton*' 'python3-proton*' 'python3-bpfcc'
+    echo "-- how it starts"; systemctl cat "$S"; d="$(python3 -c 'import proton.vpn.daemon as d; print(list(d.__path__)[0])')"; find "$d" -name "*.py" -exec wc -l {} +
+    cat "$d"/split_tunneling/__main__.py "$d"/split_tunneling/apps/process_monitor.py 2>/dev/null
+    check "the service runs" "$(systemctl is-active -q "$S" && echo yes)"
+    next 3 ;;
+3)  state
+    check "the service runs after a restart" "$(systemctl is-active -q "$S" && echo yes)"
+    # as on a computer that got Proton VPN before 27 Dec
+    apt-get purge -y -q 'linux-headers-*' 'linux-kbuild-*' 2>&1 | tail -2
+    systemctl restart "$S"; state
+    check "without the headers the service does not run" "$(systemctl is-active -q "$S" || echo yes)"
+    /usr/lib/tind/setup-security protonvpn > /root/setup.log 2>&1; rc=$?; tail -3 /root/setup.log; state
+    check "running Tind Apps' script again repairs it, without a restart (exit $rc)" "$([ "$rc" = 0 ] && systemctl is-active -q "$S" && echo yes)"
+    finish ;;
+esac

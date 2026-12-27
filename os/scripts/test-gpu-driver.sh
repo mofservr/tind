@@ -156,6 +156,13 @@ want "another kernel module: the build tools stay" all xone-dkms dkms gcc linux-
 root dev; hw amd; apti tind-graphics gcc make; apt-mark manual gcc make > /dev/null; run auto; want "a compiler installed by hand stays" all gcc make
 root hdr; hw amd; apti tind-graphics; apt-mark manual linux-headers-6.12 >/dev/null; run auto; want "headers installed by hand: they stay with their tools, the driver goes" all linux-headers-6.12 linux-kbuild-6.12
 want "headers installed by hand: the driver is gone" none nvidia-driver nvidia-kernel-dkms
+HEADERS="linux-headers-amd64 linux-headers-6.12 linux-kbuild-6.12"     # as setup-security does for Proton VPN
+root proton; hw amd; apti tind-graphics; apt-mark manual linux-headers-amd64 >/dev/null; run auto
+want "headers for Proton VPN: they stay" all $HEADERS
+want "headers for Proton VPN: the driver and dkms go" none nvidia-driver nvidia-kernel-dkms dkms
+hw new; run auto; want "headers for Proton VPN, a card is added: the driver is installed" all nvidia-driver nvidia-kernel-dkms dkms
+hw amd; run forget; want "headers for Proton VPN: they stay after tind-gpu remove-driver" all $HEADERS
+want "headers for Proton VPN: remove-driver takes the driver and dkms" none nvidia-driver nvidia-kernel-dkms dkms
 
 echo "-- the driver does not build"
 root bad; hw amd; apti tind-graphics; run auto; hw new

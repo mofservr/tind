@@ -1,36 +1,38 @@
 #!/bin/bash
-# The Secure Boot key for NVIDIA's driver (tind-gpu secureboot), end to end in a virtual machine:
-# Debian 13's own cloud image with Secure Boot on, Debian's NVIDIA module, the blue MOK screen driven by keyboard.
-#   os/ci/mok/run IMAGE.qcow2 tind-graphics.deb LOGDIR
-# Needs qemu-system-x86, qemu-utils, ovmf, genisoimage, socat, imagemagick. Stages and checks: os/ci/mok/guest.
+# A test in a virtual machine: Debian 13's own cloud image with Secure Boot on, for what a container cannot show.
+#   os/ci/vm/run IMAGE.qcow2 LOGDIR GUEST [FILE...]
+# GUEST runs as root at every start, with the FILEs beside it in /root/vm. It reports on the second serial port:
+# "=====VM-REBOOT" before a restart, "=====VM-END" when done, "CHECK ok/FAILED" lines, and "=====VM-ENROL" when the next
+# start brings the blue MOK screen (password tindmok1), which is then answered by keyboard. Green when every check in GUEST passed.
+# Needs qemu-system-x86, qemu-utils, ovmf, genisoimage, socat, imagemagick. Used by os/ci/mok and os/ci/proton.
 set -u
-image="$1"; deb="$2"; logs="$3"; here="$(cd "$(dirname "$0")" && pwd)"
+image="$1"; logs="$2"; guest="$3"; shift 3
 mkdir -p "$logs"; logs="$(cd "$logs" && pwd)"; w="$(mktemp -d)"
 [ -e /dev/kvm ] && sudo chmod 666 /dev/kvm
 if [ -w /dev/kvm ]; then accel="-enable-kvm -cpu host"; else accel="-cpu max"; fi; echo "accel: $accel"
 qemu-img create -q -f qcow2 -b "$(readlink -f "$image")" -F qcow2 "$w/disk.qcow2" 24G
 cp /usr/share/OVMF/OVMF_VARS_4M.ms.fd "$w/vars.fd"
-mkdir "$w/seed"; cp "$here/guest" "$w/seed/guest"; cp "$deb" "$w/seed/tind-graphics.deb"
-echo 'instance-id: mok' > "$w/seed/meta-data"
+mkdir "$w/seed"; cp "$guest" "$w/seed/guest"; [ "$#" -eq 0 ] || cp "$@" "$w/seed/"
+echo 'instance-id: vm-test' > "$w/seed/meta-data"
 cat > "$w/seed/user-data" <<'X'
 #cloud-config
 write_files:
-  - path: /etc/systemd/system/mok-test.service
+  - path: /etc/systemd/system/vm-test.service
     content: |
       [Unit]
       After=multi-user.target network-online.target cloud-final.service
       Wants=network-online.target
       [Service]
       Type=simple
-      ExecStart=/bin/bash /root/mok/guest
+      ExecStart=/bin/bash /root/vm/guest
       [Install]
       WantedBy=multi-user.target
 runcmd:
-  - mkdir -p /root/mok /mnt/seed
+  - mkdir -p /root/vm /mnt/seed
   - mount -o ro /dev/disk/by-label/cidata /mnt/seed
-  - cp /mnt/seed/guest /mnt/seed/tind-graphics.deb /root/mok/
-  - systemctl enable mok-test.service
-  - systemctl start --no-block mok-test.service
+  - cp -r /mnt/seed/. /root/vm/
+  - systemctl enable vm-test.service
+  - systemctl start --no-block vm-test.service
 X
 genisoimage -quiet -output "$w/seed.iso" -volid cidata -joliet-long -rock "$w/seed"
 
@@ -71,17 +73,17 @@ for boot in $(seq 1 8); do
         -chardev file,id=rep,path="$logs/report.log",append=on -chardev file,id=ser,path="$logs/serial.log",append=on -serial chardev:ser -serial chardev:rep \
         -monitor "unix:$w/mon.sock,server,nowait" &
     pid=$!
-    if grep -q 'MOK-STAGE 2' "$logs/report.log" && ! grep -q 'MOK-STAGE 3' "$logs/report.log" && [ "$enrolled" = no ]; then
+    if grep -q '=====VM-ENROL' "$logs/report.log" && [ "$enrolled" = no ]; then
         pos="$before"
         if enrol; then enrolled=yes; echo "== enrolled"; else echo "== the key was not enrolled"; failed=yes; mon quit; fi
     fi
     wait "$pid"
-    grep -q 'MOK-END' "$logs/report.log" && break
+    grep -q 'VM-END' "$logs/report.log" && break
     [ "$failed" = no ] || break
 done
 kill "$tailpid"
-tr -d '\r' < "$logs/report.log" > "$logs/mok.log"
-echo "== result"; grep '^CHECK' "$logs/mok.log"
-good="$(grep -c '^CHECK ok' "$logs/mok.log")"; bad="$(grep -c '^CHECK FAILED' "$logs/mok.log")"; all="$(grep -c 'check "' "$here/guest")"
+tr -d '\r' < "$logs/report.log" > "$logs/vm.log"
+echo "== result"; grep '^CHECK' "$logs/vm.log"
+good="$(grep -c '^CHECK ok' "$logs/vm.log")"; bad="$(grep -c '^CHECK FAILED' "$logs/vm.log")"; all="$(grep -c 'check "' "$guest")"
 rm -rf "$w"
-if [ "$bad" = 0 ] && [ "$good" = "$all" ] && grep -q 'MOK-END' "$logs/mok.log"; then echo "mok test: all $good checks passed"; else echo "mok test: FAILED ($good of $all passed)"; exit 1; fi
+if [ "$bad" = 0 ] && [ "$good" = "$all" ] && grep -q 'VM-END' "$logs/vm.log"; then echo "vm test: all $good checks passed"; else echo "vm test: FAILED ($good of $all passed)"; exit 1; fi
