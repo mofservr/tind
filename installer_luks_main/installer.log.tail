@@ -1,5 +1,5 @@
 KVM: yes
-Formatting '/home/runner/work/tind/tind/disk.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=32212254720 lazy_refcounts=off refcount_bits=16
+Formatting '/home/runner/work/tind/tind/disk.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=53687091200 lazy_refcounts=off refcount_bits=16
 firmware: uefi  encrypted: yes  extras: no
 Secure Boot: ON (OVMF secboot code, Microsoft keys)
 == phase 1: live ISO, drive the installer
@@ -105,12 +105,12 @@ Secure Boot: ON (OVMF secboot code, Microsoft keys)
 99 {'shot': '50-install-16'}
 100 {'wait': 60}
 101 {'shot': '50-install-17'}
-disk used after install: 7955382272 bytes
+disk used after install: 8320638976 bytes
 == the root partition on the disk itself
 NAME      SIZE FSTYPE
-nbd0       30G 
+nbd0       50G 
 ├─nbd0p1  300M vfat
-├─nbd0p2 21.4G crypto_LUKS
+├─nbd0p2 41.4G crypto_LUKS
 └─nbd0p3  8.3G crypto_LUKS
 /dev/nbd0p1: vfat
 /dev/nbd0p2: crypto_LUKS
@@ -135,8 +135,8 @@ ENCRYPTED: yes, and no plain ext4 or swap
 14 {'wait': 90}
 15 {'shot': '604-installed-04'}
 16 {'wait': 90}
-disk size: 8.26 GiB
-    disk size: 8.26 GiB
+disk size: 9 GiB
+    disk size: 9 GiB
 == daily-machine checks of the installed system (roadmap d1; the installer test fails if one is not ok)
 DAILY failed-units ok
 DAILY silent-updates-configured ok
