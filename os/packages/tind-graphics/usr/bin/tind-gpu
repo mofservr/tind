@@ -26,7 +26,7 @@ secureboot() {
         [ -d "/lib/modules/$k/build" ] || continue
         [ -n "$serial" ] && [ "$(modinfo -k "$k" -F sig_key "${mod%%/*}" 2>/dev/null | tr -d ':\n')" = "$serial" ] && continue
         echo "Building the NVIDIA driver for kernel $k with this computer's key. This takes a few minutes."
-        dkms remove "$mod" -k "$k" >/dev/null 2>&1
+        dkms remove "$mod" -k "$k" >/dev/null 2>&1 </dev/null
         dkms install "$mod" -k "$k" </dev/null || { echo "The driver could not be built for kernel $k."; return 1; }
     done <<<"$mods"
 

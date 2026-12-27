@@ -1,8 +1,9 @@
 #!/bin/bash
-# Runs in the Debian 13 virtual machine of the mok test (os/ci/mok/run), once per boot, and reports on the serial port.
+# Runs in the Debian 13 virtual machine of the mok test (os/ci/mok/run), once per boot, and reports on the second serial
+# port (the first has the login prompt, which cuts off everybody else when it starts).
 # NVIDIA's real kernel module, no NVIDIA card: a module whose key is refused and a module that finds no card give
 # different errors, and that is the difference this test looks for.
-exec >/dev/ttyS0 2>&1
+exec >/dev/ttyS1 2>&1 </dev/null
 export DEBIAN_FRONTEND=noninteractive LC_ALL=C HOME=/root PATH=/usr/sbin:/usr/bin:/sbin:/bin
 cd / || exit 1
 stage="$(cat /var/lib/mok-stage 2>/dev/null || echo 1)"
@@ -35,7 +36,7 @@ case "$stage" in
     out="$(load)"; echo "$out"
     check "before: Secure Boot refuses the module" "$(refused "$out")"
     cat > /root/mok/answer <<'X'
-set timeout 1500
+set timeout 600
 spawn tind-gpu secureboot
 expect { -nocase "input password*:" {} timeout { exit 9 } eof { exit 8 } }
 send "tindmok1\r"
@@ -45,6 +46,7 @@ expect eof
 exit [lindex [wait] 3]
 X
     expect /root/mok/answer; rc=$?
+    [ "$rc" = 0 ] || ps -eo pid,ppid,etimes,stat,args | grep -vE '\]$' | tail -30
     check "tind-gpu secureboot finishes without an error (exit $rc)" "$([ "$rc" = 0 ] && echo yes)"
     new="$(modinfo -F sig_key nvidia-current)"; echo "signing key before $old"; echo "signing key after  $new"
     check "the module is signed with this computer's own key" "$([ -n "$new" ] && [ "$new" != "$old" ] && [ "${new//:/}" = "$(openssl x509 -inform DER -in /var/lib/dkms/mok.pub -noout -serial | cut -d= -f2)" ] && echo yes)"

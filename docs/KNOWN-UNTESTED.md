@@ -1,7 +1,7 @@
 # What Tind has and has not been tested on
 
 Plain words, for friends and for the release notes. "Tested" means it ran on a real machine, not only in the
-automatic build tests. Last updated 23 December 2026 (Tind 1.1, Stetind).
+automatic build tests. Last updated 27 December 2026 (Tind 1.1, Stetind).
 
 Tind is Debian 13 with a thin layer on top. Hardware support itself (graphics, Wi-Fi, Bluetooth, sound, laptops,
 printers) comes from Debian and is not retested here. This list covers only what Tind changes: its packages, the
@@ -12,10 +12,12 @@ installer setup, boot fixes, the NVIDIA setup and the update channels.
 - **Desktop, AMD Radeon RX 6700, legacy BIOS boot.** Daily use, games (Lutris, Wine, Steam), the always-on tunnel to
   servr.no, and a silent update arriving through the daily timers.
 - **ASUS VivoBook X412DA laptop, AMD Ryzen 3 3200U, UEFI with Secure Boot.** A clean install of Tind 0.4 with the default
-  options, Wi-Fi, Bluetooth, sound, webcam, suspend and battery, a silent update, and the accent colours.
-
+  options, Wi-Fi, Bluetooth, sound, webcam, suspend and battery, a silent update, and the accent colours. Also an install
+  with **Encrypt system** ticked.
 - **Lenovo Yoga Slim 7 14APU8 laptop, AMD Ryzen 7 7840S.** Daily use since December 2026. Sleep needs one fix from
   `tind-fix` (a fault in the laptop's BIOS); with it the laptop sleeps properly.
+- **The Tind-VPN** (tind-wireguard 0.3.4): on two laptops, at home, on guest Wi-Fi and on a phone's hotspot, also moving
+  from one to another.
 - **The hotkey set** (28 Oct), including Super+G for Lutris and Super+J for the news reader (22 Dec).
 - **The sleep guard** (22 Dec): Suspend in the menu, the automatic timer and the power button, with Steam and Claude
   Desktop open. See `docs/SLEEP-GUARD.md`.
@@ -24,14 +26,14 @@ installer setup, boot fixes, the NVIDIA setup and the update channels.
 
 - Installs on UEFI, with and without Secure Boot, and on legacy BIOS; the optional app boxes ("extras").
 - The first-boot step that turns on Debian's non-free packages, and the Stetind default wallpaper.
-- Installs with **Encrypt system** ticked (22 Dec), on UEFI and legacy BIOS, without internet: the disk is unlocked with
-  the passphrase at the start. Use only the letters a to z and digits in the passphrase: the boot menu asks for it with
+- Installs with **Encrypt system** ticked on legacy BIOS, and without internet (22 Dec): the disk is unlocked with the
+  passphrase at the start. Use only the letters a to z and digits in the passphrase: the boot menu asks for it with
   an American keyboard layout.
 - NVIDIA's driver following the hardware (22 Dec): removed by the installer without a card, removed and installed with
   Debian's real packages for made-up computers. No real NVIDIA card has been in a Tind computer yet.
 - Hiding NVIDIA's Vulkan file on machines without an NVIDIA card (the logic is tested with faked commands).
-- The tunnel to servr.no (23 Dec, tind-wireguard 0.3.4): following you between networks and staying off when you
-  switch it off (tested with faked commands), saying so when the server does not answer, and handing `servr.no` names
+- The tunnel to servr.no (23 Dec, tind-wireguard 0.3.4): staying off when you switch it off (tested with faked
+  commands), saying so when the server does not answer, and handing `servr.no` names
   back to the network's own DNS while the server is silent, so updates keep coming (also tested with a real tunnel and
   real DNS servers in a test machine).
 - The DNS warning in `tind-report` and the daily checks: it names a network link that carries the internet but has no
@@ -41,8 +43,7 @@ installer setup, boot fixes, the NVIDIA setup and the update channels.
 
 ## Not tested by anyone yet
 
-- **Any real NVIDIA card**: Debian's driver (550), the nouveau fallback for older cards, and the Secure Boot key step
-  NVIDIA needs.
+- **Any real NVIDIA card**: Debian's driver (550) and the nouveau fallback for older cards.
 - **A fresh install on a legacy-BIOS machine** from the finished installer.
 - **The optional app boxes on a fresh install on real hardware.**
 - **The top bar's workspace numbers on a second monitor**, and hotkeys on a machine whose user had already changed them.

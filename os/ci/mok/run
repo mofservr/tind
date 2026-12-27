@@ -54,27 +54,29 @@ enrol() {
     for c in t i n d m o k 1; do press "$c" 0.3; done; press ret 2; shot mok-done
     press ret 2                                     # Reboot
 }
-enrolled=no; : > "$logs/serial.log"
+enrolled=no; : > "$logs/serial.log"; : > "$logs/report.log"
+tail -f "$logs/report.log" & tailpid=$!
 for boot in $(seq 1 8); do
     echo "== boot $boot"
     # shellcheck disable=SC2086
-    timeout 2700 qemu-system-x86_64 $accel -machine q35,smm=on -global driver=cfi.pflash01,property=secure,value=on -m 6144 -smp "$(nproc)" \
+    timeout 1200 qemu-system-x86_64 $accel -machine q35,smm=on -global driver=cfi.pflash01,property=secure,value=on -m 6144 -smp "$(nproc)" \
         -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.secboot.fd -drive if=pflash,format=raw,file="$w/vars.fd" \
         -drive file="$w/disk.qcow2",if=virtio,format=qcow2 -drive file="$w/seed.iso",media=cdrom,readonly=on \
         -nic user,model=virtio-net-pci -vga std -display none -no-reboot \
-        -chardev file,id=ser,path="$logs/serial.log",append=on -serial chardev:ser \
+        -chardev file,id=rep,path="$logs/report.log",append=on -chardev file,id=ser,path="$logs/serial.log",append=on -serial chardev:ser -serial chardev:rep \
         -monitor "unix:$w/mon.sock,server,nowait" &
     pid=$!
-    if grep -q 'MOK-STAGE 2' "$logs/serial.log" && [ "$enrolled" = no ]; then
+    if grep -q 'MOK-STAGE 2' "$logs/report.log" && [ "$enrolled" = no ]; then
         for _ in $(seq 1 60); do
             sleep 0.6; if blue; then enrol; enrolled=yes; break; fi
         done
         [ "$enrolled" = yes ] || { echo "the blue screen did not come"; shot no-blue-screen; }
     fi
     wait "$pid"
-    grep -q 'MOK-END' "$logs/serial.log" && break
+    grep -q 'MOK-END' "$logs/report.log" && break
 done
-tr -d '\r' < "$logs/serial.log" | sed -n '/=====MOK-STAGE/,/=====MOK-\(REBOOT\|END\)/p' > "$logs/mok.log"; cat "$logs/mok.log"
+kill "$tailpid"
+tr -d '\r' < "$logs/report.log" > "$logs/mok.log"
 echo "== result"; grep '^CHECK' "$logs/mok.log"
 good="$(grep -c '^CHECK ok' "$logs/mok.log")"; bad="$(grep -c '^CHECK FAILED' "$logs/mok.log")"; all="$(grep -c 'check "' "$here/guest")"
 rm -rf "$w"
