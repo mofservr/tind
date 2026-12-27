@@ -33,14 +33,23 @@ case "$stage" in
     out="$(load)"; echo "$out"
     check "before: Secure Boot refuses the module" "$(refused "$out")"
     cat > /root/mok/answer <<'X'
-# mokutil throws away what is typed in the moment it asks: wait a little, as a person does
 set timeout 600
 spawn tind-gpu secureboot
-expect { -nocase "input password*:" {} timeout { exit 9 } eof { exit 8 } }
-sleep 2; send "tindmok1\r"
-expect { -nocase "input password again*:" {} timeout { exit 9 } eof { exit 8 } }
-sleep 2; send "tindmok1\r"
-expect { eof {} timeout { exit 7 } }
+# each block over several lines: on one line, expect takes the whole block for the text to wait for
+foreach prompt {"input password: " "input password again: "} {
+    expect {
+        $prompt {}
+        timeout { exit 9 }
+        eof { exit 8 }
+    }
+    # mokutil throws away what is typed in the moment it asks
+    sleep 1
+    send "tindmok1\r"
+}
+expect {
+    eof {}
+    timeout { exit 7 }
+}
 exit [lindex [wait] 3]
 X
     expect /root/mok/answer; rc=$?
