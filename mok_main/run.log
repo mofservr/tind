@@ -9,7 +9,7 @@ EFI stub: UEFI Secure Boot is enabled.
 =====MOK-STAGE 1 (6.12.122+deb13-amd64)
 SecureBoot enabled
 CHECK ok: Secure Boot is on
-Fetched 45.3 MB in 2s (19.2 MB/s)
+Fetched 45.3 MB in 2s (18.4 MB/s)
 Reading package lists...
 linux-image-amd64 is already the newest version (6.12.122-1).
 0 upgraded, 0 newly installed, 0 to remove and 1 not upgraded.
@@ -30,28 +30,15 @@ Processing triggers for initramfs-tools (0.148.4) ...
 update-initramfs: Generating /boot/initrd.img-6.12.122+deb13-amd64
 nvidia-current/550.163.01, 6.12.122+deb13-amd64, x86_64: installed
 dkms-3.2.2
--- Debian's update-secureboot-policy (shim-signed-common 1.51~1+deb13u1+16.1-2~deb13u1): the options in it
+-- Debian's update-secureboot-policy has no --new-key or --enroll-key (shim-signed-common 1.51~1+deb13u1+16.1-2~deb13u1): the options in it
 7:--check-supported
 182:--disable
 180:--enable
 184:--help
 74:--list-enrolled
 9:--no-await
--- what Tind called until 0.1.11:
-/usr/sbin/update-secureboot-policy: Checking status of DKMS module signing:
-  [ OK ] System DKMS key found in /var/lib/dkms/mok.pub
-  E: System's DKMS key is NOT installed in MOK.
-Running in non-interactive mode, doing nothing.
---new-key: exit 1
-/usr/sbin/update-secureboot-policy: Checking status of DKMS module signing:
-  [ OK ] System DKMS key found in /var/lib/dkms/mok.pub
-  E: System's DKMS key is NOT installed in MOK.
-Running in non-interactive mode, doing nothing.
---enroll-key: exit 1
-ls: cannot access '/var/lib/shim-signed/mok': No such file or directory
-waiting for enrolment after that: 0
 modprobe: ERROR: could not insert 'nvidia_current': Key was rejected by service
-  dmesg: [  123.992682] Loading of module with unavailable key is rejected
+  dmesg: [  158.078460] Loading of module with unavailable key is rejected
 CHECK ok: before: Secure Boot refuses the module
 spawn tind-gpu secureboot
 Making this computer's signing key
@@ -62,7 +49,7 @@ Sign command: /lib/modules/6.12.122+deb13-amd64/build/scripts/sign-file
 Signing key: /var/lib/dkms/mok.key
 Public certificate (MOK): /var/lib/dkms/mok.pub
 
-Building module(s)....................... done.
+Building module(s)........................ done.
 Signing module /var/lib/dkms/nvidia-current/550.163.01/build/nvidia.ko
 Signing module /var/lib/dkms/nvidia-current/550.163.01/build/nvidia-modeset.ko
 Signing module /var/lib/dkms/nvidia-current/550.163.01/build/nvidia-drm.ko
@@ -78,69 +65,4 @@ Running depmod.... done.
 Choose a one-time password and type it twice. You need it once, after the restart.
 Use only the letters a to z and digits: that screen has an American keyboard.
 input password: 
-input password again: qemu-system-x86_64: terminating on signal 15 from pid 2854 (timeout)
-== boot 3
-[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: failed to load Boot0001 "UEFI QEMU DVD-ROM QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0): Not Found
-BdsDxe: loading Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
-BdsDxe: starting Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
-EFI stub: Loaded initrd from LINUX_EFI_INITRD_MEDIA_GUID device path
-EFI stub: UEFI Secure Boot is enabled.
-
-=====MOK-STAGE 2 (6.12.122+deb13-amd64)
-expect is already the newest version (5.45.4-4).
-0 upgraded, 0 newly installed, 0 to remove and 1 not upgraded.
-Reading state information...
-nvidia-kernel-dkms is already the newest version (550.163.01-2).
-tind-graphics is already the newest version (0.1.12).
-0 upgraded, 0 newly installed, 0 to remove and 1 not upgraded.
-nvidia-current/550.163.01, 6.12.122+deb13-amd64, x86_64: installed
-dkms-3.2.2
--- Debian's update-secureboot-policy (shim-signed-common 1.51~1+deb13u1+16.1-2~deb13u1): the options in it
-7:--check-supported
-182:--disable
-180:--enable
-184:--help
-74:--list-enrolled
-9:--no-await
--- what Tind called until 0.1.11:
-/usr/sbin/update-secureboot-policy: Checking status of DKMS module signing:
-  [ OK ] System DKMS key found in /var/lib/dkms/mok.pub
-  E: System's DKMS key is NOT installed in MOK.
-Running in non-interactive mode, doing nothing.
---new-key: exit 1
-/usr/sbin/update-secureboot-policy: Checking status of DKMS module signing:
-  [ OK ] System DKMS key found in /var/lib/dkms/mok.pub
-  E: System's DKMS key is NOT installed in MOK.
-Running in non-interactive mode, doing nothing.
---enroll-key: exit 1
-ls: cannot access '/var/lib/shim-signed/mok': No such file or directory
-waiting for enrolment after that: 0
-modprobe: ERROR: could not insert 'nvidia_current': Key was rejected by service
-  dmesg: [   11.895346] Loading of module with unavailable key is rejected
-CHECK ok: before: Secure Boot refuses the module
-spawn tind-gpu secureboot
-Making this computer's signing key
-Building the NVIDIA driver for kernel 6.12.122+deb13-amd64 with this computer's key. This takes a few minutes.
-Creating symlink /var/lib/dkms/nvidia-current/550.163.01/source -> /usr/src/nvidia-current-550.163.01
-
-Sign command: /lib/modules/6.12.122+deb13-amd64/build/scripts/sign-file
-Signing key: /var/lib/dkms/mok.key
-Public certificate (MOK): /var/lib/dkms/mok.pub
-
-Building module(s)...............the blue screen did not come
-........ done.
-Signing module /var/lib/dkms/nvidia-current/550.163.01/build/nvidia.ko
-Signing module /var/lib/dkms/nvidia-current/550.163.01/build/nvidia-modeset.ko
-Signing module /var/lib/dkms/nvidia-current/550.163.01/build/nvidia-drm.ko
-Signing module /var/lib/dkms/nvidia-current/550.163.01/build/nvidia-uvm.ko
-Signing module /var/lib/dkms/nvidia-current/550.163.01/build/nvidia-peermem.ko
-Installing /lib/modules/6.12.122+deb13-amd64/updates/dkms/nvidia-current.ko.xz
-Installing /lib/modules/6.12.122+deb13-amd64/updates/dkms/nvidia-current-modeset.ko.xz
-Installing /lib/modules/6.12.122+deb13-amd64/updates/dkms/nvidia-current-drm.ko.xz
-Installing /lib/modules/6.12.122+deb13-amd64/updates/dkms/nvidia-current-uvm.ko.xz
-Installing /lib/modules/6.12.122+deb13-amd64/updates/dkms/nvidia-current-peermem.ko.xz
-Running depmod.... done.
-
-Choose a one-time password and type it twice. You need it once, after the restart.
-Use only the letters a to z and digits: that screen has an American keyboard.
-input password: 
+input password again: 
