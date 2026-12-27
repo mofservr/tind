@@ -7,6 +7,7 @@ name: installer-test
 # installer_bios_main and installer_luks-bios_main) run only on demand: put [bios] in the commit message of a build,
 # start the workflow by hand and choose bios or all, or name them in os/ci/installer-test/FIRMWARE for a push that
 # changes it (modes: uefi luks bios luks-bios, separated by spaces).
+# Every run installs with the Productivity box, which is ticked by default. All eight boxes: by hand with extras.
 on:
   push:
     branches-ignore: [ci-logs]
@@ -22,6 +23,14 @@ on:
         type: choice
         options: [uefi, luks, bios, all]
         default: uefi
+      extras:
+        description: 'Tick every app box in the installer (the plain installs only; about 90 minutes)'
+        type: boolean
+        default: false
+      iso_run:
+        description: 'The build run whose ISO to install (empty: os/ci/installer-test/ISO_RUN_ID)'
+        type: string
+        default: ''
 
 defaults:
   run:
@@ -68,7 +77,7 @@ jobs:
       matrix:
         fw: ${{ fromJSON(needs.plan.outputs.fw) }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 120
     permissions:
       contents: write
       actions: read
@@ -78,9 +87,13 @@ jobs:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - name: Read ISO run id
         id: iso
+        env:
+          ISO_RUN: ${{ inputs.iso_run }}
         run: |
           if [ "${{ github.event_name }}" = workflow_run ]; then
             echo "run=${{ github.event.workflow_run.id }}" >> "$GITHUB_OUTPUT"
+          elif [ -n "$ISO_RUN" ]; then
+            echo "run=$ISO_RUN" >> "$GITHUB_OUTPUT"
           else
             echo "run=$(tr -d '[:space:]' < os/ci/installer-test/ISO_RUN_ID)" >> "$GITHUB_OUTPUT"
           fi
@@ -94,18 +107,23 @@ jobs:
       - name: Install QEMU
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends qemu-system-x86 qemu-utils ovmf socat imagemagick
       - name: Install to a virtual disk, then boot it
+        env:
+          WANT_EXTRAS: ${{ inputs.extras }}
         run: |
           mkdir -p logs shots1 shots2
           {
             [ -e /dev/kvm ] && sudo chmod 666 /dev/kvm
             if [ -w /dev/kvm ]; then ACCEL="-enable-kvm -cpu host"; echo "KVM: yes"; else ACCEL="-cpu max"; echo "KVM: no"; fi
             ISO=$(ls $PWD/iso/*.iso | head -1)
-            qemu-img create -f qcow2 $PWD/disk.qcow2 30G
+            qemu-img create -f qcow2 $PWD/disk.qcow2 50G
             cp /usr/share/OVMF/OVMF_VARS_4M.fd $PWD/vars.fd
             MODE="${{ matrix.fw }}"
             FW=uefi; LUKS=no
             case "$MODE" in bios) FW=bios ;; luks) LUKS=yes ;; luks-bios) FW=bios; LUKS=yes ;; esac
-            EX="$(tr -d '[:space:]' < os/ci/installer-test/EXTRAS 2>/dev/null || echo yes)"
+            EX="$(tr -d '[:space:]' < os/ci/installer-test/EXTRAS 2>/dev/null || echo no)"
+            [ "$WANT_EXTRAS" != true ] || EX=yes
+            # room for every box on the runner's disk
+            if [ "$EX" = yes ]; then sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc; df -h / | tail -1; fi
             [ "$LUKS" = no ] || EX=no
             echo "firmware: $FW  encrypted: $LUKS  extras: $EX"
             FWARGS="-drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=$PWD/vars.fd"
@@ -150,6 +168,10 @@ jobs:
               -monitor unix:$PWD/mon2.sock,server,nowait -qmp unix:$PWD/qmp2.sock,server,nowait -daemonize -pidfile $PWD/qemu2.pid
             sleep 3
             python3 os/ci/drive.py $PWD/mon2.sock $PWD/shots2 $FIRST_JSON
+            if [ "$EX" = yes ]; then
+              # all boxes are several GB: the self-test starts when they are done
+              for _ in $(seq 1 360); do grep -aq 'TIND-SELFTEST-END' logs/serial-installed.log 2>/dev/null && break; sleep 5; done
+            fi
             echo quit | socat - UNIX-CONNECT:$PWD/mon2.sock >/dev/null || true
             sleep 5; qemu-img info -U disk.qcow2 | grep 'disk size' || true
             echo "== daily-machine checks of the installed system (roadmap d1; the installer test fails if one is not ok)"
@@ -157,6 +179,14 @@ jobs:
             cat logs/daily.log
             [ "$(grep -ac '^DAILY [a-z-]* ok' logs/daily.log)" -ge 4 ] || { echo "DAILY CHECKS: fewer than four passed (see above)"; touch logs/DAILY_FAILED; }
             grep -aq '^DAILY gpu-driver ok' logs/daily.log || { echo "GPU DRIVER: the installer left NVIDIA's driver on a computer without such a card"; touch logs/GPU_FAILED; }
+            if [ "$EX" = yes ]; then
+              echo "== every app box ticked in the installer: what the first start set up"
+              tr -d '\r' < logs/serial-installed.log | sed -n '/^##### extras chosen in the installer/,/^##### /p' | sed -n '2,3p' | tee logs/extras-status.txt
+              grep -qx 'done' logs/extras-status.txt || { echo "EXTRAS: the first start did not finish every box"; touch logs/EXTRAS_FAILED; }
+              tr -d '\r' < logs/serial-installed.log | sed -n '/^-- tind-optins --list/,/^##### /p' | tee logs/extras-list.txt
+              # the AI assistant and the News reader are not in the installer
+              if [ ! -s logs/extras-list.txt ] || grep -E '^  [a-z]+:[a-z-]+ +\[ \]' logs/extras-list.txt | grep -vE '^  (ai|feeds):'; then echo "EXTRAS: the apps above are missing"; touch logs/EXTRAS_FAILED; fi
+            fi
             if [ "$LUKS" = yes ]; then
               grep -aq '^DAILY disk-encryption ok' logs/daily.log || { echo "DISK ENCRYPTION: the installed system did not unlock and pass (see 590 and 591 screenshots)"; touch logs/LUKS_FAILED; }
             else
@@ -177,6 +207,7 @@ jobs:
           test ! -e logs/DAILY_FAILED
           test ! -e logs/RENAME_FAILED
           test ! -e logs/LUKS_FAILED
+          test ! -e logs/EXTRAS_FAILED
       - uses: actions/upload-artifact@v4
         if: always()
         with:

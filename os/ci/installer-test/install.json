@@ -33,55 +33,64 @@
   "wait": 4
  },
  {
-  "key": "down"
+  "click": [
+   270,
+   317
+  ]
  },
  {
   "wait": 1
  },
  {
-  "key": "spc"
+  "click": [
+   270,
+   347
+  ]
  },
  {
   "wait": 1
  },
  {
-  "key": "down"
+  "click": [
+   270,
+   377
+  ]
  },
  {
   "wait": 1
  },
  {
-  "key": "spc"
+  "click": [
+   270,
+   407
+  ]
  },
  {
   "wait": 1
  },
  {
-  "key": "down"
+  "click": [
+   270,
+   437
+  ]
  },
  {
   "wait": 1
  },
  {
-  "key": "down"
+  "click": [
+   270,
+   497
+  ]
  },
  {
   "wait": 1
  },
  {
-  "key": "down"
- },
- {
-  "wait": 1
- },
- {
-  "key": "down"
- },
- {
-  "wait": 1
- },
- {
-  "key": "spc"
+  "click": [
+   270,
+   527
+  ]
  },
  {
   "wait": 1
