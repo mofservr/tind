@@ -9,7 +9,7 @@ EFI stub: UEFI Secure Boot is enabled.
 =====VM-STAGE 1 (6.12.122+deb13-amd64)
 SecureBoot enabled
 CHECK ok: Secure Boot is on
-Fetched 28.8 MB in 2s (13.9 MB/s)
+Fetched 28.8 MB in 1s (19.5 MB/s)
 Reading package lists...
 systemd-resolved is already the newest version (257.13-1~deb13u1).
 0 upgraded, 0 newly installed, 0 to remove and 1 not upgraded.
@@ -22,17 +22,13 @@ EFI stub: Loaded initrd from LINUX_EFI_INITRD_MEDIA_GUID device path
 EFI stub: UEFI Secure Boot is enabled.
 
 =====VM-STAGE 2 (6.12.122+deb13-amd64)
-gnupg | gnupg2, apt-transport-https
-Setting up protonvpn-stable-release (1.0.8) ...
-Processing triggers for man-db (2.13.1-1) ...
 Processing triggers for libc-bin (2.41-12+deb13u6) ...
-Reading package lists...
 CHECK ok: no headers before
-993268
+992788
   linux-headers-6.12.122+deb13-amd64 linux-headers-6.12.122+deb13-common
   linux-headers-6.12.122+deb13-amd64 linux-headers-6.12.122+deb13-common
   linux-headers-amd64 linux-kbuild-6.12.122+deb13 pahole
-0 upgraded, 32 newly installed, 0 to remove and 1 not upgraded.
+0 upgraded, 32 newly installed, 0 to remove and 2 not upgraded.
 Need to get 69.4 MB of archives.
 After this operation, 272 MB of additional disk space will be used.
 Get:31 https://deb.debian.org/debian-security trixie-security/main amd64 linux-headers-6.12.122+deb13-common all 6.12.122-1 [11.5 MB]
@@ -49,66 +45,406 @@ Preparing to unpack .../31-linux-headers-amd64_6.12.122-1_amd64.deb ...
 Unpacking linux-headers-amd64 (6.12.122-1) ...
 Setting up linux-headers-6.12.122+deb13-common (6.12.122-1) ...
 Setting up linux-headers-6.12.122+deb13-amd64 (6.12.122-1) ...
-Preparing to unpack .../31-linux-headers-amd64_6.12.122-1_amd64.deb ...
-Unpacking linux-headers-amd64 (6.12.122-1) ...
-Setting up linux-headers-6.12.122+deb13-common (6.12.122-1) ...
-Setting up binutils-common:amd64 (2.44-3) ...
-Setting up libctf-nobfd0:amd64 (2.44-3) ...
-Setting up libgomp1:amd64 (14.2.0-19) ...
-Setting up libsframe1:amd64 (2.44-3) ...
-Setting up libjansson4:amd64 (2.14-2+b3) ...
-Setting up libdw1t64:amd64 (0.192-4) ...
-Setting up libmpfr6:amd64 (4.2.2-1) ...
-Setting up libquadmath0:amd64 (14.2.0-19) ...
-Setting up libmpc3:amd64 (1.3.1-1+b3) ...
-Setting up pahole (1.30-1) ...
-Setting up libubsan1:amd64 (14.2.0-19) ...
-Setting up libhwasan0:amd64 (14.2.0-19) ...
-Setting up libasan8:amd64 (14.2.0-19) ...
-Setting up libtsan2:amd64 (14.2.0-19) ...
-Setting up libbinutils:amd64 (2.44-3) ...
-Setting up libisl23:amd64 (0.27-1) ...
-Setting up libcc1-0:amd64 (14.2.0-19) ...
-Setting up liblsan0:amd64 (14.2.0-19) ...
-Setting up libitm1:amd64 (14.2.0-19) ...
-Setting up libctf0:amd64 (2.44-3) ...
-Setting up linux-kbuild-6.12.122+deb13 (6.12.122-1) ...
-Setting up libgprofng0:amd64 (2.44-3) ...
-Setting up cpp-14-x86-64-linux-gnu (14.2.0-19) ...
-Setting up cpp-14 (14.2.0-19) ...
-Setting up libgcc-14-dev:amd64 (14.2.0-19) ...
-Setting up binutils-x86-64-linux-gnu (2.44-3) ...
-Setting up binutils (2.44-3) ...
-Setting up gcc-14-x86-64-linux-gnu (14.2.0-19) ...
-Setting up gcc-14 (14.2.0-19) ...
-Setting up linux-headers-6.12.122+deb13-amd64 (6.12.122-1) ...
-Setting up linux-headers-amd64 (6.12.122-1) ...
-Processing triggers for man-db (2.13.1-1) ...
-Processing triggers for libc-bin (2.41-12+deb13u6) ...
-Reading package lists...
-Building dependency tree...
-Reading state information...
-E: Unable to locate package proton-vpn-gnome-desktop
-CHECK FAILED: Tind Apps' script ends without an error (exit 100)
+CHECK ok: Tind Apps' script ends without an error (exit 0)
 ii  linux-headers-6.12.122+deb13-amd64 6.12.122-1 10488 KB
 ii  linux-headers-6.12.122+deb13-common 6.12.122-1 61764 KB
 ii  linux-headers-amd64 6.12.122-1 13 KB
 ii  linux-kbuild-6.12.122+deb13 6.12.122-1 3359 KB
 CHECK ok: headers for the running kernel are there
-Result=success NRestarts=0 ActiveState=inactive SubState=dead 
+Result=success NRestarts=0 ActiveState=active SubState=running 
+  service: Starting me.proton.vpn.split_tunneling.service - Proton VPN Daemon...
+  service: 2026-12-27T17:29:28.885665+00:00 | __main__:41 | INFO | Starting Proton VPN daemon v0.14.4
+  service: Started me.proton.vpn.split_tunneling.service - Proton VPN Daemon.
+proton-vpn-cli	1.2.0
+proton-vpn-daemon	0.14.4
+proton-vpn-gnome-desktop	0.11.0
+proton-vpn-gtk-app	4.22.0
+proton-vpn-linux	
 protonvpn-beta-release	
 protonvpn-stable-release	1.0.8
-[1mdpkg-query:[0m no packages found matching python3-proton*
-[1mdpkg-query:[0m no packages found matching python3-bpfcc
+python3-bpfcc	0.31.0+ds-7
+python3-proton-client	
+python3-proton-core	0.7.4
+python3-proton-keyring-linux	0.2.3
+python3-proton-keyring-linux-secretservice	
+python3-proton-vpn-api-core	7.0.0
+python3-proton-vpn-connection	
+python3-proton-vpn-killswitch	
+python3-proton-vpn-lib	
+python3-proton-vpn-local-agent	
+python3-proton-vpn-logger	
+python3-proton-vpn-network-manager	
+python3-proton-vpn-session	
+total 8
+-rw-r--r-- 1 root root 367 Dec 17 04:33 debian.sources
+-rw-r--r-- 1 root root 151 Mar  3  2025 protonvpn-stable.sources
+Types: deb
+URIs: https://repo.protonvpn.com/debian
+Suites: stable
+Components: main
+Signed-By: /usr/share/keyrings/protonvpn-stable-archive-keyring.gpg
+un  protonvpn-beta-release 
+ii  protonvpn-stable-release 1.0.8
+proton-vpn-gnome-desktop:
+  Installed: 0.11.0
+  Candidate: 0.11.0
+  Version table:
+ *** 0.11.0 500
+-- release package: postinst
+-- release package: preinst
+-- release package: postrm
+#!/bin/sh
+set -e
+
+rm -f /etc/apt/sources.list.d/protonvpn-stable.sources
+rm -f /var/lib/dpkg/info/protonvpn-stable-release.list
+-- release package: prerm
+-- release package: conffiles
+remove-on-upgrade /etc/apt/sources.list.d/protonvpn-stable.list
+/etc/apt/sources.list.d/protonvpn-stable.sources
 -- how it starts
-No files found for me.proton.vpn.split_tunneling.service.
-Traceback (most recent call last):
-  File [35m"<string>"[0m, line [35m1[0m, in [35m<module>[0m
-    [1;31mimport proton.vpn.daemon as d[0m; print(list(d.__path__)[0])
-    [1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
-[1;35mModuleNotFoundError[0m: [35mNo module named 'proton'[0m
-find: '': No such file or directory
-CHECK FAILED: the service runs
+# /usr/lib/systemd/system/me.proton.vpn.split_tunneling.service
+[Unit]
+Description=Proton VPN Daemon
+After=network.target
+
+[Service]
+Type=dbus
+BusName=me.proton.vpn.split_tunneling
+ExecStart=/usr/bin/python3 -m proton.vpn.daemon
+Restart=always
+TimeoutStartSec=30
+
+[Install]
+WantedBy=multi-user.target
+  277 /usr/lib/python3/dist-packages/proton/vpn/daemon/split_tunneling/service.py
+  104 /usr/lib/python3/dist-packages/proton/vpn/daemon/split_tunneling/apps/service.py
+  136 /usr/lib/python3/dist-packages/proton/vpn/daemon/split_tunneling/apps/process_matcher.py
+  183 /usr/lib/python3/dist-packages/proton/vpn/daemon/split_tunneling/apps/socket_monitor.py
+  136 /usr/lib/python3/dist-packages/proton/vpn/daemon/split_tunneling/apps/process_map.py
+  313 /usr/lib/python3/dist-packages/proton/vpn/daemon/split_tunneling/apps/process_monitor.py
+   18 /usr/lib/python3/dist-packages/proton/vpn/daemon/split_tunneling/apps/__init__.py
+  271 /usr/lib/python3/dist-packages/proton/vpn/daemon/split_tunneling/client.py
+   53 /usr/lib/python3/dist-packages/proton/vpn/daemon/split_tunneling/dbus_translator.py
+   21 /usr/lib/python3/dist-packages/proton/vpn/daemon/split_tunneling/__init__.py
+   98 /usr/lib/python3/dist-packages/proton/vpn/daemon/split_tunneling/split_tunneling.py
+   58 /usr/lib/python3/dist-packages/proton/vpn/daemon/__main__.py
+   43 /usr/lib/python3/dist-packages/proton/vpn/daemon/exception_handler.py
+ 1711 total
+#!/usr/bin/env python3
+"""
+Copyright (c) 2025 Proton AG
+
+This file is part of Proton VPN.
+
+Proton VPN is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+Proton VPN is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with ProtonVPN.  If not, see <https://www.gnu.org/licenses/>.
+"""
+from __future__ import annotations
+from collections import defaultdict
+from enum import Enum
+from pathlib import Path
+from typing import Callable, Optional
+
+import asyncio
+
+from bcc import BPF
+
+from proton.vpn import logging
+from proton.vpn.core.settings import SplitTunnelingConfig, SplitTunnelingMode
+
+from proton.vpn.daemon.split_tunneling.apps.process_map import ProcessMap
+from proton.vpn.daemon.split_tunneling.apps.process_matcher import \
+    Process, ProcessMatcher
+
+logger = logging.getLogger(__name__)
+
+BPF_PROGRAM_PATH = Path(__file__.replace(".py", ".bpf.c"))
+
+
+class PerfBufferEventType(Enum):
+    """Type of events sent to the BPF perf buffer"""
+    EXEC_ARGV_FRAGMENT = 0
+    EXEC = 1
+    CLONE = 2
+    EXIT = 3
+
+
+# pylint: disable=too-many-instance-attributes,
+class ProcessMonitor:
+    """Monitors processes based on the specified Split Tunneling configuration."""
+
+    # pylint: disable=too-many-arguments
+    def __init__(
+            self,
+            process_event_callback: Callable[[Process, SplitTunnelingMode]],
+            config_by_uid: Optional[dict[int, SplitTunnelingConfig]] = None,
+            tracked_procs: Optional[dict[int, Process]] = None,
+            bpf: Optional[BPF] = None,
+            process_matcher: Optional[ProcessMatcher] = None
+    ):
+        self._process_event_callback = process_event_callback
+        self._config_by_uid = config_by_uid
+        self._bpf = bpf
+        self._process_matcher = process_matcher or ProcessMatcher()
+        self._background_task: Optional[asyncio.Task] = None
+        self._stop_requested = False
+        self._tracked_procs = tracked_procs or {}
+        self._argv = defaultdict(list)
+
+    @property
+    def config_by_uid(self) -> Optional[dict[int, SplitTunnelingConfig]]:
+        """Returns the curret config in use."""
+        return self._config_by_uid
+
+    def log_status(self):
+        """Logs the process monitor status."""
+        logger.info("===============Process monitor status================")
+        logger.info("Config: %s", self._config_by_uid)
+        process_map = ProcessMap(self._tracked_procs)
+        logger.info("Tracked processes dumped at: %s", process_map.dump())
+        logger.info("Tracked process trees dumped at: %s", process_map.dump_process_trees())
+        logger.info("=====================================================")
+
+    def start(
+            self, config_by_uid: dict[int, SplitTunnelingConfig]
+    ) -> asyncio.Task:
+        """
+        Starts a background task to monitor processes.
+        @param config_by_uid: map of split tunneling configuration by uid (unix user id)
+        @param process_event_callback: callback called whenever there is a process event.
+
+        Note that this method returns straight away, it doesn't wait that
+        the background task is running.
+        """
+        self._config_by_uid = config_by_uid
+
+        if not self._background_task:
+            logger.info("Starting process monitor")
+
+            self._tracked_procs = self._process_matcher.check_all_processes(config_by_uid)
+            for process in self._tracked_procs.values():
+                self._process_event_callback(process, config_by_uid[process.uid].mode)
+
+            self._attach_bpf()
+
+            # start listening for process events via ebpf
+            self._background_task = asyncio.create_task(
+                self._run_process_monitoring()
+            )
+
+            # Ensure exceptions are bubbled up and caught by the exception handler
+            def on_done(future):
+                try:
+                    future.result()
+                except asyncio.CancelledError:
+                    pass
+
+            self._background_task.add_done_callback(on_done)
+        else:
+            logger.info("Process monitor already running: config updated")
+
+        return self._background_task
+
+    async def stop(self):
+        """
+        Triggers a shutdown request to the background task monitoring processes,
+        and waits for it to finish.
+        """
+        if not self._background_task:
+            logger.info("Process monitor is already stopped.")
+            return
+
+        logger.info("Stopping process monitor")
+        self._stop_requested = True
+        self._detach_bpf()
+        try:
+            await self._background_task
+        except Exception:  # pylint: disable=broad-except
+            logger.exception("Unexpected error while monitoring processes")
+        # reset object state
+        callback = self._process_event_callback
+        self.__init__(process_event_callback=callback)  # pylint: disable=C2801
+        logger.info("Process monitor stopped")
+
+    def _attach_bpf(self):
+        if not self._bpf:
+            with open(BPF_PROGRAM_PATH, "r", encoding="utf-8") as file:
+                bpf_text = file.read()
+            try:
+                self._bpf = BPF(text=bpf_text)
+            except Exception as exc:  # pylint: disable=broad-except
+                if f"{exc}".startswith("Failed to compile"):
+                    raise RuntimeError(
+                        "Failed to start process monitor. Kernel headers might be missing "
+                        "or not compatible with the current kernel version."
+                    ) from exc
+                raise
+
+        # Explicitly attach kprobes/kretprobes,
+        # tracepoints using TRACEPOINT_PROBE are automatically attached when
+        # the BPF object is created
+        execve_fnname = self._bpf.get_syscall_fnname("execve")
+        self._bpf.attach_kprobe(event=execve_fnname, fn_name="syscall__execve")
+        self._bpf.attach_kretprobe(event=execve_fnname, fn_name="do_ret_sys_execve")
+
+    def _detach_bpf(self):
+        # Explicitly detach kprobes/kretprobes,
+        # tracepoints using TRACEPOINT_PROBE are automatically detached when
+        # the BPF object is destroyed
+        execve_fnname = self._bpf.get_syscall_fnname("execve")
+        self._bpf.detach_kprobe(event=execve_fnname, fn_name="syscall__execve")
+        self._bpf.detach_kretprobe(event=execve_fnname, fn_name="do_ret_sys_execve")
+
+        # Destroy the BPF object to detach tracepoints
+        self._bpf = None
+
+    async def _run_process_monitoring(self):
+        await asyncio.get_running_loop().run_in_executor(
+            None, self._run_blocking_process_monitoring
+        )
+
+    def _run_blocking_process_monitoring(self):
+        self._bpf["events"].open_perf_buffer(self._process_perf_buffer_event)
+        while not self._stop_requested:
+            self._bpf.perf_buffer_poll(timeout=30)  # timeout in ms
+
+    def _process_perf_buffer_event(self, _cpu, data, _size):
+        event = self._bpf["events"].event(data)
+
+        if event.type == PerfBufferEventType.EXEC_ARGV_FRAGMENT.value:
+            # Whenever an exec syscall is initiated, multiple EXEC_ARGV_FRAGMENT events are
+            # sent, one per argv: the first one contains the full path, and the following
+            # ones contain each argument (up to a limit, see ebpf program).
+            self._argv[event.pid].append(event.argv)
+            return
+
+        exe = ""
+        if event.type == PerfBufferEventType.EXEC.value:
+            # Once the exec syscall returns, the final exe path is built out of all the
+            # previous EXEC_ARGV_FRAGMENT events containing the fragments that make it up.
+            exe = b' '.join(self._argv[event.pid]).replace(b'\n', b'\\n').decode('utf-8')
+            try:
+                del self._argv[event.pid]
+            except KeyError:
+                pass
+
+        self.check_for_config_matches(
+            PerfBufferEventType(value=event.type),
+            Process(event.uid, event.pid, event.ppid, exe)
+        )
+
+    def check_for_config_matches(self, event: PerfBufferEventType, process: Process):
+        """Checks if the process matches the ST config and calls the callback."""
+        if process.uid not in self.config_by_uid:
+            # processes started by users that didn't set any ST config are ignored
+            return
+
+        if event is PerfBufferEventType.EXEC:
+            already_tracked_process = self._tracked_procs.get(process.pid)
+            if already_tracked_process and already_tracked_process.matched_config_paths:
+                # We do a sticky process matching: once a process matches one of the
+                # config paths then any subsequent exec syscalls done by the same process
+                # are ignored. This is because some apps start from an executable
+                # but then run an exec syscall to a different one (e.g. Google Chrome).
+                return
+
+            # a new process was started: check for config path matches
+            matches = self._process_matcher.check_process(process, self._config_by_uid)
+            process.matched_config_paths.update(matches)
+            self._tracked_procs[process.pid] = process
+            self._process_event_callback(process, self.config_by_uid[process.uid].mode)
+
+        elif event is PerfBufferEventType.CLONE:
+            # a process was cloned/forked: check if its parent matched config paths
+            parent = self._tracked_procs.get(process.ppid)
+            if parent:
+                # a cloned process inherits its parent config path matches
+                process.matched_config_paths.update(parent.matched_config_paths)
+                self._tracked_procs[process.pid] = process
+                self._process_event_callback(process, self.config_by_uid[process.uid].mode)
+
+        elif event is PerfBufferEventType.EXIT:
+            # a process exited: stop tracking it
+            if process.pid in self._tracked_procs:
+                process = self._tracked_procs[process.pid]
+                process.running = False
+                self._process_event_callback(process, self.config_by_uid[process.uid].mode)
+                del self._tracked_procs[process.pid]
+
+
+def build_process_monitor_cli_parser(name: str):
+    """Builds the process monitor CLI arg parser"""
+    import argparse  # pylint: disable=C0415
+
+    parser = argparse.ArgumentParser(
+        prog=name,
+        description="For testing purposes only"
+    )
+    parser.add_argument("-u", "--uid", required=True, type=int, help="UID to exclude process for.")
+    parser.add_argument(
+        "-m", "--mode", required=True, choices=["exclude", "include"],
+        help="Split Tunneling mode"
+    )
+    parser.add_argument(
+        "-p", "--path", required=True, action="append",
+        help="Process paths to exclude."
+    )
+
+    return parser
+
+
+async def main():
+    """Test script"""
+    logging.config(filename="stprocmon")
+    _logger = logging.getLogger("stprocmon")
+
+    parser = build_process_monitor_cli_parser(
+        name="Process monitor for app-based Split Tunneling"
+    )
+    args = parser.parse_args()
+
+    def callback(process: Process, mode: SplitTunnelingMode):  # pylint: disable=unused-argument
+        if process.matched_config_paths:
+            for config_path in args.path:
+                if any(
+                    process_path.startswith(config_path)
+                    for process_path in process.matched_config_paths
+                ):
+                    _logger.info("Process match: %s", process)
+
+    process_monitor = ProcessMonitor(process_event_callback=callback)
+    try:
+        await process_monitor.start(
+            config_by_uid={
+                args.uid: SplitTunnelingConfig(
+                    mode=SplitTunnelingMode(value=args.mode),
+                    app_paths=args.path
+                )
+            }
+        )
+    except asyncio.CancelledError:
+        pass
+    finally:
+        try:
+            await process_monitor.stop()
+        except asyncio.CancelledError:
+            pass
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+CHECK ok: the service runs
 =====VM-REBOOT
 == boot 3
 [2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: failed to load Boot0001 "UEFI QEMU DVD-ROM QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0): Not Found
@@ -118,26 +454,49 @@ EFI stub: Loaded initrd from LINUX_EFI_INITRD_MEDIA_GUID device path
 EFI stub: UEFI Secure Boot is enabled.
 
 =====VM-STAGE 3 (6.12.122+deb13-amd64)
-Result=success NRestarts=0 ActiveState=inactive SubState=dead 
-CHECK FAILED: the service runs after a restart
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 25484 files and directories currently installed.)
+Result=success NRestarts=0 ActiveState=active SubState=running 
+  service: Starting me.proton.vpn.split_tunneling.service - Proton VPN Daemon...
+  service: 2026-12-27T17:29:58.332121+00:00 | __main__:41 | INFO | Starting Proton VPN daemon v0.14.4
+  service: Started me.proton.vpn.split_tunneling.service - Proton VPN Daemon.
+CHECK ok: the service runs after a restart
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 35259 files and directories currently installed.)
 Purging configuration files for linux-headers-amd64 (6.12.122-1) ...
-Failed to restart me.proton.vpn.split_tunneling.service: Unit me.proton.vpn.split_tunneling.service not found.
-Result=success NRestarts=0 ActiveState=inactive SubState=dead 
-CHECK FAILED: without the headers the service does not run
-Building dependency tree...
-Reading state information...
-E: Unable to locate package proton-vpn-gnome-desktop
-Result=success NRestarts=0 ActiveState=inactive SubState=dead 
-CHECK FAILED: running Tind Apps' script again repairs it, without a restart (exit 100)
+Result=start-limit-hit NRestarts=5 ActiveState=failed SubState=failed 
+  service:                            ~~~~~~~~~~~~~^^
+  service:   File "/usr/lib/python3/dist-packages/proton/vpn/daemon/split_tunneling/apps/socket_monitor.py", line 56, in __init__
+  service:     self._bpf = BPF(text=BPF_PROGRAM)
+  service:                 ~~~^^^^^^^^^^^^^^^^^^
+  service:   File "/usr/lib/python3/dist-packages/bcc/__init__.py", line 480, in __init__
+  service:     raise Exception("Failed to compile BPF module %s" % (src_file or "<text>"))
+  service: Exception: Failed to compile BPF module <text>
+  service: me.proton.vpn.split_tunneling.service: Deactivated successfully.
+  service: me.proton.vpn.split_tunneling.service: Scheduled restart job, restart counter is at 5.
+  service: me.proton.vpn.split_tunneling.service: Start request repeated too quickly.
+  service: me.proton.vpn.split_tunneling.service: Failed with result 'start-limit-hit'.
+  service: Failed to start me.proton.vpn.split_tunneling.service - Proton VPN Daemon.
+CHECK ok: without the headers the service does not run
+Result=success NRestarts=0 ActiveState=active SubState=running 
+  service:                 ~~~^^^^^^^^^^^^^^^^^^
+  service:   File "/usr/lib/python3/dist-packages/bcc/__init__.py", line 480, in __init__
+  service:     raise Exception("Failed to compile BPF module %s" % (src_file or "<text>"))
+  service: Exception: Failed to compile BPF module <text>
+  service: me.proton.vpn.split_tunneling.service: Deactivated successfully.
+  service: me.proton.vpn.split_tunneling.service: Scheduled restart job, restart counter is at 5.
+  service: me.proton.vpn.split_tunneling.service: Start request repeated too quickly.
+  service: me.proton.vpn.split_tunneling.service: Failed with result 'start-limit-hit'.
+  service: Failed to start me.proton.vpn.split_tunneling.service - Proton VPN Daemon.
+  service: Starting me.proton.vpn.split_tunneling.service - Proton VPN Daemon...
+  service: 2026-12-27T17:30:35.933186+00:00 | __main__:41 | INFO | Starting Proton VPN daemon v0.14.4
+  service: Started me.proton.vpn.split_tunneling.service - Proton VPN Daemon.
+CHECK ok: running Tind Apps' script again repairs it, without a restart (exit 0)
 =====VM-END
 == result
 CHECK ok: Secure Boot is on
 CHECK ok: no headers before
-CHECK FAILED: Tind Apps' script ends without an error (exit 100)
+CHECK ok: Tind Apps' script ends without an error (exit 0)
 CHECK ok: headers for the running kernel are there
-CHECK FAILED: the service runs
-CHECK FAILED: the service runs after a restart
-CHECK FAILED: without the headers the service does not run
-CHECK FAILED: running Tind Apps' script again repairs it, without a restart (exit 100)
-vm test: FAILED (3 of 8 passed)
+CHECK ok: the service runs
+CHECK ok: the service runs after a restart
+CHECK ok: without the headers the service does not run
+CHECK ok: running Tind Apps' script again repairs it, without a restart (exit 0)
+vm test: all 8 checks passed
