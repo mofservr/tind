@@ -7,7 +7,7 @@ EFI stub: UEFI Secure Boot is enabled.
 =====VM-STAGE 1 (6.12.122+deb13-amd64)
 SecureBoot enabled
 CHECK ok: Secure Boot is on
-Fetched 28.8 MB in 2s (18.7 MB/s)
+Fetched 28.8 MB in 2s (19.1 MB/s)
 Reading package lists...
 systemd-resolved is already the newest version (257.13-1~deb13u1).
 0 upgraded, 0 newly installed, 0 to remove and 1 not upgraded.
@@ -50,7 +50,7 @@ ii  linux-kbuild-6.12.122+deb13 6.12.122-1 3359 KB
 CHECK ok: headers for the running kernel are there
 Result=success NRestarts=0 ActiveState=active SubState=running 
   service: Starting me.proton.vpn.split_tunneling.service - Proton VPN Daemon...
-  service: 2026-12-27T17:38:36.855255+00:00 | __main__:41 | INFO | Starting Proton VPN daemon v0.14.4
+  service: 2026-12-27T21:53:28.265994+00:00 | __main__:41 | INFO | Starting Proton VPN daemon v0.14.4
   service: Started me.proton.vpn.split_tunneling.service - Proton VPN Daemon.
 proton-vpn-cli	1.2.0
 proton-vpn-daemon	0.14.4
@@ -73,12 +73,12 @@ python3-proton-vpn-logger
 python3-proton-vpn-network-manager	
 python3-proton-vpn-session	
 CHECK ok: the service runs
-2026-12-27T17:39:18.517809+00:00 | stprocmon:291 | INFO | Process match: Process(uid=0, pid=5518, ppid=760, exe='/usr/bin/sleep 0.2', matched_config_paths={'/usr/bin/sleep'}, running=True)
-2026-12-27T17:39:18.718405+00:00 | stprocmon:291 | INFO | Process match: Process(uid=0, pid=5518, ppid=760, exe='/usr/bin/sleep 0.2', matched_config_paths={'/usr/bin/sleep'}, running=False)
-2026-12-27T17:39:18.718880+00:00 | stprocmon:291 | INFO | Process match: Process(uid=0, pid=5519, ppid=760, exe='/usr/bin/sleep 5', matched_config_paths={'/usr/bin/sleep'}, running=True)
-2026-12-27T17:39:23.719767+00:00 | stprocmon:291 | INFO | Process match: Process(uid=0, pid=5519, ppid=760, exe='/usr/bin/sleep 5', matched_config_paths={'/usr/bin/sleep'}, running=False)
-2026-12-27T17:39:23.720724+00:00 | stprocmon:291 | INFO | Process match: Process(uid=0, pid=5520, ppid=760, exe='/usr/bin/sleep 0.2', matched_config_paths={'/usr/bin/sleep'}, running=True)
-2026-12-27T17:39:23.921352+00:00 | stprocmon:291 | INFO | Process match: Process(uid=0, pid=5520, ppid=760, exe='/usr/bin/sleep 0.2', matched_config_paths={'/usr/bin/sleep'}, running=False)
+2026-12-27T21:54:09.877921+00:00 | stprocmon:291 | INFO | Process match: Process(uid=0, pid=5518, ppid=760, exe='/usr/bin/sleep 0.2', matched_config_paths={'/usr/bin/sleep'}, running=True)
+2026-12-27T21:54:10.078599+00:00 | stprocmon:291 | INFO | Process match: Process(uid=0, pid=5518, ppid=760, exe='/usr/bin/sleep 0.2', matched_config_paths={'/usr/bin/sleep'}, running=False)
+2026-12-27T21:54:10.079007+00:00 | stprocmon:291 | INFO | Process match: Process(uid=0, pid=5519, ppid=760, exe='/usr/bin/sleep 5', matched_config_paths={'/usr/bin/sleep'}, running=True)
+2026-12-27T21:54:15.079751+00:00 | stprocmon:291 | INFO | Process match: Process(uid=0, pid=5519, ppid=760, exe='/usr/bin/sleep 5', matched_config_paths={'/usr/bin/sleep'}, running=False)
+2026-12-27T21:54:15.080150+00:00 | stprocmon:291 | INFO | Process match: Process(uid=0, pid=5520, ppid=760, exe='/usr/bin/sleep 0.2', matched_config_paths={'/usr/bin/sleep'}, running=True)
+2026-12-27T21:54:15.280833+00:00 | stprocmon:291 | INFO | Process match: Process(uid=0, pid=5520, ppid=760, exe='/usr/bin/sleep 0.2', matched_config_paths={'/usr/bin/sleep'}, running=False)
 CHECK ok: with Secure Boot on it notices an app that starts
 =====VM-REBOOT
 [2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: failed to load Boot0001 "UEFI QEMU DVD-ROM QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0): Not Found
@@ -90,7 +90,7 @@ EFI stub: UEFI Secure Boot is enabled.
 =====VM-STAGE 3 (6.12.122+deb13-amd64)
 Result=success NRestarts=0 ActiveState=active SubState=running 
   service: Starting me.proton.vpn.split_tunneling.service - Proton VPN Daemon...
-  service: 2026-12-27T17:39:45.338496+00:00 | __main__:41 | INFO | Starting Proton VPN daemon v0.14.4
+  service: 2026-12-27T21:54:38.097977+00:00 | __main__:41 | INFO | Starting Proton VPN daemon v0.14.4
   service: Started me.proton.vpn.split_tunneling.service - Proton VPN Daemon.
 CHECK ok: the service runs after a restart
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 35259 files and directories currently installed.)
@@ -120,7 +120,7 @@ Result=success NRestarts=0 ActiveState=active SubState=running
   service: me.proton.vpn.split_tunneling.service: Failed with result 'start-limit-hit'.
   service: Failed to start me.proton.vpn.split_tunneling.service - Proton VPN Daemon.
   service: Starting me.proton.vpn.split_tunneling.service - Proton VPN Daemon...
-  service: 2026-12-27T17:40:21.886756+00:00 | __main__:41 | INFO | Starting Proton VPN daemon v0.14.4
+  service: 2026-12-27T21:55:13.884146+00:00 | __main__:41 | INFO | Starting Proton VPN daemon v0.14.4
   service: Started me.proton.vpn.split_tunneling.service - Proton VPN Daemon.
 CHECK ok: running Tind Apps' script again repairs it, without a restart (exit 0)
 total 8
@@ -157,14 +157,14 @@ proton-vpn-gnome-desktop:
  *** 0.11.0 500
         500 https://repo.protonvpn.com/debian stable/main all Packages
 CHECK ok: a lost repository comes back (exit 0)
-Fetched 5146 B in 0s (28.5 kB/s)
+Fetched 5146 B in 0s (40.1 kB/s)
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 52639 files and directories currently installed.)
 Preparing to unpack .../protonvpn-stable-release_1.0.10_all.deb ...
 Unpacking protonvpn-stable-release (1.0.10) over (1.0.8) ...
 Setting up protonvpn-stable-release (1.0.10) ...
 total 8
 -rw-r--r-- 1 root root 367 Dec 17 04:33 debian.sources
--rw-r--r-- 1 root root 151 Dec 27 17:40 protonvpn-stable.sources
+-rw-r--r-- 1 root root 151 Dec 27 21:55 protonvpn-stable.sources
 Types: deb
 URIs: https://repo.protonvpn.com/debian
 Suites: stable
