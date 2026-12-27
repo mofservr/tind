@@ -1,0 +1,3 @@
+accel: -enable-kvm -cpu host
+== boot 1
+== boot 2
