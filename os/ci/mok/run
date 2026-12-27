@@ -71,6 +71,9 @@ for boot in $(seq 1 8); do
             sleep 0.6; if blue; then enrol; enrolled=yes; break; fi
         done
         [ "$enrolled" = yes ] || { echo "the blue screen did not come"; shot no-blue-screen; }
+        for _ in $(seq 1 60); do grep -q 'MOK-STAGE 3' "$logs/report.log" && break; kill -0 "$pid" 2>/dev/null || break; sleep 2; done
+        # still in the blue screen's menus: a key did not land where it should
+        if kill -0 "$pid" 2>/dev/null && ! grep -q 'MOK-STAGE 3' "$logs/report.log"; then echo "stuck in the blue screen"; shot stuck; mon quit; fi
     fi
     wait "$pid"
     grep -q 'MOK-END' "$logs/report.log" && break

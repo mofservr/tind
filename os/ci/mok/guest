@@ -26,23 +26,21 @@ case "$stage" in
     mkdir -p /var/lib/tind; touch /var/lib/tind/nvidia-seen    # or gpu-driver removes the driver: there is no card
     apt-get install -y -q --no-install-recommends /root/mok/tind-graphics.deb nvidia-kernel-dkms 2>&1 | tail -4
     dkms status; dkms --version
-    echo "-- Debian's update-secureboot-policy ($(dpkg-query -W shim-signed-common | tr '\t' ' ')): the options in it"
+    echo "-- Debian's update-secureboot-policy has no --new-key or --enroll-key ($(dpkg-query -W shim-signed-common | tr '\t' ' ')): the options in it"
     grep -noE -- '--[a-z][a-z-]+' "$(command -v update-secureboot-policy)" | sort -t: -k2 -u
-    echo "-- what Tind called until 0.1.11:"
-    for o in --new-key --enroll-key; do timeout 60 update-secureboot-policy $o </dev/null 2>&1 | tail -4; echo "$o: exit ${PIPESTATUS[0]}"; done
-    ls -l /var/lib/shim-signed/mok 2>&1; echo "waiting for enrolment after that: $(mokutil --list-new 2>&1 | grep -c 'Subject:')"
     # as on a freshly installed Tind: modules signed with a key that is not on the computer (hook 0180)
     old="$(modinfo -F sig_key nvidia-current)"; rm -f /var/lib/dkms/mok.key /var/lib/dkms/mok.pub
     out="$(load)"; echo "$out"
     check "before: Secure Boot refuses the module" "$(refused "$out")"
     cat > /root/mok/answer <<'X'
+# mokutil throws away what is typed in the moment it asks: wait a little, as a person does
 set timeout 600
 spawn tind-gpu secureboot
 expect { -nocase "input password*:" {} timeout { exit 9 } eof { exit 8 } }
-send "tindmok1\r"
+sleep 2; send "tindmok1\r"
 expect { -nocase "input password again*:" {} timeout { exit 9 } eof { exit 8 } }
-send "tindmok1\r"
-expect eof
+sleep 2; send "tindmok1\r"
+expect { eof {} timeout { exit 7 } }
 exit [lindex [wait] 3]
 X
     expect /root/mok/answer; rc=$?
