@@ -1,0 +1,56 @@
+name: mok-test
+# The Secure Boot key for NVIDIA's driver (tind-gpu secureboot) in a Debian 13 virtual machine with Secure Boot on: refused
+# before, accepted after the blue MOK screen. No NVIDIA card needed (os/ci/mok/guest says why). Runs when tind-graphics or
+# the test changes, and by hand. About 15 minutes; logs in mok_<branch> on ci-logs.
+on:
+  push:
+    branches-ignore: [ci-logs]
+    paths: ['os/packages/tind-graphics/**', 'os/ci/mok/**', '.github/workflows/mok-test.yml']
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: mok-test
+  cancel-in-progress: false
+
+jobs:
+  mok:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends qemu-system-x86 qemu-utils ovmf genisoimage socat imagemagick >/dev/null
+      - name: Debian's cloud image
+        run: |
+          base=https://cloud.debian.org/images/cloud/trixie/latest
+          curl -fsSL --retry 3 -o debian-13-generic-amd64.qcow2 "$base/debian-13-generic-amd64.qcow2"
+          curl -fsSL --retry 3 "$base/SHA512SUMS" | grep ' debian-13-generic-amd64.qcow2$' | sha512sum -c -
+      - name: Enrol the key and load the module
+        run: |
+          find os/packages/tind-graphics -type d -exec chmod 755 {} +
+          dpkg-deb --root-owner-group --build os/packages/tind-graphics tind-graphics.deb
+          os/ci/mok/run debian-13-generic-amd64.qcow2 tind-graphics.deb logs 2>&1 | tee run.log
+      - name: Push logs to ci-logs branch
+        if: always()
+        env:
+          GH_REF: ${{ github.ref_name }}
+          GH_RUN: ${{ github.run_id }}
+          GH_SHA: ${{ github.sha }}
+        run: |
+          set -eu
+          git clone -q --depth 1 --branch ci-logs "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" out
+          d="out/mok_${GH_REF//\//_}"
+          rm -rf "$d"; mkdir -p "$d"
+          printf 'ref: %s\nsha: %s\nrun: %s\n' "$GH_REF" "$GH_SHA" "$GH_RUN" > "$d/STATUS"
+          cp run.log logs/mok.log logs/*.png "$d/" 2>/dev/null || true
+          [ ! -e logs/serial.log ] || gzip -9 -c logs/serial.log > "$d/serial.log.gz"
+          cd out; git config user.name ci; git config user.email ci@users.noreply.github.com
+          git add -A; git commit -qm "mok logs run $GH_RUN" || exit 0
+          ok=no; for n in 1 2 3 4 5; do if git pull -q --rebase origin ci-logs && git push -q origin ci-logs; then ok=yes; break; fi; git rebase --abort 2>/dev/null || true; sleep $((n * 3)); done
+          [ "$ok" = yes ] || echo "::warning::the logs could not be pushed to ci-logs"

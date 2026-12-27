@@ -1,10 +1,10 @@
 Package: tind-graphics
-Version: 0.1.11
+Version: 0.1.12
 Architecture: all
 Maintainer: Morten <morten@servr.no>
 Section: metapackages
 Priority: optional
-Depends: curl, gnupg, mokutil, nvidia-detect, mesa-vulkan-drivers, libgl1-mesa-dri, mesa-va-drivers, mesa-vdpau-drivers, firmware-amd-graphics, vulkan-tools, mesa-utils, pciutils, xserver-xorg-video-fbdev
+Depends: curl, gnupg, mokutil, openssl, nvidia-detect, mesa-vulkan-drivers, libgl1-mesa-dri, mesa-va-drivers, mesa-vdpau-drivers, firmware-amd-graphics, vulkan-tools, mesa-utils, pciutils, xserver-xorg-video-fbdev
 Recommends: nvidia-driver, nvidia-kernel-dkms, nvidia-vulkan-icd, nvidia-settings, linux-headers-amd64, intel-media-va-driver-non-free
 Installed-Size: 4
 Description: Tind graphics: NVIDIA, Mesa, Vulkan and video drivers

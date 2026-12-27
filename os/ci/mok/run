@@ -1,0 +1,81 @@
+#!/bin/bash
+# The Secure Boot key for NVIDIA's driver (tind-gpu secureboot), end to end in a virtual machine:
+# Debian 13's own cloud image with Secure Boot on, Debian's NVIDIA module, the blue MOK screen driven by keyboard.
+#   os/ci/mok/run IMAGE.qcow2 tind-graphics.deb LOGDIR
+# Needs qemu-system-x86, qemu-utils, ovmf, genisoimage, socat, imagemagick. Stages and checks: os/ci/mok/guest.
+set -u
+image="$1"; deb="$2"; logs="$3"; here="$(cd "$(dirname "$0")" && pwd)"
+mkdir -p "$logs"; logs="$(cd "$logs" && pwd)"; w="$(mktemp -d)"
+[ -e /dev/kvm ] && sudo chmod 666 /dev/kvm
+if [ -w /dev/kvm ]; then accel="-enable-kvm -cpu host"; else accel="-cpu max"; fi; echo "accel: $accel"
+qemu-img create -q -f qcow2 -b "$(readlink -f "$image")" -F qcow2 "$w/disk.qcow2" 24G
+cp /usr/share/OVMF/OVMF_VARS_4M.ms.fd "$w/vars.fd"
+mkdir "$w/seed"; cp "$here/guest" "$w/seed/guest"; cp "$deb" "$w/seed/tind-graphics.deb"
+echo 'instance-id: mok' > "$w/seed/meta-data"
+cat > "$w/seed/user-data" <<'X'
+#cloud-config
+write_files:
+  - path: /etc/systemd/system/mok-test.service
+    content: |
+      [Unit]
+      After=multi-user.target network-online.target cloud-final.service
+      Wants=network-online.target
+      [Service]
+      Type=simple
+      ExecStart=/bin/bash /root/mok/guest
+      [Install]
+      WantedBy=multi-user.target
+runcmd:
+  - mkdir -p /root/mok /mnt/seed
+  - mount -o ro /dev/disk/by-label/cidata /mnt/seed
+  - cp /mnt/seed/guest /mnt/seed/tind-graphics.deb /root/mok/
+  - systemctl enable mok-test.service
+  - systemctl start --no-block mok-test.service
+X
+genisoimage -quiet -output "$w/seed.iso" -volid cidata -joliet-long -rock "$w/seed"
+
+mon() { echo "$1" | socat - "UNIX-CONNECT:$w/mon.sock" >/dev/null 2>&1; }
+n=0
+shot() { n=$((n + 1)); mon "screendump $w/s.ppm"; sleep 0.5; convert "$w/s.ppm" "$logs/$(printf %02d "$n")-$1.png" 2>/dev/null; }
+# MokManager paints the whole screen blue; nothing else in this test does
+blue() {
+    local r g b
+    mon "screendump $w/b.ppm"; sleep 0.4
+    read -r r g b < <(convert "$w/b.ppm" -resize 1x1! -format '%[fx:int(255*r)] %[fx:int(255*g)] %[fx:int(255*b)]\n' info: 2>/dev/null) || return 1
+    [ "${b:-0}" -gt 90 ] && [ "$b" -gt $((r * 2)) ] && [ "$b" -gt $((g * 2)) ]
+}
+press() { mon "sendkey $1"; sleep "${2:-1.5}"; }
+enrol() {
+    echo "== the blue screen: enrolling"
+    shot mok-countdown; press ret 2; shot mok-menu
+    press down; press ret; shot mok-enroll          # Enroll MOK
+    press down; press ret; shot mok-confirm         # Continue
+    press down; press ret; shot mok-password        # Yes
+    for c in t i n d m o k 1; do press "$c" 0.3; done; press ret 2; shot mok-done
+    press ret 2                                     # Reboot
+}
+enrolled=no; : > "$logs/serial.log"
+for boot in $(seq 1 8); do
+    echo "== boot $boot"
+    # shellcheck disable=SC2086
+    timeout 2700 qemu-system-x86_64 $accel -machine q35,smm=on -global driver=cfi.pflash01,property=secure,value=on -m 6144 -smp "$(nproc)" \
+        -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.secboot.fd -drive if=pflash,format=raw,file="$w/vars.fd" \
+        -drive file="$w/disk.qcow2",if=virtio,format=qcow2 -drive file="$w/seed.iso",media=cdrom,readonly=on \
+        -nic user,model=virtio-net-pci -vga std -display none -no-reboot \
+        -chardev file,id=ser,path="$logs/serial.log",append=on -serial chardev:ser \
+        -monitor "unix:$w/mon.sock,server,nowait" &
+    pid=$!
+    if grep -q 'MOK-STAGE 2' "$logs/serial.log" && [ "$enrolled" = no ]; then
+        for _ in $(seq 1 60); do
+            sleep 0.6; if blue; then enrol; enrolled=yes; break; fi
+        done
+        [ "$enrolled" = yes ] || { echo "the blue screen did not come"; shot no-blue-screen; }
+    fi
+    wait "$pid"
+    grep -q 'MOK-END' "$logs/serial.log" && break
+done
+tr -d '\r' < "$logs/serial.log" | sed -n '/=====MOK-STAGE/,/=====MOK-\(REBOOT\|END\)/p' > "$logs/mok.log"; cat "$logs/mok.log"
+echo "== result"; grep '^CHECK' "$logs/mok.log"
+good="$(grep -c '^CHECK ok' "$logs/mok.log")"; bad="$(grep -c '^CHECK FAILED' "$logs/mok.log")"; all="$(grep -c 'check "' "$here/guest")"
+rm -rf "$w"
+if [ "$bad" = 0 ] && [ "$good" = "$all" ] && grep -q 'MOK-END' "$logs/mok.log"; then echo "mok test: all $good checks passed"; else echo "mok test: FAILED ($good of $all passed)"; exit 1; fi

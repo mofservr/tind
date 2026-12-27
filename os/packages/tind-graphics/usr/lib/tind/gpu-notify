@@ -27,5 +27,6 @@ stamp="/run/user/$(id -u)/tind-gpu-notify"
 : > "$stamp"
 if zenity --question --title="NVIDIA graphics" --width=420 \
     --text="Secure Boot is on, so the NVIDIA driver is not loaded yet.\n\nEnroll a signing key now? You will set a one-time password and restart once."; then
-    exec gnome-terminal -- tind-gpu secureboot
+    # the window stays open: what to do after the restart is in the last lines
+    exec gnome-terminal -- sh -c 'tind-gpu secureboot; echo; echo "Press Enter to close this window."; read -r _'
 fi
