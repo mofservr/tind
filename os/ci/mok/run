@@ -37,27 +37,32 @@ genisoimage -quiet -output "$w/seed.iso" -volid cidata -joliet-long -rock "$w/se
 mon() { echo "$1" | socat - "UNIX-CONNECT:$w/mon.sock" >/dev/null 2>&1; }
 n=0
 shot() { n=$((n + 1)); mon "screendump $w/s.ppm"; sleep 0.5; convert "$w/s.ppm" "$logs/$(printf %02d "$n")-$1.png" 2>/dev/null; }
-# MokManager paints the whole screen blue; nothing else in this test does
-blue() {
-    local r g b
-    mon "screendump $w/b.ppm"; sleep 0.4
-    read -r r g b < <(convert "$w/b.ppm" -resize 1x1! -format '%[fx:int(255*r)] %[fx:int(255*g)] %[fx:int(255*b)]\n' info: 2>/dev/null) || return 1
-    [ "${b:-0}" -gt 90 ] && [ "$b" -gt $((r * 2)) ] && [ "$b" -gt $((g * 2)) ]
+press() { mon "sendkey $1"; sleep "${2:-0.7}"; }
+# the firmware shows its screens on the serial ports too: wait for a text that comes after the last one waited for
+pos=0
+await() {
+    local n
+    for _ in $(seq 1 "${2:-60}"); do
+        n="$(tail -c +$((pos + 1)) "$logs/report.log" | grep -abo -m1 -F "$1" | head -1 | cut -d: -f1)"
+        if [ -n "$n" ]; then pos=$((pos + n + ${#1})); sleep 0.7; return 0; fi
+        kill -0 "$pid" 2>/dev/null || return 1
+        sleep 0.25
+    done
+    echo "the blue screen did not show: $1"; shot missing; return 1
 }
-press() { mon "sendkey $1"; sleep "${2:-1.5}"; }
 enrol() {
-    echo "== the blue screen: enrolling"
-    shot mok-countdown; press ret 2; shot mok-menu
-    press down; press ret; shot mok-enroll          # Enroll MOK
-    press down; press ret; shot mok-confirm         # Continue
-    press down; press ret; shot mok-password        # Yes
-    for c in t i n d m o k 1; do press "$c" 0.3; done; press ret 2; shot mok-done
-    press ret 2                                     # Reboot
+    await 'Shim UEFI key management' 240 || return 1; shot countdown; press ret
+    await 'Enroll MOK' || return 1; shot menu; press down; press ret
+    await 'View key' || return 1; shot enroll; press down; press ret
+    await 'Enroll the key' || return 1; shot confirm; press down; press ret
+    await 'Password' || return 1; shot password
+    for c in t i n d m o k 1; do press "$c" 0.3; done; press ret
+    await 'Reboot' || return 1; shot reboot; press ret
 }
-enrolled=no; : > "$logs/serial.log"; : > "$logs/report.log"
+enrolled=no; failed=no; : > "$logs/serial.log"; : > "$logs/report.log"
 tail -f "$logs/report.log" & tailpid=$!
 for boot in $(seq 1 8); do
-    echo "== boot $boot"
+    echo "== boot $boot"; before="$(stat -c %s "$logs/report.log")"
     # shellcheck disable=SC2086
     timeout 1200 qemu-system-x86_64 $accel -machine q35,smm=on -global driver=cfi.pflash01,property=secure,value=on -m 6144 -smp "$(nproc)" \
         -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.secboot.fd -drive if=pflash,format=raw,file="$w/vars.fd" \
@@ -66,17 +71,13 @@ for boot in $(seq 1 8); do
         -chardev file,id=rep,path="$logs/report.log",append=on -chardev file,id=ser,path="$logs/serial.log",append=on -serial chardev:ser -serial chardev:rep \
         -monitor "unix:$w/mon.sock,server,nowait" &
     pid=$!
-    if grep -q 'MOK-STAGE 2' "$logs/report.log" && [ "$enrolled" = no ]; then
-        for _ in $(seq 1 60); do
-            sleep 0.6; if blue; then enrol; enrolled=yes; break; fi
-        done
-        [ "$enrolled" = yes ] || { echo "the blue screen did not come"; shot no-blue-screen; }
-        for _ in $(seq 1 60); do grep -q 'MOK-STAGE 3' "$logs/report.log" && break; kill -0 "$pid" 2>/dev/null || break; sleep 2; done
-        # still in the blue screen's menus: a key did not land where it should
-        if kill -0 "$pid" 2>/dev/null && ! grep -q 'MOK-STAGE 3' "$logs/report.log"; then echo "stuck in the blue screen"; shot stuck; mon quit; fi
+    if grep -q 'MOK-STAGE 2' "$logs/report.log" && ! grep -q 'MOK-STAGE 3' "$logs/report.log" && [ "$enrolled" = no ]; then
+        pos="$before"
+        if enrol; then enrolled=yes; echo "== enrolled"; else echo "== the key was not enrolled"; failed=yes; mon quit; fi
     fi
     wait "$pid"
     grep -q 'MOK-END' "$logs/report.log" && break
+    [ "$failed" = no ] || break
 done
 kill "$tailpid"
 tr -d '\r' < "$logs/report.log" > "$logs/mok.log"
