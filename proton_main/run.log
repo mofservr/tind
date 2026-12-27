@@ -1,0 +1,74 @@
+accel: -enable-kvm -cpu host
+== boot 1
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: failed to load Boot0001 "UEFI QEMU DVD-ROM QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0): Not Found
+BdsDxe: loading Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
+BdsDxe: starting Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
+EFI stub: Loaded initrd from LINUX_EFI_INITRD_MEDIA_GUID device path
+EFI stub: UEFI Secure Boot is enabled.
+
+=====VM-STAGE 1 (6.12.122+deb13-amd64)
+SecureBoot enabled
+CHECK ok: Secure Boot is on
+Fetched 28.8 MB in 2s (17.6 MB/s)
+Reading package lists...
+systemd-resolved is already the newest version (257.13-1~deb13u1).
+0 upgraded, 0 newly installed, 0 to remove and 1 not upgraded.
+=====VM-REBOOT
+== boot 2
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: failed to load Boot0001 "UEFI QEMU DVD-ROM QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0): Not Found
+BdsDxe: loading Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
+BdsDxe: starting Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
+EFI stub: Loaded initrd from LINUX_EFI_INITRD_MEDIA_GUID device path
+EFI stub: UEFI Secure Boot is enabled.
+
+=====VM-STAGE 2 (6.12.122+deb13-amd64)
+CHECK ok: no headers before
+972200
+CHECK FAILED: Tind Apps' script ends without an error (exit 1)
+CHECK FAILED: headers for the running kernel are there
+Result=success NRestarts=0 ActiveState=inactive SubState=dead 
+protonvpn-beta-release	
+protonvpn-stable-release	1.0.8
+[1mdpkg-query:[0m no packages found matching python3-proton*
+[1mdpkg-query:[0m no packages found matching python3-bpfcc
+-- how it starts
+No files found for me.proton.vpn.split_tunneling.service.
+Traceback (most recent call last):
+  File [35m"<string>"[0m, line [35m1[0m, in [35m<module>[0m
+    [1;31mimport proton.vpn.daemon as d[0m; print(list(d.__path__)[0])
+    [1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[1;35mModuleNotFoundError[0m: [35mNo module named 'proton'[0m
+find: '': No such file or directory
+CHECK FAILED: the service runs
+=====VM-REBOOT
+== boot 3
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: failed to load Boot0001 "UEFI QEMU DVD-ROM QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0): Not Found
+BdsDxe: loading Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
+BdsDxe: starting Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
+EFI stub: Loaded initrd from LINUX_EFI_INITRD_MEDIA_GUID device path
+EFI stub: UEFI Secure Boot is enabled.
+
+=====VM-STAGE 3 (6.12.122+deb13-amd64)
+Result=success NRestarts=0 ActiveState=inactive SubState=dead 
+CHECK FAILED: the service runs after a restart
+E: The following information from --solver 3.0 may provide additional context:
+   Unmet dependencies. Try 'apt --fix-broken install' with no packages (or specify a solution).
+Failed to restart me.proton.vpn.split_tunneling.service: Unit me.proton.vpn.split_tunneling.service not found.
+Result=success NRestarts=0 ActiveState=inactive SubState=dead 
+CHECK ok: without the headers the service does not run
+ dependency problems - leaving unconfigured
+Errors were encountered while processing:
+ protonvpn-stable-release
+Result=success NRestarts=0 ActiveState=inactive SubState=dead 
+CHECK FAILED: running Tind Apps' script again repairs it, without a restart (exit 1)
+=====VM-END
+== result
+CHECK ok: Secure Boot is on
+CHECK ok: no headers before
+CHECK FAILED: Tind Apps' script ends without an error (exit 1)
+CHECK FAILED: headers for the running kernel are there
+CHECK FAILED: the service runs
+CHECK FAILED: the service runs after a restart
+CHECK ok: without the headers the service does not run
+CHECK FAILED: running Tind Apps' script again repairs it, without a restart (exit 1)
+vm test: FAILED (3 of 8 passed)
