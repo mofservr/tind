@@ -1,6 +1,7 @@
 KVM: yes
-Formatting '/home/runner/work/tind/tind/disk.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=32212254720 lazy_refcounts=off refcount_bits=16
-firmware: uefi  encrypted: no  extras: no
+Formatting '/home/runner/work/tind/tind/disk.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=53687091200 lazy_refcounts=off refcount_bits=16
+/dev/root       145G   45G  100G  31% /
+firmware: uefi  encrypted: no  extras: yes
 Secure Boot: ON (OVMF secboot code, Microsoft keys)
 == phase 1: live ISO, drive the installer
 0 {'wait': 35}
@@ -13,19 +14,19 @@ Secure Boot: ON (OVMF secboot code, Microsoft keys)
 7 {'wait': 25}
 8 {'shot': '11-after-launch'}
 9 {'wait': 4}
-10 {'key': 'down'}
+10 {'click': [270, 317]}
 11 {'wait': 1}
-12 {'key': 'down'}
+12 {'click': [270, 347]}
 13 {'wait': 1}
-14 {'key': 'down'}
+14 {'click': [270, 377]}
 15 {'wait': 1}
-16 {'key': 'down'}
+16 {'click': [270, 407]}
 17 {'wait': 1}
-18 {'key': 'down'}
+18 {'click': [270, 437]}
 19 {'wait': 1}
-20 {'key': 'down'}
+20 {'click': [270, 497]}
 21 {'wait': 1}
-22 {'key': 'spc'}
+22 {'click': [270, 527]}
 23 {'wait': 1}
 24 {'shot': '20-extras-ticked'}
 25 {'key': 'alt-o'}
@@ -96,23 +97,41 @@ Secure Boot: ON (OVMF secboot code, Microsoft keys)
 90 {'shot': '50-install-16'}
 91 {'wait': 60}
 92 {'shot': '50-install-17'}
-disk used after install: 8132538368 bytes
+disk used after install: 8374337536 bytes
 == phase 2: boot the installed disk
-0 {'wait': 150}
+0 {'wait': 120}
 1 {'shot': '600-installed-00'}
-2 {'wait': 90}
+2 {'wait': 120}
 3 {'shot': '601-installed-01'}
-4 {'wait': 90}
+4 {'wait': 120}
 5 {'shot': '602-installed-02'}
-6 {'wait': 90}
+6 {'wait': 120}
 7 {'shot': '603-installed-03'}
-8 {'wait': 90}
+8 {'wait': 120}
 9 {'shot': '604-installed-04'}
-10 {'wait': 90}
-disk size: 8.37 GiB
-    disk size: 8.37 GiB
+10 {'wait': 120}
+11 {'shot': '605-installed-05'}
+12 {'wait': 120}
+13 {'shot': '606-installed-06'}
+14 {'wait': 120}
+15 {'shot': '607-installed-07'}
+16 {'wait': 120}
+17 {'shot': '608-installed-08'}
+18 {'wait': 120}
+19 {'shot': '609-installed-09'}
+20 {'wait': 120}
+21 {'shot': '610-installed-10'}
+22 {'wait': 120}
+23 {'shot': '611-installed-11'}
+24 {'wait': 120}
+25 {'shot': '612-installed-12'}
+26 {'wait': 120}
+27 {'shot': '613-installed-13'}
+28 {'wait': 120}
+disk size: 22.6 GiB
+    disk size: 22.6 GiB
 == daily-machine checks of the installed system (roadmap d1; the installer test fails if one is not ok)
-DAILY failed-units ok
+DAILY failed-units FAIL me.proton.vpn.split_tunneling.service 
 DAILY silent-updates-configured ok
 DAILY silent-updates-all-apps ok
 DAILY hotkeys-unique ok
@@ -124,14 +143,67 @@ DAILY uplink-dns ok
 DAILY wired-profiles ok
 DAILY no-caffeine ok
 DAILY ublock-from-mozilla ok
-DAILY sleep-guard ok
+DAILY sleep-guard FAIL (global enabled, user active, tind-ice  Version: 10  State: INACTIVE, check: Sleep allowed by logind: challenge)
 DAILY gpu-driver ok
 DAILY info autostart-update-entries: none
+== every app box ticked in the installer: what the first start set up
+cat: /var/lib/tind/pending-extras: No such file or directory
+done
+-- tind-optins --list (what Tind Apps shows as installed):
+
+ai               [missing]  AI assistant (0/1 installed)
+  ai:tind-ai                   [ ]          AI assistant
+
+communication    [installed] Communication (1/1 installed)
+  communication:signal         [installed]  Signal
+
+creative         [installed] Creative (4/4 installed)
+  creative:gimp                [installed]  GIMP
+  creative:krita               [installed]  Krita
+  creative:audacity            [installed]  Audacity
+  creative:upscayl             [installed]  Upscayl
+
+developer        [installed] Developer tools (3/3 installed)
+  developer:basics             [installed]  Command-line basics
+  developer:vscode             [installed]  VS Code
+  developer:claude             [installed]  Claude Desktop
+
+entertainment    [installed] Entertainment (3/3 installed)
+  entertainment:vlc            [installed]  VLC
+  entertainment:strawberry     [installed]  Strawberry
+  entertainment:spotify        [installed]  Spotify
+
+feeds            [missing]  News reader (0/1 installed)
+  feeds:newsflash              [ ]          NewsFlash
+
+gaming           [installed] Games (6/6 installed)
+  gaming:steam                 [installed]  Steam
+  gaming:lutris                [installed]  Lutris
+  gaming:wine                  [installed]  Wine
+  gaming:discord               [installed]  Discord
+  gaming:protonup              [installed]  ProtonUp-Qt
+  gaming:gamemode              [installed]  GameMode
+
+hardware         [installed] Printers and scanners (2/2 installed)
+  hardware:hp                  [installed]  HP printers
+  hardware:scanners            [installed]  Scanners
+
+productivity     [installed] Productivity and cloud (2/2 installed)
+  productivity:libreoffice     [installed]  LibreOffice
+  productivity:nextcloud       [installed]  Nextcloud
+
+security         [installed] Security (3/3 installed)
+  security:bitwarden           [installed]  Bitwarden
+  security:protonvpn           [installed]  Proton VPN
+  security:torbrowser          [installed]  Tor Browser
+
+
+##### nextcloud config
 == phase 3: boot again with the network card renamed (an extra PCIe root port in front of it)
-RENAME-SETUP saved 0f20c659-a0ff-35bb-9660-98e53b61bcc4 on enp1s0: interface-name=enp1s0 mac=
+RENAME-SETUP saved 12e3b7b6-56a0-329f-80a7-f936122f29f3 on enp1s0: interface-name=enp1s0 mac=
 DAILY uplink-dns ok
 wired-profiles: ok: every saved wired profile matches a card here (wired cards: enp2s0)
-wired-profiles: moved earlier: 2026-12-25 21:26 'Wired connection 1' moved from enp1s0 to enp2s0 (now tied to the card's MAC address)
+wired-profiles: moved earlier: 2026-12-27 10:20 'Wired connection 1' moved from enp1s0 to enp2s0 (now tied to the card's MAC address)
 DAILY wired-profiles ok
-saved profile 0f20c659-a0ff-35bb-9660-98e53b61bcc4 was on enp1s0, active now on: enp2s0
+saved profile 12e3b7b6-56a0-329f-80a7-f936122f29f3 was on enp1s0, active now on: enp2s0
 RENAME-TEST ok enp1s0 -> enp2s0, saved settings moved and active
