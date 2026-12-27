@@ -35,6 +35,7 @@ persistent-keepalive=25
 
 [ipv4]
 dns=${TD_DNS:-192.0.2.53};
+${TD_PRIO-dns-priority=-1600}
 method=manual
 P
     echo "${2}" > "$d/wg-endpoint"
@@ -44,7 +45,8 @@ echo "\$*" >> "$d/nmcli.calls"
 case "\$*" in
     "-t -f NAME,FILENAME connection show") echo "Wired:/x/Wired.nmconnection"; echo "tind-servr:$d/profile" ;;
     "-t -f NAME connection show") echo Wired; echo tind-servr ;;
-    "-t -g GENERAL.STATE connection show tind-servr") echo activated ;;
+    "-t -g GENERAL.STATE connection show tind-servr") [ -n "\${TD_STATE:-}" ] && exit 0; echo activated ;;
+    "connection modify tind-servr ipv4.dns-priority "*) [ -n "\${TD_NOMODIFY:-}" ] || sed -i "s/^method=manual/dns-priority=\$5\nmethod=manual/" "$d/profile" ;;
 esac
 exit 0
 F
@@ -78,10 +80,12 @@ case "\$1 \$2" in
     "dns tind-servr") echo "\$3" > "$d/link-dns"; exit 0 ;;
     "domain tind-servr") [ \$# -gt 2 ] && echo "\$3" > "$d/link-domain" || echo "Link 9 (tind-servr): \$(cat "$d/link-domain")"; exit 0 ;;
 esac
+[ "\$*" = domain ] && { echo "Global:"; echo "Link 3 (wlan0):"; echo "Link 9 (tind-servr): \$(cat "$d/link-domain")"; [ -n "\${TD_PROTON:-}" ] && echo "Link 13 (proton0): ~."; exit 0; }
 dev=""; name=""; while [ \$# -gt 0 ]; do [ "\$1" = "-i" ] && dev="\$2"; name="\$1"; shift; done
 case "\$dev" in
     tind-servr) echo "\$name: 203.0.113.7 -- link: tind-servr" ;;
     wlan0) [ -n "\${TD_NODNS:-}" ] && exit 1; echo "\$name: \${TD_ANSWER:-198.51.100.37} -- link: wlan0" ;;
+    proton0) echo "\$name: 198.51.100.77 -- link: proton0" ;;
     *) exit 1 ;;
 esac
 F
@@ -125,6 +129,20 @@ check "no answer: no reconnect, logged" '[ -z "$out" ] && [ "$(ups "$d")" = 2 ] 
 # 5. offline (no default route): keep the address
 out="$(TD_NOROUTE=1 run "$d" refresh)"
 check "offline: address kept" '[ -z "$out" ] && grep -qx '\''endpoint=198.51.100.9:51820'\'' "$d/profile"'
+
+# 5b. a tunnel from 0.3.4 or older gets its DNS priority, once
+d="$work/5b"; TD_PRIO="" setup "$d" 198.51.100.37:51820; echo vpn.example.org:51820 > "$d/keys/endpoint"
+out="$(run "$d" refresh)"
+check "priority: set on an older tunnel, reconnected once" 'grep -qx "dns-priority=-1600" "$d/profile" && [ "$out" = changed ] && [ "$(ups "$d")" = 1 ]'
+out="$(run "$d" refresh)"; check "priority: nothing the next time" '[ -z "$out" ] && [ "$(ups "$d")" = 1 ]'
+d="$work/5c"; TD_PRIO="" setup "$d" 198.51.100.37:51820; echo vpn.example.org:51820 > "$d/keys/endpoint"
+out="$(TD_STATE=off run "$d" refresh)"
+check "priority: a tunnel that is off stays off" 'grep -qx "dns-priority=-1600" "$d/profile" && [ "$(ups "$d")" = 0 ]'
+d="$work/5d"; TD_PRIO="" setup "$d" 198.51.100.37:51820; echo vpn.example.org:51820 > "$d/keys/endpoint"
+out="$(TD_NOMODIFY=1 run "$d" refresh; TD_NOMODIFY=1 run "$d" refresh)"
+check "priority: cannot be set, no reconnect every minute" '[ -z "$out" ] && [ "$(ups "$d")" = 0 ]'
+d="$work/5e"; TD_PRIO="dns-priority=50" setup "$d" 198.51.100.37:51820; echo vpn.example.org:51820 > "$d/keys/endpoint"
+run "$d" refresh >/dev/null; check "priority: the user's own stays" 'grep -qx "dns-priority=50" "$d/profile" && [ "$(ups "$d")" = 0 ]'
 
 # 6. no tunnel installed: refresh does nothing and succeeds
 d="$work/6"; setup "$d" x:1
@@ -256,6 +274,8 @@ for mode in silent servfail empty; do
 done
 echo silent > "$work/mode"; names; names; TD_NODNS=1 names
 check "names: kept when the network's own DNS cannot help" 'claimed'
+TD_NODNS=1 TD_PROTON=1 names
+check "names: given to Proton VPN's DNS when that is what can help" '! claimed && [ -e "$d/run/names-released" ]'
 sed -i 's/echo activated/echo deactivated/' "$d/bin/nmcli"; names
 check "names: a tunnel that is off clears the notes" '[ ! -e "$d/run/names-failed" ] && [ ! -e "$d/run/names-released" ]'
 

@@ -31,6 +31,12 @@ Which address the tunnel uses
   profile. So a tunnel that is down never needs itself to find the server.
   By hand: sudo tind-enroll refresh. Check: journalctl -t tind-enroll
 
+Together with another VPN
+  Proton VPN asks for every name while it is connected. The tunnel's profile has a stronger DNS priority
+  (-1600 against Proton's -1500), so names under servr.no still go through the tunnel and all others go to
+  Proton. An app that Proton's split tunneling leaves out reaches servr.no too. A tunnel from before
+  tind-wireguard 0.3.5 gets the priority from the watchdog, with one reconnect.
+
 When the server does not answer
   Names under servr.no are looked up through the tunnel, and that includes apt.servr.no, where Tind's
   updates come from. The watchdog asks the tunnel's DNS server for apt.servr.no every minute. After three

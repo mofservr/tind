@@ -1,0 +1,91 @@
+#!/bin/bash
+# The Tind-VPN beside a VPN that claims every name, as Proton VPN does. Runs in a Debian 13 virtual machine (os/ci/vm/run)
+# with the real NetworkManager, systemd-resolved and WireGuard. Both servers live in a network namespace. The stand-in for
+# Proton has the settings of Proton's own connection: the domain "~", DNS priority -1500, its mark and a default route.
+# All addresses are from the ranges reserved for documentation, except 10.2.0.x for the stand-in.
+exec >/dev/ttyS1 2>&1 </dev/null
+export DEBIAN_FRONTEND=noninteractive LC_ALL=C HOME=/root PATH=/usr/sbin:/usr/bin:/sbin:/bin
+cd / || exit 1
+echo; echo "=====VM-STAGE 1 ($(uname -r))"
+MARK=245447468
+check() { if [ "$2" = yes ]; then echo "CHECK ok: $1"; else echo "CHECK FAILED: $1"; resolvectl domain; resolvectl dns; fi; }
+is() { [ "$1" = "$2" ] && echo yes; }
+look() { resolvectl flush-caches; resolvectl query -4 --legend=no "$1" 2>&1 | grep -oE '([0-9]{1,3}\.){3}[0-9]{1,3}' | head -1; }
+prio() { nmcli -g ipv4.dns-priority connection show tind-servr; }
+via() { ip route get "$@" 2>&1 | grep -oE 'dev [^ ]+' | head -1; }
+
+apt-get update -q | tail -1
+apt-get install -y -q network-manager systemd-resolved wireguard-tools dnsmasq-base /root/vm/tind-wireguard.deb 2>&1 | tail -3
+systemctl stop tind-wireguard-watchdog.timer       # this test calls what the watchdog calls, at its own time
+systemctl restart systemd-resolved NetworkManager; sleep 3
+nmcli --version; ls -l /etc/resolv.conf
+
+# the servers
+ip netns add srv; ip link add v0 type veth peer name v1 netns srv
+ip addr add 198.51.100.2/24 dev v0; ip link set v0 up
+ip -n srv addr add 198.51.100.1/24 dev v1; ip -n srv link set v1 up; ip -n srv link set lo up
+umask 077; for k in tind proton; do wg genkey > /root/$k.srv; wg pubkey < /root/$k.srv > /root/$k.pub; done; wg genkey > /root/proton.key
+tind-enroll init > /root/init.log
+server() { # server NAME PORT ADDRESS PEERKEY PEERADDRESS
+    ip -n srv link add "$1" type wireguard; ip netns exec srv wg set "$1" listen-port "$2" private-key "/root/$1.srv" peer "$4" allowed-ips "$5/32"
+    ip -n srv addr add "$3/32" dev "$1"; ip -n srv link set "$1" up; ip -n srv route add "$5/32" dev "$1"
+}
+server tind 51820 192.0.2.53 "$(wg pubkey < /etc/tind/wireguard/private.key)" 192.0.2.12
+server proton 51821 10.2.0.1 "$(wg pubkey < /root/proton.key)" 10.2.0.2
+dns() { # dns NAME LISTEN NYHETR APT OTHER
+    ip netns exec srv dnsmasq --no-hosts --no-resolv --bind-interfaces --except-interface=lo --listen-address="$2" --pid-file="/run/dns-$1" \
+        --address="/nyhetr.servr.no/$3" --address="/apt.servr.no/$4" --address="/www.example.org/$5"
+}
+dns tind 192.0.2.53 192.0.2.80 192.0.2.81 192.0.2.99
+dns proton 10.2.0.1 203.0.113.80 203.0.113.81 203.0.113.99
+
+cat > /root/block <<X
+ADDRESS=192.0.2.12/32
+SERVER_ENDPOINT=198.51.100.1:51820
+SERVER_PUBLIC_KEY=$(cat /root/tind.pub)
+ALLOWED_IPS=192.0.2.0/24
+DNS_SERVER=192.0.2.53
+X
+tind-enroll apply /root/block; sleep 2
+check "a new tunnel has the DNS priority" "$(is "$(prio)" -1600)"
+check "tunnel alone: servr.no names go through it" "$(is "$(look nyhetr.servr.no)" 192.0.2.80)"
+
+cat > /root/proton0.conf <<X
+[Interface]
+PrivateKey = $(cat /root/proton.key)
+Address = 10.2.0.2/32
+FwMark = $MARK
+[Peer]
+PublicKey = $(cat /root/proton.pub)
+Endpoint = 198.51.100.1:51821
+AllowedIPs = 0.0.0.0/0
+X
+nmcli connection import type wireguard file /root/proton0.conf; nmcli connection down proton0
+nmcli connection modify proton0 connection.autoconnect no ipv4.dns 10.2.0.1 ipv4.dns-search "~" ipv4.dns-priority -1500 ipv6.method disabled
+
+echo "-- a tunnel as tind-wireguard 0.3.4 made it"
+nmcli connection modify tind-servr ipv4.dns-priority 0; nmcli connection up tind-servr; nmcli connection up proton0; sleep 2
+resolvectl domain; ip rule
+check "before: the other VPN takes the servr.no names (the fault of 27 Dec)" "$(is "$(look nyhetr.servr.no)" 203.0.113.80)"
+out="$(tind-enroll refresh)"; sleep 2; echo "refresh said: $out"
+check "the watchdog's refresh sets the priority" "$(is "$(prio)" -1600)"
+resolvectl domain
+check "after: servr.no names go through the tunnel" "$(is "$(look nyhetr.servr.no)" 192.0.2.80)"
+check "all other names still go to the other VPN" "$(is "$(look www.example.org)" 203.0.113.99)"
+check "a second refresh does nothing" "$([ -z "$(tind-enroll refresh)" ] && echo yes)"
+check "servr.no's addresses go through the tunnel" "$(is "$(via 192.0.2.80)" "dev tind-servr")"
+check "also for an app that split tunneling leaves out" "$(is "$(via 192.0.2.80 mark $MARK)" "dev tind-servr")"
+check "other addresses go through the other VPN" "$(is "$(via 203.0.113.80)" "dev proton0")"
+nmcli connection down proton0; sleep 1; nmcli connection up proton0; sleep 2
+check "the other VPN connected after the tunnel: no difference" "$(is "$(look nyhetr.servr.no)" 192.0.2.80)"
+
+echo "-- the server goes silent while the other VPN is connected"
+kill "$(cat /run/dns-tind)"; sleep 1
+for _ in 1 2 3; do tind-enroll names; done; tind-enroll status | tail -2
+check "updates: apt.servr.no is found through the other VPN" "$(is "$(look apt.servr.no)" 203.0.113.81)"
+dns tind 192.0.2.53 192.0.2.80 192.0.2.81 192.0.2.99; sleep 1; tind-enroll names
+check "the server is back: the names return to the tunnel" "$(is "$(look nyhetr.servr.no)" 192.0.2.80)"
+nmcli connection down proton0; sleep 2
+check "the other VPN is off: the names stay with the tunnel" "$(is "$(look nyhetr.servr.no)" 192.0.2.80)"
+journalctl -t tind-enroll --no-pager -o cat | tail -8
+echo "=====VM-END"; sync; sleep 1; systemctl poweroff
