@@ -1,0 +1,106 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: failed to load Boot0001 "UEFI QEMU DVD-ROM QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0): Not Found
+BdsDxe: loading Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
+BdsDxe: starting Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
+EFI stub: Loaded initrd from LINUX_EFI_INITRD_MEDIA_GUID device path
+EFI stub: UEFI Secure Boot is enabled.
+
+=====MOK-STAGE 1 (6.12.122+deb13-amd64)
+SecureBoot enabled
+CHECK ok: Secure Boot is on
+Fetched 45.3 MB in 3s (16.0 MB/s)
+Reading package lists...
+linux-image-amd64 is already the newest version (6.12.122-1).
+0 upgraded, 0 newly installed, 0 to remove and 1 not upgraded.
+=====MOK-REBOOT
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: failed to load Boot0001 "UEFI QEMU DVD-ROM QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0): Not Found
+BdsDxe: loading Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
+BdsDxe: starting Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
+EFI stub: Loaded initrd from LINUX_EFI_INITRD_MEDIA_GUID device path
+EFI stub: UEFI Secure Boot is enabled.
+
+=====MOK-STAGE 2 (6.12.122+deb13-amd64)
+Processing triggers for man-db (2.13.1-1) ...
+Processing triggers for libc-bin (2.41-12+deb13u6) ...
+Processing triggers for glx-alternative-mesa (1.2.2) ...
+Processing triggers for libc-bin (2.41-12+deb13u6) ...
+Processing triggers for initramfs-tools (0.148.4) ...
+update-initramfs: Generating /boot/initrd.img-6.12.122+deb13-amd64
+nvidia-current/550.163.01, 6.12.122+deb13-amd64, x86_64: installed
+dkms-3.2.2
+-- Debian's update-secureboot-policy has no --new-key or --enroll-key (shim-signed-common 1.51~1+deb13u1+16.1-2~deb13u1): the options in it
+7:--check-supported
+182:--disable
+180:--enable
+184:--help
+74:--list-enrolled
+9:--no-await
+modprobe: ERROR: could not insert 'nvidia_current': Key was rejected by service
+  dmesg: [  221.769207] Loading of module with unavailable key is rejected
+CHECK ok: before: Secure Boot refuses the module
+spawn tind-gpu secureboot
+Making this computer's signing key
+Building the NVIDIA driver for kernel 6.12.122+deb13-amd64 with this computer's key. This takes a few minutes.
+Creating symlink /var/lib/dkms/nvidia-current/550.163.01/source -> /usr/src/nvidia-current-550.163.01
+
+Sign command: /lib/modules/6.12.122+deb13-amd64/build/scripts/sign-file
+Signing key: /var/lib/dkms/mok.key
+Public certificate (MOK): /var/lib/dkms/mok.pub
+
+Building module(s).................................... done.
+Signing module /var/lib/dkms/nvidia-current/550.163.01/build/nvidia.ko
+Signing module /var/lib/dkms/nvidia-current/550.163.01/build/nvidia-modeset.ko
+Signing module /var/lib/dkms/nvidia-current/550.163.01/build/nvidia-drm.ko
+Signing module /var/lib/dkms/nvidia-current/550.163.01/build/nvidia-uvm.ko
+Signing module /var/lib/dkms/nvidia-current/550.163.01/build/nvidia-peermem.ko
+Installing /lib/modules/6.12.122+deb13-amd64/updates/dkms/nvidia-current.ko.xz
+Installing /lib/modules/6.12.122+deb13-amd64/updates/dkms/nvidia-current-modeset.ko.xz
+Installing /lib/modules/6.12.122+deb13-amd64/updates/dkms/nvidia-current-drm.ko.xz
+Installing /lib/modules/6.12.122+deb13-amd64/updates/dkms/nvidia-current-uvm.ko.xz
+Installing /lib/modules/6.12.122+deb13-amd64/updates/dkms/nvidia-current-peermem.ko.xz
+Running depmod.... done.
+
+Choose a one-time password and type it twice. You need it once, after the restart.
+Use only the letters a to z and digits: that screen has an American keyboard.
+input password: 
+input password again: 
+
+Now restart. A blue screen waits 10 seconds for you:
+  1. Press any key
+  2. Choose Enroll MOK, then Continue, then Yes
+  3. Type the password, then choose Reboot
+If you miss it, run this again.
+CHECK ok: tind-gpu secureboot finishes without an error (exit 0)
+signing key before 0F:35:51:C8:E2:90:D8:1D:AD:B3:A4:C9:D1:4B:90:CD:5A:52:A2:46
+signing key after  32:E8:FA:90:AE:C5:0B:8D:37:A7:53:63:FE:CE:B8:BD:16:A8:89:56
+CHECK ok: the module is signed with this computer's own key
+SHA1 Fingerprint: 59:5b:57:6d:02:75:1f:a4:4e:17:ae:af:b1:d5:98:06:b1:05:3b:37
+        Subject: CN=DKMS module signing key
+CHECK ok: the key waits for the blue screen
+=====MOK-REBOOT
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: failed to load Boot0001 "UEFI QEMU DVD-ROM QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0): Not Found
+BdsDxe: loading Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
+BdsDxe: starting Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
+[0m[37m[44m[01;01H┘[01;01H┌──────────────────────────────────────────────────────────────────────────────────────────────────┐[02;01H│                                     Shim UEFI key management                                     │[03;01H│                                                                                                  │[04;01H│                                                                                                  │[05;01H│                                                                                                  │[06;01H│                                                                                                  │[07;01H│                                                                                                  │[08;01H│                                                                                                  │[09;01H│                                                                                                  │[10;01H│                                                                                                  │[11;01H│                                                                                                  │[12;01H│                                                                                                  │[13;01H│                                                                                                  │[14;01H│                                                                                                  │[15;01H│                                                                                                  │[16;01H│                                                                                                  │[17;01H│                                                                                                  │[18;01H│                                                                                                  │[19;01H│                                                                                                  │[20;01H│                                                                                                  │[21;01H│                                                                                                  │[22;01H│                                                                                                  │[23;01H│                                                                                                  │[24;01H│                                                                                                  │[25;01H│                                                                                                  │[26;01H│                                                                                                  │[27;01H│                                                                                                  │[28;01H│                                                                                                  │[29;01H│                                                                                                  │[30;01H└──────────────────────────────────────────────────────────────────────────────────────────────────┘[16;31HPress any key to perform MOK management[29;03HBooting in 10 seconds  [29;03HBooting in 9 seconds  [29;03HBooting in 8 seconds  [29;03HBooting in 7 seconds  [29;03HBooting in 6 seconds  [29;03HBooting in 5 seconds  [29;03HBooting in 4 seconds  [29;03HBooting in 3 seconds  [29;03HBooting in 2 seconds  [29;03HBooting in 1 second   [05;01H[0m[37m[40m[2J[01;01H[=3h[2J[01;01H[2J[01;01H[2J[01;01HEFI stub: Loaded initrd from LINUX_EFI_INITRD_MEDIA_GUID device path
+EFI stub: UEFI Secure Boot is enabled.
+
+=====MOK-STAGE 3 (6.12.122+deb13-amd64)
+SecureBoot enabled
+/var/lib/dkms/mok.pub is not enrolled
+CHECK FAILED: after: the key is enrolled
+modprobe: ERROR: could not insert 'nvidia_current': Key was rejected by service
+  dmesg: [   11.171545] Loading of module with unavailable key is rejected
+CHECK FAILED: after: Secure Boot accepts the module
+CHECK FAILED: after: the module looks for a card and finds none
+
+Choose a one-time password and type it twice. You need it once, after the restart.
+Use only the letters a to z and digits: that screen has an American keyboard.
+password should be 1~256 characters
+password should be 1~256 characters
+password should be 1~256 characters
+Abort
+input password: 
+input password: 
+input password: 
+The key was not registered. Run this again.
+CHECK FAILED: a second run only says the key is enrolled
+=====MOK-END
