@@ -1,4 +1,4 @@
 ref: main
-sha: ddd55261ece0c2615edce02d99c9be5094500034
-run: 52176779475
-results: packages=success iso=skipped boot=skipped ai=success gpu=success
+sha: 9c227f596bb60423c9840954c015e508583da7c8
+run: 53020957536
+results: packages=failure iso=skipped boot=skipped ai=skipped gpu=skipped

@@ -1,9 +1,3 @@
-runtime/org.freedesktop.Platform.VulkanLayer.vkBasalt/x86_64/24.08
-runtime/org.freedesktop.Platform.VulkanLayer.vkBasalt/x86_64/25.08
-runtime/org.freedesktop.Platform.VulkanLayer.vkBasalt/x86_64/26.08
-== flatpak runtimes of game apps
--- com.valvesoftware.Steam:    Runtime: org.freedesktop.Platform/x86_64/26.08 
--- net.lutris.Lutris:    Runtime: org.gnome.Platform/x86_64/51 
 == Flatpak refs used by the app-box scripts exist on Flathub
 ok       com.discordapp.Discord
 ok       net.davidotek.pupgui2
@@ -193,7 +187,10 @@ Suites: stable
 Components: main
 Architectures: amd64
 Signed-By: /usr/share/keyrings/microsoft.gpg
+# Many Proton games need a higher memory-map limit than Linux's default (same value as SteamOS).
 vm.max_map_count = 2147483642
+# Some games use "split locks", which Linux slows down hard to protect servers with many users. Bazzite switches that off too.
+-kernel.split_lock_mitigate = 0
 == AI box: the packages install in a plain trixie (users, folders, units), without the window
 uid=989(tind-ai-local) gid=989(tind-ai-local) groups=989(tind-ai-local)
 uid=988(tind-ai-remote) gid=988(tind-ai-remote) groups=988(tind-ai-remote)
@@ -213,7 +210,7 @@ firewall table: not checkable in this container (checked in the booted ISO)
 Debian GNU/Linux 13 (trixie)
 
 == disk (need ~25 GB free here)
-/dev/mapper/cow-root  145G   70G   75G  49% /__w
+/dev/root       145G   74G   72G  51% /__w
 
 == KVM
 not available (VM tests will be slow)
@@ -350,6 +347,9 @@ ok       firmware-mediatek
 ok       firmware-misc-nonfree
 ok       firmware-realtek
 ok       firmware-sof-signed
+ok       fonts-crosextra-caladea
+ok       fonts-crosextra-carlito
+ok       fonts-liberation
 ok       fonts-noto-cjk
 ok       fonts-noto-color-emoji
 ok       fonts-noto-core
@@ -397,4 +397,4 @@ ok       thunderbird-l10n-nn-no
 ok       util-linux-extra
 ok       vulkan-tools
 ok       xdg-desktop-portal-gnome
-== exit status: 0
+== exit status: 1

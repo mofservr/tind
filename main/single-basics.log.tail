@@ -41,13 +41,13 @@ The following NEW packages will be installed:
   python3-setuptools-whl python3-userpath python3-venv python3-wheel
   python3.13-venv rpcsvc-proto tmux
 0 upgraded, 50 newly installed, 0 to remove and 0 not upgraded.
-Need to get 81.1 MB of archives.
+Need to get 81.2 MB of archives.
 After this operation, 308 MB of additional disk space will be used.
 Get:1 http://deb.debian.org/debian trixie/main amd64 libcbor0.10 amd64 0.10.2-2 [28.3 kB]
 Get:2 http://deb.debian.org/debian trixie/main amd64 libfido2-1 amd64 1.15.0-1+b1 [78.7 kB]
 Get:3 http://deb.debian.org/debian trixie/main amd64 openssh-client amd64 1:10.0p1-7+deb13u4 [990 kB]
 Get:4 http://deb.debian.org/debian-security trixie-security/main amd64 libc-dev-bin amd64 2.41-12+deb13u6 [61.0 kB]
-Get:5 http://deb.debian.org/debian-security trixie-security/main amd64 linux-libc-dev all 6.12.122-1 [3187 kB]
+Get:5 http://deb.debian.org/debian-security trixie-security/main amd64 linux-libc-dev all 6.12.123-1 [3206 kB]
 Get:6 http://deb.debian.org/debian trixie/main amd64 libcrypt-dev amd64 1:4.4.38-1 [119 kB]
 Get:7 http://deb.debian.org/debian trixie/main amd64 rpcsvc-proto amd64 1.4.3-1 [63.3 kB]
 Get:8 http://deb.debian.org/debian-security trixie-security/main amd64 libc6-dev amd64 2.41-12+deb13u6 [1993 kB]
@@ -93,7 +93,7 @@ Get:47 http://deb.debian.org/debian trixie/main amd64 pipx all 1.7.1-1 [828 kB]
 Get:48 http://deb.debian.org/debian trixie/main amd64 python3-wheel all 0.46.1-2 [21.7 kB]
 Get:49 http://deb.debian.org/debian trixie/main amd64 python3-pip all 25.1.1+dfsg-1 [1457 kB]
 Get:50 http://deb.debian.org/debian trixie/main amd64 tmux amd64 3.5a-3 [490 kB]
-Fetched 81.1 MB in 0s (345 MB/s)
+Fetched 81.2 MB in 0s (180 MB/s)
 Selecting previously unselected package libcbor0.10:amd64.
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 24407 files and directories currently installed.)
 Preparing to unpack .../00-libcbor0.10_0.10.2-2_amd64.deb ...
@@ -108,8 +108,8 @@ Selecting previously unselected package libc-dev-bin.
 Preparing to unpack .../03-libc-dev-bin_2.41-12+deb13u6_amd64.deb ...
 Unpacking libc-dev-bin (2.41-12+deb13u6) ...
 Selecting previously unselected package linux-libc-dev.
-Preparing to unpack .../04-linux-libc-dev_6.12.122-1_all.deb ...
-Unpacking linux-libc-dev (6.12.122-1) ...
+Preparing to unpack .../04-linux-libc-dev_6.12.123-1_all.deb ...
+Unpacking linux-libc-dev (6.12.123-1) ...
 Selecting previously unselected package libcrypt-dev:amd64.
 Preparing to unpack .../05-libcrypt-dev_1%3a4.4.38-1_amd64.deb ...
 Unpacking libcrypt-dev:amd64 (1:4.4.38-1) ...
@@ -248,7 +248,7 @@ Unpacking tmux (3.5a-3) ...
 Setting up python3-setuptools-whl (78.1.1-0.1) ...
 Setting up python3-pip-whl (25.1.1+dfsg-1) ...
 Setting up libcbor0.10:amd64 (0.10.2-2) ...
-Setting up linux-libc-dev (6.12.122-1) ...
+Setting up linux-libc-dev (6.12.123-1) ...
 Setting up libjemalloc2:amd64 (5.3.0-3) ...
 Setting up python3-click (8.2.0+0.really.8.1.8-1) ...
 Setting up python3.13-venv (3.13.5-2+deb13u5) ...
