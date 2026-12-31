@@ -1,0 +1,28 @@
+#!/bin/bash
+# One line for tind-report: which Debian kernel runs, and whether a newer one waits. Tind's silent updates follow Debian's
+# normal kernel; one from trixie-backports is left alone on purpose, so it can fall behind on security fixes unseen.
+# It reads apt's own lists and changes nothing.
+set -u
+run="$(uname -v | sed -n 's/.*Debian \([^ ]*\).*/\1/p')"
+[ -n "$run" ] || { echo "$(uname -r): not Debian's own kernel, so Tind does not update it"; exit 0; }
+policy="$(LC_ALL=C apt-cache policy linux-image-amd64 2>/dev/null)"
+inst="$(sed -n 's/^ *Installed: //p' <<<"$policy")"; cand="$(sed -n 's/^ *Candidate: //p' <<<"$policy")"
+if [ -z "$inst" ] || [ "$inst" = "(none)" ]; then
+    echo "$run: the package linux-image-amd64 is missing, so no new kernels arrive"; exit 0
+fi
+out="$run"
+if [ "$run" != "$inst" ]; then out="$out; $inst is installed: restart to use it"; fi
+case "$inst" in
+    *~bpo*)
+        out="$out; from backports, not in the silent updates"
+        if ! LC_ALL=C apt-cache madison linux-image-amd64 2>/dev/null | grep -q '~bpo'; then
+            out="$out; backports is not among the apt sources, so it never gets updates"
+        elif [ "$cand" != "$inst" ]; then
+            out="$out; $cand is out: sudo apt update && sudo apt upgrade"
+        else
+            out="$out; nothing newer in apt's lists"
+        fi ;;
+    *)  if [ "$cand" != "$inst" ]; then out="$out; $cand is out and comes by itself"
+        elif [ "$run" = "$inst" ]; then out="$out; up to date"; fi ;;
+esac
+echo "$out"

@@ -3,17 +3,18 @@ name: vm-tests
 #   mok     the Secure Boot key for NVIDIA's driver, without a card (os/ci/mok/guest says why that works)
 #   tunnel  the Tind-VPN beside a VPN that claims every name, as Proton VPN does, with the real NetworkManager (os/ci/tunnel/guest)
 #   proton  Proton VPN's split tunneling service, with and without kernel headers (os/ci/proton/guest)
-# Runs when one of the parts changes, and by hand. Logs in mok_<branch>, proton_<branch> and tunnel_<branch> on ci-logs.
+#   memory  which program the kernel closes when memory runs out (os/ci/memory/guest)
+# Runs when one of the parts changes, and by hand. Logs in <test>_<branch> on ci-logs.
 on:
   push:
     branches-ignore: [ci-logs]
-    paths: ['os/packages/tind-graphics/**', 'os/packages/tind-extras/usr/lib/tind/setup-security', 'os/packages/tind-extras/usr/lib/tind/extras-lib.sh', 'os/packages/tind-wireguard/**', 'os/ci/mok/**', 'os/ci/proton/**', 'os/ci/tunnel/**', 'os/ci/vm/**', '.github/workflows/mok-test.yml']
+    paths: ['os/packages/tind-graphics/**', 'os/packages/tind-extras/usr/lib/tind/setup-security', 'os/packages/tind-extras/usr/lib/tind/extras-lib.sh', 'os/packages/tind-wireguard/**', 'os/packages/tind-desktop/usr/lib/systemd/user.conf.d/**', 'os/ci/memory/**', 'os/ci/mok/**', 'os/ci/proton/**', 'os/ci/tunnel/**', 'os/ci/vm/**', '.github/workflows/mok-test.yml']
   workflow_dispatch:
     inputs:
       test:
         description: 'Which test'
         type: choice
-        options: [all, mok, proton, tunnel]
+        options: [all, mok, proton, tunnel, memory]
         default: all
 
 defaults:
@@ -30,7 +31,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: ${{ fromJSON((inputs.test || 'all') == 'all' && '["mok", "proton", "tunnel"]' || format('["{0}"]', inputs.test)) }}
+        test: ${{ fromJSON((inputs.test || 'all') == 'all' && '["mok", "proton", "tunnel", "memory"]' || format('["{0}"]', inputs.test)) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
@@ -55,6 +56,7 @@ jobs:
               find os/packages/tind-wireguard -type d -exec chmod 755 {} +
               dpkg-deb --root-owner-group --build os/packages/tind-wireguard tind-wireguard.deb
               files=(tind-wireguard.deb) ;;
+            memory) files=(os/packages/tind-desktop/usr/lib/systemd/user.conf.d/50-tind-memory.conf) ;;
             proton) files=(os/packages/tind-extras/usr/lib/tind/setup-security os/packages/tind-extras/usr/lib/tind/extras-lib.sh) ;;
           esac
           os/ci/vm/run debian-13-generic-amd64.qcow2 logs os/ci/${{ matrix.test }}/guest "${files[@]}" 2>&1 | tee run.log

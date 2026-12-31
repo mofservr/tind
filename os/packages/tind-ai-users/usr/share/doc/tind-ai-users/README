@@ -7,7 +7,7 @@ Super+K opens the chat window (tind-ai-ask). The pieces, and who can do what:
                    addresses, keys and secrets; each message shows what was hidden. Attaching system data (system log,
                    Tind report, Steam logs, files) makes a message Checked: the exact text is shown before it is sent.
                    "Unredacted" sends one message exactly as typed. Nothing in an answer runs by itself. Chats are kept
-                   in ~/.local/share/tind-ai/chats/<provider>/ (0600) until deleted in the window.
+                   in ~/TindAI/ChatArchive/<provider>/ (0600) until deleted in the window.
   tind-ai-local    system user, never logs in. Its service (tind-ai-local.socket/.service) adds the system journal
                    when asked and redacts everything into a briefing. No network at all, no /home, writes only
                    /var/lib/tind-ai/briefing/<uid> and /var/lib/tind-ai/local (placeholder maps).
@@ -32,7 +32,7 @@ taken out). The custom endpoint (any OpenAI-compatible server; plain http only t
 Prices: /usr/share/tind-ai/prices.json (tind-ai-ui), per million tokens in the provider's currency, shipped with
 Tind updates and never fetched. A coloured mark by each model and the Prices page (window menu) show the band: blue
 free (this computer), green cheap, amber mid, red expensive, gray unknown (a custom server). The band uses 3 parts
-input to 1 part output, with the limits 1 and 10 from the same file.
+input to 1 part output, with the limits 0.75 and 2 from the same file.
 
 The TindAI folder (~/TindAI unless you pick another in the window menu; 0700, files 0600):
   ChatArchive/<provider>/  every chat as a readable Markdown file; the sidebar reads this folder, and deleting a chat

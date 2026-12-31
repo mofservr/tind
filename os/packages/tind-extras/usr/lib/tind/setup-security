@@ -38,8 +38,8 @@ if want protonvpn; then
     # Proton's release package carries Proton's apt key and repository line and keeps the key rotating
     # (the current key expires 2027-03-03). URL and SHA-256 are from Proton's own Debian install page
     # (protonvpn.com/support/official-linux-vpn-debian); the script refuses a download with any other checksum.
-    PROTON_RELEASE_URL="https://repo.protonvpn.com/debian/dists/stable/main/binary-all/protonvpn-stable-release_1.0.8_all.deb"
-    PROTON_RELEASE_SHA256="0b14e71586b22e498eb20926c48c7b434b751149b1f2af9902ef1cfe6b03e180"
+    PROTON_RELEASE_URL="https://repo.protonvpn.com/debian/dists/stable/main/binary-all/protonvpn-stable-release_1.0.10_all.deb"
+    PROTON_RELEASE_SHA256="c8a9fffb4ebdd63db08ce7f11c9b0ac394064ae6a210feb9ab63a0f7d8d060a7"
     # Installing it over itself deletes Proton's repository (its postrm removes the file, and dpkg takes that for the user's
     # wish), and Proton VPN would never be updated again. So only when it is needed, and --force-confmiss brings a lost file back.
     if ! dpkg-query -W -f='${db:Status-Abbrev}' protonvpn-stable-release 2>/dev/null | grep -q '^ii' || ! ls /etc/apt/sources.list.d/protonvpn-stable.* >/dev/null 2>&1; then

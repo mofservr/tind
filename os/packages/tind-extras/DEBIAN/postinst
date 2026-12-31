@@ -10,4 +10,10 @@ if [ -f "$cd_list" ] && [ -f /etc/apt/sources.list.d/claude-desktop.sources ]; t
 fi
 # 0.1.12: the news reader no longer has a 15-minute refresh timer; drop the link 0.1.11 enabled for all users.
 rm -f /etc/systemd/user/timers.target.wants/tind-feeds-refresh.timer
+# 0.1.17: the Games box got a second kernel setting. Computers that have the box get it too, unless the file was edited.
+gc=/etc/sysctl.d/99-tind-gaming.conf
+if [ -f "$gc" ] && [ "$(cat "$gc")" = "vm.max_map_count = 2147483642" ]; then
+    install -m 0644 /usr/share/tind/extras/99-tind-gaming.conf "$gc"
+    sysctl -p "$gc" >/dev/null 2>&1 || true
+fi
 exit 0

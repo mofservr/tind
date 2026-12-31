@@ -1,0 +1,59 @@
+#!/bin/bash
+# What the kernel closes when memory runs out, with systemd's own scores and with Tind's 50-tind-memory.conf. No GNOME here:
+# "core" stands for a small service such as the session bus, "shell" for GNOME Shell (its unit asks for -1000, which a user
+# may not get) and "app" for programs started from the dock. Runs in a Debian 13 virtual machine (os/ci/vm/run).
+exec >/dev/ttyS1 2>&1 </dev/null
+export LC_ALL=C HOME=/root PATH=/usr/sbin:/usr/bin:/sbin:/bin
+cd / || exit 1
+stage="$(cat /var/lib/vm-stage 2>/dev/null || echo 1)"
+echo; echo "=====VM-STAGE $stage ($(uname -r))"
+check() { if [ "$2" = yes ]; then echo "CHECK ok: $1"; else echo "CHECK FAILED: $1"; fi; }
+next() { echo "$1" > /var/lib/vm-stage; sync; echo "=====VM-REBOOT"; sleep 1; systemctl reboot; exit 0; }
+finish() { echo "=====VM-END"; sync; sleep 1; systemctl poweroff; exit 0; }
+U() { runuser -u kari -- env XDG_RUNTIME_DIR="/run/user/$(id -u kari)" DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$(id -u kari)/bus" "$@"; }
+score() { cat "/proc/$(U systemctl --user show -P MainPID "$1")/oom_score_adj"; }
+
+if [ "$stage" = 1 ]; then
+    useradd -m kari; loginctl enable-linger kari
+    cat > /usr/local/bin/hog <<'X'
+#!/usr/bin/python3
+# grows by 20 MB at a time up to 1.6 GB
+import time
+b = []
+for i in range(80):
+    b.append(b'\x01' * 20_000_000)
+    time.sleep(0.15)
+time.sleep(60)
+X
+    # the shell starts its programs in a scope of their own, as GNOME does; they keep the shell's score
+    cat > /usr/local/bin/shell <<'X'
+#!/bin/bash
+while [ ! -e /tmp/go ]; do sleep 1; done
+systemd-run --user --scope --unit=app bash -c 'cat /proc/self/oom_score_adj > /tmp/app-score; for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14; do hog & done; wait' &
+sleep infinity
+X
+    chmod 755 /usr/local/bin/hog /usr/local/bin/shell
+fi
+for _ in $(seq 30); do U systemctl --user is-active -q basic.target && break; sleep 1; done
+rm -f /tmp/go /tmp/app-score
+free -m | head -3
+U systemd-run --user --unit=core sleep infinity
+U systemd-run --user --unit=shell -p OOMScoreAdjust=-1000 /usr/local/bin/shell
+sleep 3; core="$(score core)"; shell="$(score shell)"
+touch /tmp/go
+for _ in $(seq 120); do journalctl -k -b --no-pager | grep -q 'Out of memory: Killed' && break; sleep 1; done
+sleep 5
+journalctl -k -b --no-pager -o cat | grep 'Out of memory: Killed' | head -3 | cut -c1-200
+first="$(journalctl -k -b --no-pager -o cat | sed -n 's/.*Out of memory: Killed process [0-9]* (\([^)]*\)).*/\1/p' | head -1)"
+app="$(cat /tmp/app-score 2>/dev/null)"
+echo "scores: core $core, shell $shell, app $app; closed first: $first"
+if [ "$stage" = 1 ]; then
+    check "GNOME Shell's stand-in and its apps have 100, the small service 200" "$([ "$core $shell $app" = '200 100 100' ] && echo yes)"
+    check "without Tind's setting the small service goes first" "$([ "$first" = sleep ] && echo yes)"
+    install -D -m 644 /root/vm/50-tind-memory.conf /usr/lib/systemd/user.conf.d/50-tind-memory.conf
+    next 2
+fi
+check "with it, all have 100" "$([ "$core $shell $app" = '100 100 100' ] && echo yes)"
+check "the big program goes first" "$([ "$first" = hog ] && echo yes)"
+check "the small service and the shell still run" "$(U systemctl --user is-active -q core && U systemctl --user is-active -q shell && echo yes)"
+finish

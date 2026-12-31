@@ -69,6 +69,8 @@ jobs:
             python3 -B os/scripts/test-sleep-guard.py || rc=1
             echo "== tind-fix: the Lenovo 14APU8 suspend fix against a made-up BIOS table in a fake root (test-tind-fix)"
             os/scripts/test-tind-fix.sh || rc=1
+            echo "== tind-report's kernel line (test-kernel-state)"
+            os/scripts/test-kernel-state.sh || rc=1
             echo "== package names exist in trixie (with contrib, non-free, non-free-firmware)"
             for f in /etc/apt/sources.list.d/*.sources; do
               sed -i 's/^Components: .*/Components: main contrib non-free non-free-firmware/' "$f"

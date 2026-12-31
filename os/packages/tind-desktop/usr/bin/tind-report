@@ -69,6 +69,7 @@ summary() {
     echo "Wired:     $(/usr/lib/tind/wired-profiles check 2>&1 | paste -sd';' -)"
     echo "Sleep:     $(timeout 10 tind-suspend --check --short 2>&1 | head -n 1)"
     echo "Fixes:     $(timeout 10 tind-fix status --short 2>&1 | head -n 1)"
+    echo "Kernel:    $(timeout 20 /usr/lib/tind/kernel-state 2>&1 | head -n 1)"
     echo "Boot:      $([ -d /sys/firmware/efi ] && echo UEFI || echo BIOS); Secure Boot: $(command -v mokutil >/dev/null && mokutil --sb-state 2>&1 | head -n 1 || echo unknown)"
 }
 {

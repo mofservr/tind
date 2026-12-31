@@ -54,7 +54,7 @@ if want discord; then optional "com.discordapp.Discord" flatpak_install com.disc
 if want protonup; then optional "net.davidotek.pupgui2" flatpak_install net.davidotek.pupgui2; fi
 
 if want steam lutris wine; then
-    # Many Proton games need a higher memory-map limit than the Linux default (same value as SteamOS).
+    # Two kernel settings for games; the file says what they do.
     install -D -m 0644 /usr/share/tind/extras/99-tind-gaming.conf /etc/sysctl.d/99-tind-gaming.conf
     sysctl --system >/dev/null 2>&1 || true
     udevadm control --reload >/dev/null 2>&1 || true

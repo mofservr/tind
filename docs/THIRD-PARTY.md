@@ -13,7 +13,7 @@
 | Upscayl | opt-in (Creative) | Flathub `org.upscayl.Upscayl` | to verify |
 | Bitwarden | opt-in (Security) | Flathub `com.bitwarden.desktop` | to verify |
 | Discord, ProtonUp-Qt | opt-in (Games) | Flathub | to verify |
-| Signal | opt-in (Communication) | Signal's apt repository (`updates.signal.org`); key fingerprint not published, logged and not yet pinned | to verify |
+| Signal | opt-in (Communication) | Signal's apt repository (`updates.signal.org`); Signal publishes no fingerprint, so the one CI saw on 18 Oct 2026 is pinned in `setup-communication` | to verify |
 | VLC, Strawberry | opt-in (Entertainment) | Debian (Strawberry: Flathub fallback) | to verify |
 | GIMP, Krita, Audacity | opt-in (Creative) | Debian | to verify |
 | HPLIP, SANE | opt-in (Printers and scanners) | Debian | to verify |
@@ -26,7 +26,7 @@
 
 ## Rules used
 
-- Every third-party repository is checked against the vendor's own install page: a pinned key fingerprint (Microsoft, Anthropic) or a pinned package checksum (Proton). Tind's own packages come from `apt.servr.no`, signed with its own key (see UPDATES.md).
+- Every third-party repository is checked against the vendor's own install page: a pinned key fingerprint (Microsoft, Anthropic, Signal) or a pinned package checksum (Proton). Tind's own packages come from `apt.servr.no`, signed with its own key (see UPDATES.md).
 - Flatpak apps install system-wide from Flathub; Debian apps come from Debian.
 
 ## Principles check (homelab principles vs. this list)

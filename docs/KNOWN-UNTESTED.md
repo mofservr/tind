@@ -47,6 +47,11 @@ installer setup, boot fixes, the NVIDIA setup and the update channels.
   DNS server (the internet then seems down although addresses still answer).
 - Saved wired settings following a network card that got a new name because a card was added (1 Nov): tested with
   faked commands and with a real rename in the test machine, not yet on a real one.
+- When memory runs out, the biggest program is closed instead of a small part of the desktop (31 Dec, tind-desktop
+  0.1.31): tested in a virtual machine with stand-ins, not on a computer that really ran full. It counts from the next login.
+- Free stand-ins for Microsoft's fonts (Calibri, Cambria, Arial, Times New Roman, Courier New), so documents keep their
+  layout. Aptos, the newest Office font, has no stand-in in Debian.
+- A kernel setting for games that Linux otherwise slows down (split locks): no such game has been tried.
 
 ## Not tested by anyone yet
 

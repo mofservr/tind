@@ -186,7 +186,7 @@ ls /etc/apt/sources.list.d/ /etc/sysctl.d/ 2>&1; sysctl vm.max_map_count
 systemctl is-active tind-extras.service 2>&1
 sec "gaming and graphics"
 tind-gpu status 2>&1 | head -30
-echo "vm.max_map_count=$(sysctl -n vm.max_map_count)"
+echo "vm.max_map_count=$(sysctl -n vm.max_map_count) kernel.split_lock_mitigate=$(sysctl -n kernel.split_lock_mitigate 2>&1)"
 dkms status 2>&1 | head -5
 modinfo -F version nvidia-current 2>&1 | head -1; ls /lib/modules/*/updates/dkms 2>&1 | head -6
 ls /etc/modprobe.d | tr '\n' ' '; echo
@@ -258,6 +258,21 @@ done
 [ -z "$miss" ] && daily silent-updates-all-apps ok || daily silent-updates-all-apps "FAIL$miss"
 echo "flatpak update job: $(/usr/lib/tind/flatpak-update 2>&1 | tail -1)"
 echo "Software: format $(asuser gsettings get org.gnome.software packaging-format-preference 2>&1), notify $(asuser gsettings get org.gnome.software download-updates-notify 2>&1)"
+# memory running out must not take the session first (31 Dec 2026): the core services get no higher score than the shell
+scores=""; mo=ok
+for p in gnome-shell dbus-daemon gnome-session-b pipewire gsd-media-keys; do
+    a="$(cat "/proc/$(pgrep -u tind -x "$p" | head -1)/oom_score_adj" 2>/dev/null)"; scores="$scores $p=${a:-none}"
+    case "$p $a" in "gnome-shell "|"dbus-daemon ") mo=no ;; esac
+    [ "${a:-0}" -le 100 ] || mo=no
+done
+[ "$mo" = ok ] && daily memory-order ok || daily memory-order "FAIL$scores"
+echo "memory scores:$scores"
+# stand-ins with the same letter widths, so documents made with Microsoft's fonts keep their layout
+fo=""; for x in Calibri:Carlito Cambria:Caladea Arial:Liberation "Times New Roman:Liberation" "Courier New:Liberation"; do
+    fc-match "${x%%:*}" 2>&1 | grep -q "${x#*:}" || fo="$fo ${x%%:*}=$(fc-match "${x%%:*}" 2>&1)"
+done
+[ -z "$fo" ] && daily office-fonts ok || daily office-fonts "FAIL$fo"
+echo "kernel line: $(/usr/lib/tind/kernel-state 2>&1)"
 hk="$(asuser tind-hotkeys --check 2>&1)"
 [ "$hk" = "hotkeys unique" ] && daily hotkeys-unique ok || daily hotkeys-unique "FAIL $(echo "$hk" | head -3 | tr '\n' '|')"
 aptout="$(apt-get update 2>&1)"; aptmsg="$(echo "$aptout" | grep -E '^(W|E|N):' | head -3 | tr '\n' '|')"

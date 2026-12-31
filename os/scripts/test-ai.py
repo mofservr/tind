@@ -286,7 +286,7 @@ check(summ['reasoning'] == 'high', 'local: Auto gives gpt-oss high reasoning in 
 short = local.handle(uid, {'op': 'brief', 'request': 'hi', 'provider': 'scaleway', 'model': 'gpt-oss-120b'})
 check(short['reasoning'] == 'medium', 'local: Auto gives gpt-oss medium reasoning in a short chat')
 for model, choice, want in (('gpt-oss-120b', 'low', 'low'), ('gpt-oss-120b', 'max', 'medium'),
-                            ('deepseek-v4.1-flash-1017', 'max', 'max'), ('deepseek-v4.1-flash-1017', 'auto', 'high'),
+                            ('deepseek-v4.1-flash-1214', 'max', 'max'), ('deepseek-v4.1-flash-1214', 'auto', 'high'),
                             ('glm-5.3', 'auto', 'high'), ('glm-5.3', 'max', 'max'), ('glm-5.3', 'none', 'high'),
                             ('unknown-model', 'high', None)):
     b = local.handle(uid, {'op': 'brief', 'request': 'hi', 'provider': 'scaleway', 'model': model, 'reasoning': choice})
@@ -355,7 +355,7 @@ res = rs.handle(uid, {'op': 'send', 'id': short['id'], 'model': 'gpt-oss-120b'})
 check(res['ok'] and len(got['bodies']) == n + 2 and 'reasoning_effort' not in got['bodies'][-1] and not res.get('effort'),
       'remote: a provider that refuses reasoning_effort gets the request once more without it')
 got['refuse'] = False
-mis = local.handle(uid, {'op': 'brief', 'request': 'hi', 'provider': 'scaleway', 'model': 'deepseek-v4.1-flash-1017',
+mis = local.handle(uid, {'op': 'brief', 'request': 'hi', 'provider': 'scaleway', 'model': 'deepseek-v4.1-flash-1214',
                          'reasoning': 'max'})
 rs.handle(uid, {'op': 'send', 'id': mis['id'], 'model': 'gpt-oss-120b'})
 check('reasoning_effort' not in got['bodies'][-1], 'remote: a level the sent model does not take is not sent')
@@ -399,15 +399,16 @@ USES = ('quick', 'everyday', 'thorough', 'coding', 'hard coding')
 check(all(m.get('use') in USES for p in tindai.providers() if p['id'] != 'custom'
           for m in p['models']), 'providers: every model has a use (quick, everyday, thorough, coding, hard coding)')
 sw = tindai.provider('scaleway')
-check([m['id'] for m in sw['models']] == ['gpt-oss-120b', 'deepseek-v4.1-flash-1017', 'glm-5.3'],
+check([m['id'] for m in sw['models']] == ['gpt-oss-120b', 'deepseek-v4.1-flash-1214', 'glm-5.3'],
       'providers: Scaleway offers gpt-oss-120b, DeepSeek V4.1 Flash and GLM-5.3 (28 Nov)')
 check(tindai.offered_model(sw, 'glm-5.3') == 'glm-5.3'
-      and tindai.offered_model(sw, 'deepseek-v4-flash-0731') == 'deepseek-v4.1-flash-1017'
-      and tindai.offered_model(sw, 'mistral-medium-3.5-128b') == 'deepseek-v4.1-flash-1017'
+      and tindai.offered_model(sw, 'deepseek-v4.1-flash-1017') == 'deepseek-v4.1-flash-1214'
+      and tindai.offered_model(sw, 'deepseek-v4-flash-0731') == 'deepseek-v4.1-flash-1214'
+      and tindai.offered_model(sw, 'mistral-medium-3.5-128b') == 'deepseek-v4.1-flash-1214'
       and tindai.offered_model(sw, 'nonsense') == 'gpt-oss-120b' and tindai.offered_model(sw, None) == 'gpt-oss-120b'
       and tindai.offered_model(tindai.provider('local'), 'x') == '',
       'providers: chats and choices on a model taken off the list move to the model that replaces it')
-check([m['id'] for m in sw['models'] if m.get('long_chats')] == ['deepseek-v4.1-flash-1017'],
+check([m['id'] for m in sw['models'] if m.get('long_chats')] == ['deepseek-v4.1-flash-1214'],
       'providers: DeepSeek V4.1 Flash is the long-chat model the chat so far card offers')
 check('none' not in tindai.reasoning_levels(tindai.model_entry(sw, 'glm-5.3')),
       'providers: GLM-5.3 cannot turn reasoning off, so none is not offered')
@@ -557,10 +558,10 @@ check(not missing, 'prices: every listed model of a known provider has a price %
 bands = {(p['id'], m['id']): ask.band(pr, ask.price_of(pr, p, m['id'])) for p in tindai.providers()
          for m in p['models']}
 check(bands[('scaleway', 'gpt-oss-120b')] == 'cheap', 'prices: the default model is cheap')
-check(bands[('scaleway', 'deepseek-v4.1-flash-1017')] == 'mid' and bands[('scaleway', 'glm-5.3')] == 'expensive',
+check(bands[('scaleway', 'deepseek-v4.1-flash-1214')] == 'mid' and bands[('scaleway', 'glm-5.3')] == 'expensive',
       'prices: DeepSeek V4.1 Flash is mid and GLM-5.3 expensive (limits 0.75 and 2, 28 Nov)')
-old = {m: ask.band(pr, pr['models'][('scaleway', m)]) for m in ('deepseek-v4-flash-0731', 'mistral-medium-3.5-128b')}
-check(old == {'deepseek-v4-flash-0731': 'cheap', 'mistral-medium-3.5-128b': 'expensive'},
+old = {m: ask.band(pr, pr['models'][('scaleway', m)]) for m in ('deepseek-v4.1-flash-1017', 'deepseek-v4-flash-0731', 'mistral-medium-3.5-128b')}
+check(old == {'deepseek-v4.1-flash-1017': 'mid', 'deepseek-v4-flash-0731': 'cheap', 'mistral-medium-3.5-128b': 'expensive'},
       'prices: models no longer offered keep a price, for the cost of their earlier answers %s' % old)
 check(ask.band(pr, ask.price_of(pr, tindai.provider('local'), '')) == 'free', 'prices: this computer is free')
 check(ask.band(pr, ask.price_of(pr, tindai.provider('custom'), 'anything')) == 'unknown',
@@ -586,7 +587,7 @@ check(list(odd['models']) == [('scaleway', 'ok')] and odd['limits'] == (0.75, 2.
       and odd['free'] == set(), 'prices: a broken entry or setting is skipped and the defaults stay')
 
 # long chats in the window (28 Nov): cached prices, cost per answer, when to summarise, the cheapest model, archive
-ds = pr['models'][('scaleway', 'deepseek-v4.1-flash-1017')]
+ds = pr['models'][('scaleway', 'deepseek-v4.1-flash-1214')]
 check(ask.price_text(ds) == '€0.60 in (€0.12 cached) · €1.80 out per million tokens'
       and ask.price_text(pr['models'][('scaleway', 'glm-5.3')]) == '€1.80 in · €5.50 out per million tokens',
       'prices: DeepSeek shows its cached input price, GLM-5.3 has none')
@@ -610,7 +611,7 @@ for i in range(12):
 span = ask.needs_summary(long_chat, gmodel)
 check(span == (2, 18), 'summary: a long chat folds messages 3-18 in and keeps the last three exchanges %s' % (span,))
 check(ask.needs_summary({'messages': long_chat['messages'][:8]}, gmodel) is None
-      and ask.needs_summary(long_chat, tindai.model_entry(tindai.provider('scaleway'), 'deepseek-v4.1-flash-1017')) is None,
+      and ask.needs_summary(long_chat, tindai.model_entry(tindai.provider('scaleway'), 'deepseek-v4.1-flash-1214')) is None,
       'summary: a short chat, or a model with a higher limit, gets none yet')
 long_chat['summary'] = {'text': 'S', 'covers': 18}
 check(ask.needs_summary(long_chat, gmodel) is None, 'summary: nothing new to fold in after a summary')
