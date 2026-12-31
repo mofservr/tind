@@ -6,14 +6,14 @@ BdsDxe: starting Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
 EFI stub: Loaded initrd from LINUX_EFI_INITRD_MEDIA_GUID device path
 EFI stub: UEFI Secure Boot is enabled.
 
-=====VM-STAGE 1 (6.12.122+deb13-amd64)
+=====VM-STAGE 1 (6.12.123+deb13-amd64)
 Reading package lists...
 Processing triggers for man-db (2.13.1-1) ...
 Processing triggers for dbus (1.16.6-0+deb13u1) ...
 Processing triggers for libc-bin (2.41-12+deb13u6) ...
 nmcli tool, version 1.52.1
-lrwxrwxrwx 1 root root 39 Dec 17 04:34 /etc/resolv.conf -> ../run/systemd/resolve/stub-resolv.conf
-Connection 'tind-servr' (b2558ddc-aeeb-4c1c-a6aa-731241458a07) successfully added.
+lrwxrwxrwx 1 root root 39 Dec 31 04:34 /etc/resolv.conf -> ../run/systemd/resolve/stub-resolv.conf
+Connection 'tind-servr' (c38fc1dc-c97c-4ac7-9ed1-cd9c702d5d98) successfully added.
 Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/4)
 
 Tunnel 'tind-servr' is installed and will start automatically.
@@ -22,7 +22,7 @@ The server answered: the tunnel works.
 The watchdog checks the tunnel every minute and follows you between networks.
 CHECK ok: a new tunnel has the DNS priority
 CHECK ok: tunnel alone: servr.no names go through it
-Connection 'proton0' (53688241-4fd3-4286-9339-c29e9335205e) successfully added.
+Connection 'proton0' (fda56a97-a961-4f38-9605-aced8aa1dea5) successfully added.
 Connection 'proton0' successfully deactivated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/5)
 -- a tunnel as tind-wireguard 0.3.4 made it
 Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/6)
@@ -33,8 +33,8 @@ Link 3 (v0):
 Link 4 (tind-servr):
 Link 6 (proton0): ~.
 0:	from all lookup local
-31660:	from all lookup main suppress_prefixlength 0
-31661:	not from all fwmark 0xea13b2c lookup 245447468
+31540:	from all lookup main suppress_prefixlength 0
+31541:	not from all fwmark 0xea13b2c lookup 245447468
 32766:	from all lookup main
 32767:	from all lookup default
 CHECK ok: before: the other VPN takes the servr.no names (the fault of 27 Dec)
