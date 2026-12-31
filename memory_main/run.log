@@ -1,0 +1,47 @@
+accel: -enable-kvm -cpu host
+== boot 1
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: failed to load Boot0001 "UEFI QEMU DVD-ROM QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0): Not Found
+BdsDxe: loading Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
+BdsDxe: starting Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
+EFI stub: Loaded initrd from LINUX_EFI_INITRD_MEDIA_GUID device path
+EFI stub: UEFI Secure Boot is enabled.
+
+=====VM-STAGE 1 (6.12.123+deb13-amd64)
+Failed to connect to user scope bus via local transport: No such file or directory
+               total        used        free      shared  buff/cache   available
+Mem:            5893         341        5611           0         123        5551
+Swap:              0           0           0
+Running as unit: core.service; invocation ID: 3f9a404d81734d9db92e6e6224adf8af
+Running as unit: shell.service; invocation ID: d836f97becf94538b071b77b78a3addf
+Out of memory: Killed process 968 (sleep) total-vm:3012kB, anon-rss:116kB, file-rss:8kB, shmem-rss:0kB, UID:1001 pgtables:44kB oom_score_adj:200
+Out of memory: Killed process 1004 (hog) total-vm:444232kB, anon-rss:432504kB, file-rss:8kB, shmem-rss:0kB, UID:1001 pgtables:904kB oom_score_adj:100
+scores: core 200, shell 100, app 100; closed first: sleep
+CHECK ok: GNOME Shell's stand-in and its apps have 100, the small service 200
+CHECK ok: without Tind's setting the small service goes first
+=====VM-REBOOT
+== boot 2
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: failed to load Boot0001 "UEFI QEMU DVD-ROM QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0): Not Found
+BdsDxe: loading Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
+BdsDxe: starting Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
+EFI stub: Loaded initrd from LINUX_EFI_INITRD_MEDIA_GUID device path
+EFI stub: UEFI Secure Boot is enabled.
+
+=====VM-STAGE 2 (6.12.123+deb13-amd64)
+               total        used        free      shared  buff/cache   available
+Mem:            5893         325        5638           0         102        5567
+Swap:              0           0           0
+Running as unit: core.service; invocation ID: a28d6b85b00542299886378e1de4d49c
+Running as unit: shell.service; invocation ID: 0f68e0e74e604b50b3180282876d3402
+Out of memory: Killed process 823 (hog) total-vm:444232kB, anon-rss:432500kB, file-rss:8kB, shmem-rss:0kB, UID:1001 pgtables:908kB oom_score_adj:100
+scores: core 100, shell 100, app 100; closed first: hog
+CHECK ok: with it, all have 100
+CHECK ok: the big program goes first
+CHECK ok: the small service and the shell still run
+=====VM-END
+== result
+CHECK ok: GNOME Shell's stand-in and its apps have 100, the small service 200
+CHECK ok: without Tind's setting the small service goes first
+CHECK ok: with it, all have 100
+CHECK ok: the big program goes first
+CHECK ok: the small service and the shell still run
+vm test: all 5 checks passed
