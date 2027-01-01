@@ -1,6 +1,8 @@
 DAILY failed-units ok
 DAILY silent-updates-configured ok
 DAILY silent-updates-all-apps ok
+DAILY memory-order ok
+DAILY office-fonts ok
 DAILY hotkeys-unique ok
 DAILY apt-update-quiet ok
 DAILY tind-report-clean ok
@@ -10,6 +12,6 @@ DAILY uplink-dns ok
 DAILY wired-profiles ok
 DAILY no-caffeine ok
 DAILY ublock-from-mozilla ok
-DAILY sleep-guard FAIL (global enabled, user active, tind-ice  Version: 10  State: INACTIVE, check: Sleep allowed by logind: challenge)
-DAILY gpu-driver FAIL left: linux-headers-6.12.122+deb13-amd64 linux-headers-6.12.122+deb13-common linux-headers-amd64 linux-kbuild-6.12.122+deb13 , boot: gpu-driver: NVIDIA's driver is not installed: nothing to do
+DAILY sleep-guard ok
+DAILY gpu-driver ok
 DAILY info autostart-update-entries: none
