@@ -9,10 +9,10 @@ EFI stub: UEFI Secure Boot is enabled.
 =====VM-STAGE 1 (6.12.123+deb13-amd64)
 SecureBoot enabled
 CHECK ok: Secure Boot is on
-Fetched 45.4 MB in 31s (1487 kB/s)
+Fetched 45.4 MB in 2s (19.2 MB/s)
 Reading package lists...
-linux-image-amd64 is already the newest version (6.12.123-1).
-0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+done
+Setting up linux-image-amd64 (6.12.124-1) ...
 =====VM-REBOOT
 == boot 2
 [2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: failed to load Boot0001 "UEFI QEMU DVD-ROM QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0): Not Found
@@ -21,14 +21,14 @@ BdsDxe: starting Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
 EFI stub: Loaded initrd from LINUX_EFI_INITRD_MEDIA_GUID device path
 EFI stub: UEFI Secure Boot is enabled.
 
-=====VM-STAGE 2 (6.12.123+deb13-amd64)
+=====VM-STAGE 2 (6.12.124+deb13-amd64)
 Processing triggers for man-db (2.13.1-1) ...
 Processing triggers for libc-bin (2.41-12+deb13u6) ...
 Processing triggers for glx-alternative-mesa (1.2.2) ...
 Processing triggers for libc-bin (2.41-12+deb13u6) ...
 Processing triggers for initramfs-tools (0.148.4) ...
-update-initramfs: Generating /boot/initrd.img-6.12.123+deb13-amd64
-nvidia-current/550.163.01, 6.12.123+deb13-amd64, x86_64: installed
+update-initramfs: Generating /boot/initrd.img-6.12.124+deb13-amd64
+nvidia-current/550.163.01, 6.12.124+deb13-amd64, x86_64: installed
 dkms-3.2.2
 -- Debian's update-secureboot-policy has no --new-key or --enroll-key (shim-signed-common 1.51~1+deb13u1+16.1-2~deb13u1): the options in it
 7:--check-supported
@@ -38,28 +38,28 @@ dkms-3.2.2
 74:--list-enrolled
 9:--no-await
 modprobe: ERROR: could not insert 'nvidia_current': Key was rejected by service
-  dmesg: [  211.340137] Loading of module with unavailable key is rejected
+  dmesg: [  150.321084] Loading of module with unavailable key is rejected
 CHECK ok: before: Secure Boot refuses the module
 spawn tind-gpu secureboot
 Making this computer's signing key
-Building the NVIDIA driver for kernel 6.12.123+deb13-amd64 with this computer's key. This takes a few minutes.
+Building the NVIDIA driver for kernel 6.12.124+deb13-amd64 with this computer's key. This takes a few minutes.
 Creating symlink /var/lib/dkms/nvidia-current/550.163.01/source -> /usr/src/nvidia-current-550.163.01
 
-Sign command: /lib/modules/6.12.123+deb13-amd64/build/scripts/sign-file
+Sign command: /lib/modules/6.12.124+deb13-amd64/build/scripts/sign-file
 Signing key: /var/lib/dkms/mok.key
 Public certificate (MOK): /var/lib/dkms/mok.pub
 
-Building module(s).................................. done.
+Building module(s)....................... done.
 Signing module /var/lib/dkms/nvidia-current/550.163.01/build/nvidia.ko
 Signing module /var/lib/dkms/nvidia-current/550.163.01/build/nvidia-modeset.ko
 Signing module /var/lib/dkms/nvidia-current/550.163.01/build/nvidia-drm.ko
 Signing module /var/lib/dkms/nvidia-current/550.163.01/build/nvidia-uvm.ko
 Signing module /var/lib/dkms/nvidia-current/550.163.01/build/nvidia-peermem.ko
-Installing /lib/modules/6.12.123+deb13-amd64/updates/dkms/nvidia-current.ko.xz
-Installing /lib/modules/6.12.123+deb13-amd64/updates/dkms/nvidia-current-modeset.ko.xz
-Installing /lib/modules/6.12.123+deb13-amd64/updates/dkms/nvidia-current-drm.ko.xz
-Installing /lib/modules/6.12.123+deb13-amd64/updates/dkms/nvidia-current-uvm.ko.xz
-Installing /lib/modules/6.12.123+deb13-amd64/updates/dkms/nvidia-current-peermem.ko.xz
+Installing /lib/modules/6.12.124+deb13-amd64/updates/dkms/nvidia-current.ko.xz
+Installing /lib/modules/6.12.124+deb13-amd64/updates/dkms/nvidia-current-modeset.ko.xz
+Installing /lib/modules/6.12.124+deb13-amd64/updates/dkms/nvidia-current-drm.ko.xz
+Installing /lib/modules/6.12.124+deb13-amd64/updates/dkms/nvidia-current-uvm.ko.xz
+Installing /lib/modules/6.12.124+deb13-amd64/updates/dkms/nvidia-current-peermem.ko.xz
 Running depmod.... done.
 
 Choose a one-time password and type it twice (nothing shows while you type). You need it once, after the restart.
@@ -73,10 +73,10 @@ Now restart. A blue screen waits 10 seconds for you:
   3. Type the password (nothing shows while you type) and press Enter, then choose Reboot
 If you miss it, run this again.
 CHECK ok: tind-gpu secureboot finishes without an error (exit 0)
-signing key before 6F:0C:03:11:5F:99:7C:07:0F:18:B8:08:A6:E8:BF:97:26:5A:DC:1F
-signing key after  3E:84:9F:61:62:29:AA:FC:12:3E:71:A3:07:76:B3:9E:73:EC:30:5D
+signing key before 67:5A:C4:FB:F4:6F:B9:76:1D:D3:6D:F0:51:D7:21:39:B4:64:44:46
+signing key after  50:12:E6:6B:00:B6:14:C1:32:43:AF:6F:60:7A:C7:36:74:6D:02:4C
 CHECK ok: the module is signed with this computer's own key
-SHA1 Fingerprint: 90:4e:1f:60:c8:a0:25:45:76:13:32:49:72:30:20:ce:24:18:d9:a4
+SHA1 Fingerprint: ad:b5:f4:b2:49:d8:a0:7e:59:10:64:46:bb:c2:4f:f5:bb:d3:35:73
         Subject: CN=DKMS module signing key
 CHECK ok: the key waits for the blue screen
 =====VM-ENROL
@@ -94,16 +94,16 @@ BdsDxe: starting Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
 EFI stub: Loaded initrd from LINUX_EFI_INITRD_MEDIA_GUID device path
 EFI stub: UEFI Secure Boot is enabled.
 
-=====VM-STAGE 3 (6.12.123+deb13-amd64)
+=====VM-STAGE 3 (6.12.124+deb13-amd64)
 SecureBoot enabled
 /var/lib/dkms/mok.pub is already enrolled
 CHECK ok: after: the key is enrolled
 modprobe: ERROR: could not insert 'nvidia_current': No such device
-  dmesg: [   10.360270] nvidia: module license 'NVIDIA' taints kernel.
-  dmesg: [   10.362525] nvidia: module license taints kernel.
-  dmesg: [   10.859252] nvidia-nvlink: Nvlink Core is being initialized, major device number 242
-  dmesg: [   10.862072] NVRM: No NVIDIA GPU found.
-  dmesg: [   10.866075] nvidia-nvlink: Unregistered Nvlink Core, major device number 242
+  dmesg: [    8.881070] nvidia: module license 'NVIDIA' taints kernel.
+  dmesg: [    8.883399] nvidia: module license taints kernel.
+  dmesg: [    9.602601] nvidia-nvlink: Nvlink Core is being initialized, major device number 240
+  dmesg: [    9.604337] NVRM: No NVIDIA GPU found.
+  dmesg: [    9.606833] nvidia-nvlink: Unregistered Nvlink Core, major device number 240
 CHECK ok: after: Secure Boot accepts the module
 CHECK ok: after: the module looks for a card and finds none
 The key is enrolled already. Restart if the driver is not in use yet.
