@@ -12,6 +12,6 @@ DAILY uplink-dns ok
 DAILY wired-profiles ok
 DAILY no-caffeine ok
 DAILY ublock-from-mozilla ok
-DAILY sleep-guard ok
+DAILY sleep-guard FAIL (global enabled, user active, tind-ice  Version: 10  State: INACTIVE, check: Sleep allowed by logind: challenge)
 DAILY gpu-driver ok
 DAILY info autostart-update-entries: none

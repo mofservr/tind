@@ -1,59 +1,44 @@
--- original:
-grep: /usr/share/applications/calamares-install-debian.desktop: No such file or directory
+  communication:signal         [installed]  Signal
 
-##### optins
-ai.optin	     developer.optin	  gaming.optin	      security.optin
-communication.optin  entertainment.optin  hardware.optin
-creative.optin	     feeds.optin	  productivity.optin
--rwxr-xr-x 1 root root 6193 Jan  1 00:05 /usr/bin/tind-optins
--rwxr-xr-x 1 root root 3381 Jan  1 00:05 /usr/lib/tind/optin-install
--- tind-optins --list (what Tind Apps shows as installed):
+creative         [installed] Creative (4/4 installed)
+  creative:gimp                [installed]  GIMP
+  creative:krita               [installed]  Krita
+  creative:audacity            [installed]  Audacity
+  creative:upscayl             [installed]  Upscayl
 
-ai               [missing]  AI assistant (0/1 installed)
-  ai:tind-ai                   [ ]          AI assistant
+developer        [installed] Developer tools (3/3 installed)
+  developer:basics             [installed]  Command-line basics
+  developer:vscode             [installed]  VS Code
+  developer:claude             [installed]  Claude Desktop
 
-communication    [missing]  Communication (0/1 installed)
-  communication:signal         [ ]          Signal
-
-creative         [missing]  Creative (0/4 installed)
-  creative:gimp                [ ]          GIMP
-  creative:krita               [ ]          Krita
-  creative:audacity            [ ]          Audacity
-  creative:upscayl             [ ]          Upscayl
-
-developer        [missing]  Developer tools (0/3 installed)
-  developer:basics             [ ]          Command-line basics
-  developer:vscode             [ ]          VS Code
-  developer:claude             [ ]          Claude Desktop
-
-entertainment    [missing]  Entertainment (0/3 installed)
-  entertainment:vlc            [ ]          VLC
-  entertainment:strawberry     [ ]          Strawberry
-  entertainment:spotify        [ ]          Spotify
+entertainment    [installed] Entertainment (3/3 installed)
+  entertainment:vlc            [installed]  VLC
+  entertainment:strawberry     [installed]  Strawberry
+  entertainment:spotify        [installed]  Spotify
 
 feeds            [missing]  News reader (0/1 installed)
   feeds:newsflash              [ ]          NewsFlash
 
-gaming           [missing]  Games (0/6 installed)
-  gaming:steam                 [ ]          Steam
-  gaming:lutris                [ ]          Lutris
-  gaming:wine                  [ ]          Wine
-  gaming:discord               [ ]          Discord
-  gaming:protonup              [ ]          ProtonUp-Qt
-  gaming:gamemode              [ ]          GameMode
+gaming           [installed] Games (6/6 installed)
+  gaming:steam                 [installed]  Steam
+  gaming:lutris                [installed]  Lutris
+  gaming:wine                  [installed]  Wine
+  gaming:discord               [installed]  Discord
+  gaming:protonup              [installed]  ProtonUp-Qt
+  gaming:gamemode              [installed]  GameMode
 
-hardware         [partial]  Printers and scanners (1/2 installed)
-  hardware:hp                  [ ]          HP printers
+hardware         [installed] Printers and scanners (2/2 installed)
+  hardware:hp                  [installed]  HP printers
   hardware:scanners            [installed]  Scanners
 
 productivity     [installed] Productivity and cloud (2/2 installed)
   productivity:libreoffice     [installed]  LibreOffice
   productivity:nextcloud       [installed]  Nextcloud
 
-security         [missing]  Security (0/3 installed)
-  security:bitwarden           [ ]          Bitwarden
-  security:protonvpn           [ ]          Proton VPN
-  security:torbrowser          [ ]          Tor Browser
+security         [installed] Security (3/3 installed)
+  security:bitwarden           [installed]  Bitwarden
+  security:protonvpn           [installed]  Proton VPN
+  security:torbrowser          [installed]  Tor Browser
 
 
 ##### nextcloud config
@@ -66,7 +51,7 @@ overrideServerUrl=https://lagrr.servr.no
 tind
 bgrt ceratopsian debian-theme details emerald fade-in futureprototype glow homeworld joy lines moonlight script softwaves solar spacefun spinfinity spinner text tind tribar 
 default.plymouth: /usr/share/plymouth/themes/default.plymouth
-cmdline: BOOT_IMAGE=/boot/vmlinuz-6.12.123+deb13-amd64 root=UUID=f8f4a185-6a64-47a7-9568-92056eded359 ro quiet splash resume=UUID=3a4fde2a-cecc-4434-afae-8ebd3c09fac5
+cmdline: BOOT_IMAGE=/boot/vmlinuz-6.12.123+deb13-amd64 root=UUID=f3bd07a5-2202-4df2-bc27-5602e08cc7db ro quiet splash resume=UUID=3f882dab-d545-4983-bc89-b0ef5309bda0
 
 ##### grub defaults
 90-tind.cfg
@@ -95,63 +80,65 @@ vda      50G
 ##### extras chosen in the installer
 cat: /var/lib/tind/pending-extras: No such file or directory
 done
-Preparing to unpack .../5-libreoffice-l10n-nb_4%3a26.8.3.1-0+deb13u1_all.deb ...
-Unpacking libreoffice-l10n-nb (4:26.8.3.1-0+deb13u1) ...
-Selecting previously unselected package libreoffice-l10n-nn.
-Preparing to unpack .../6-libreoffice-l10n-nn_4%3a26.8.3.1-0+deb13u1_all.deb ...
-Unpacking libreoffice-l10n-nn (4:26.8.3.1-0+deb13u1) ...
-Setting up libreoffice-l10n-nn (4:26.8.3.1-0+deb13u1) ...
-Setting up node-clipboard (2.0.11+ds+~cs9.6.11-1) ...
-Setting up libreoffice-l10n-nb (4:26.8.3.1-0+deb13u1) ...
-Setting up node-prismjs (1.29.0+dfsg+~1.26.0-1) ...
-Setting up node-normalize.css (8.0.1-5) ...
-Setting up libreoffice-help-common (4:26.8.3.1-0+deb13u1) ...
-Setting up libreoffice-help-en-us (4:26.8.3.1-0+deb13u1) ...
-Processing triggers for libreoffice-common (4:26.8.3.1-0+deb13u1) ...
-Reading package lists...
-Building dependency tree...
-Reading state information...
-The following packages were automatically installed and are no longer required:
-  libgles1 pahole
-Use 'apt autoremove' to remove them.
-Suggested packages:
-  hunspell
-The following packages will be REMOVED:
-  myspell-nb myspell-nn
-The following NEW packages will be installed:
-  hunspell-no
-0 upgraded, 1 newly installed, 2 to remove and 0 not upgraded.
-Need to get 3,812 kB of archives.
-After this operation, 6,112 kB of additional disk space will be used.
-Get:1 http://deb.debian.org/debian trixie/main amd64 hunspell-no all 1:25.2.3-1 [3,812 kB]
-Fetched 3,812 kB in 0s (12.7 MB/s)
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading
-Removing myspell-nb (2.2-4) ...
-Removing myspell-nn (2.2-4) ...
-Selecting previously unselected package hunspell-no.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading
-Preparing to unpack .../hunspell-no_1%3a25.2.3-1_all.deb ...
-Unpacking hunspell-no (1:25.2.3-1) ...
-Setting up hunspell-no (1:25.2.3-1) ...
-Processing triggers for dictionaries-common (1.30.10) ...
-== Tind: productivity setup done
-dpkg-query: no packages found matching steam-installer
-dpkg-query: no packages found matching lutris
-dpkg-query: no packages found matching wine
-dpkg-query: no packages found matching wine32:i386
-dpkg-query: no packages found matching winetricks
-dpkg-query: no packages found matching gamemode
-dpkg-query: no packages found matching code
-dpkg-query: no packages found matching gh
-dpkg-query: no packages found matching pipx
+Setting up openvpn (2.6.14-1+deb13u4) ...
+Created symlink '/etc/systemd/system/multi-user.target.wants/openvpn.service' → '/usr/lib/systemd/system/openvpn.service'.
+Setting up python3-babel (2.17.0-1) ...
+update-alternatives: using /usr/bin/pybabel-python3 to provide /usr/bin/pybabel (pybabel) in auto mode
+Setting up opensc (0.26.1-2) ...
+Setting up python3-aiohttp (3.11.16-1+deb13u1) ...
+Setting up python3-cryptography (43.0.0-3+deb13u1) ...
+Setting up libjs-sphinxdoc (8.1.3-5) ...
+Setting up python3-pycares (4.4.0-2+b3) ...
+Setting up libbpfcc:amd64 (0.31.0+ds-7) ...
+Setting up python3-bpfcc (0.31.0+ds-7) ...
+Setting up python3-nacl (1.5.0-7) ...
+Setting up network-manager-openvpn (1.12.3-1~deb13u1) ...
+Setting up python3-fido2 (1.2.0-2) ...
+Setting up python3-dbus-fast (2.44.1-1) ...
+Setting up python3-openssl (25.0.0-1+deb13u1) ...
+Setting up network-manager-openvpn-gnome (1.12.3-1~deb13u1) ...
+Setting up python3-proton-core (0.7.4) ...
+Setting up python3-proton-vpn-api-core (7.0.0) ...
+Setting up proton-vpn-daemon (0.14.4) ...
+Created symlink '/etc/systemd/system/multi-user.target.wants/me.proton.vpn.split_tunneling.service' → '/usr/lib/systemd/system/me.proton.vpn.split_tunneling.s
+Setting up python3-secretstorage (3.3.3-3) ...
+Setting up python3-aiodns (3.2.0-2) ...
+Setting up python3-keyring (25.6.0-2) ...
+Setting up proton-vpn-gtk-app (4.22.0) ...
+Setting up python3-proton-keyring-linux (0.2.3) ...
+Setting up proton-vpn-cli (1.2.0) ...
+Setting up proton-vpn-gnome-desktop (0.11.0) ...
+Processing triggers for mailcap (3.74) ...
+Processing triggers for desktop-file-utils (0.28-1) ...
+Processing triggers for hicolor-icon-theme (0.18-2) ...
+Processing triggers for gnome-menus (3.36.0-3) ...
+Processing triggers for libc-bin (2.41-12+deb13u6) ...
+Processing triggers for man-db (2.13.1-1) ...
+Processing triggers for dbus (1.16.6-0+deb13u1) ...
+Installing runtime/org.kde.KStyle.Adwaita/x86_64/6.11
+Installing runtime/org.kde.Platform.Locale/x86_64/6.11
+Installing runtime/org.kde.Platform/x86_64/6.11
+Installing app/org.torproject.torbrowser-launcher/x86_64/stable
+== Tind: security setup done
+i386
 build-essential 12.12 ii 
-git  un 
+code 1.151.1-1797643246 ii 
+gamemode 1.8.2-2 ii 
+gh 2.46.0-3 ii 
+git 1:2.47.3-0+deb13u1 ii 
+lutris 0.5.19-2 ii 
+pipx 1.7.1-1 ii 
+steam-installer 1:1.0.0.83~ds-3 ii 
+wine 10.0~repack-6 ii 
+wine32 10.0~repack-6 ii 
+winetricks 20250102-1 ii 
 /etc/apt/sources.list.d/:
-tind.sources
+claude-desktop.sources	  signal-desktop.sources  vscode.sources
+protonvpn-stable.sources  tind.sources
 
 /etc/sysctl.d/:
-README.sysctl
-vm.max_map_count = 1048576
+99-tind-gaming.conf  README.sysctl
+vm.max_map_count = 2147483642
 inactive
 
 ##### gaming and graphics
@@ -171,11 +158,14 @@ automatic: card none, driver not installed, last removed
 == Vulkan
 	deviceName         = llvmpipe (LLVM 19.1.7, 256 bits)
 	driverName         = llvmpipe
-vm.max_map_count=1048576 kernel.split_lock_mitigate=1
+vm.max_map_count=2147483642 kernel.split_lock_mitigate=0
 /usr/local/bin/tind-selftest: line 190: dkms: command not found
 modinfo: ERROR: Module nvidia-current not found.
 ls: cannot access '/lib/modules/*/updates/dkms': No such file or directory
 amd64-microcode-blacklist.conf intel-microcode-blacklist.conf 
+/lib/udev/rules.d/60-steam-input.rules
+/lib/udev/rules.d/60-steam-vr.rules
+/usr/lib/udev/rules.d/60-steam-input.rules
 enabled
 masked
 login logo: Tind logo-128.png logo-256.png logo-64.png logo.svg logo-text-128.png logo-text-256.png logo-text-64.png logo-text.svg logo-text-version-128.png logo-text-version-128.png.debian logo-text-version-256.png logo-text-version-64.png logo-text-version-64.png.debian logo-text-version.svg 
@@ -198,16 +188,16 @@ NTPSynchronized=yes
 enabled
 static
 inactive
--rw-r--r-- 1 root root 0 Jan  1 01:07 /var/lib/tind/apt-refreshed
-52
+-rw-r--r-- 1 root root 0 Jan  1 01:49 /var/lib/tind/apt-refreshed
+74
 APT::Periodic::Update-Package-Lists "1";
 APT::Periodic::Unattended-Upgrade "1";
 APT::Periodic::AutocleanInterval "7";
 enabled
 enabled
+Percentage:	100
 Status: 	Querying
 Status: 	Loading cache
-Percentage:	0
 Percentage:	10
 Percentage:	100
 Status: 	Finished
@@ -220,19 +210,19 @@ lsm: lockdown,capability,landlock,yama,apparmor,tomoyo,bpf,ipe,ima,evm
 Y
 ● apparmor.service - Load AppArmor profiles
      Loaded: loaded (/usr/lib/systemd/system/apparmor.service; enabled; preset: enabled)
-     Active: active (exited) since Fri 2027-01-01 01:17:50 CET; 2min 25s ago
- Invocation: 7dab1a6f03a242a8a1c8ff75df5430a1
+     Active: active (exited) since Fri 2027-01-01 02:19:35 CET; 2min 25s ago
+ Invocation: b2121fb715a94b079c1ba4e528b460fc
        Docs: man:apparmor(7)
              https://gitlab.com/apparmor/apparmor/wikis/home/
-    Process: 558 ExecStart=/lib/apparmor/apparmor.systemd reload (code=exited, status=0/SUCCESS)
-   Main PID: 558 (code=exited, status=0/SUCCESS)
+    Process: 593 ExecStart=/lib/apparmor/apparmor.systemd reload (code=exited, status=0/SUCCESS)
+   Main PID: 593 (code=exited, status=0/SUCCESS)
 apparmor module is loaded.
-142 profiles are loaded.
+143 profiles are loaded.
 20 profiles are in enforce mode.
    /usr/bin/man
 Global: no
 Link 2 (enp2s0): no
-apparmor: active ; profiles loaded: 142 profiles are loaded.
+apparmor: active ; profiles loaded: 143 profiles are loaded.
 Status: active
 Logging: on (low)
 Default: deny (incoming), allow (outgoing), disabled (routed)
@@ -242,12 +232,12 @@ tcp 127.0.0.1:631
 tcp 127.0.0.53%lo:53
 tcp 127.0.0.54:53
 tcp [::1]:631
+udp 0.0.0.0:40272
 udp 0.0.0.0:5353
-udp 0.0.0.0:57510
 udp 127.0.0.53%lo:53
 udp 127.0.0.54:53
+udp [::]:36369
 udp [::]:5353
-udp [::]:54369
 
 ##### hardware basics
 active
@@ -264,40 +254,58 @@ intel-microcode 3.20260925.1~deb13u1 ii
 microcode	: 0xffffffff
 Report written to: /tmp/tind-report-test.txt
 Attach that file when you ask for help.
-712 /tmp/tind-report-test.txt
+725 /tmp/tind-report-test.txt
 18
-tind.sources
-proton in the base image (expected: none, it is the Security box): 
+claude-desktop.sources	  signal-desktop.sources  vscode.sources
+protonvpn-stable.sources  tind.sources
+proton in the base image (expected: none, it is the Security box): proton-vpn-gnome-desktop protonvpn-stable-release 
 
 ##### desktop entries shown in the app grid (name, package)
+Name=Audacity | audacity | audacity.desktop
 Name=Calculator | gnome-calculator | org.gnome.Calculator.desktop
 Name=Camera | gnome-snapshot | org.gnome.Snapshot.desktop
+Name=Claude | claude-desktop | com.anthropic.Claude.desktop
 Name=Disks | gnome-disk-utility | org.gnome.DiskUtility.desktop
 Name=Extensions | gnome-shell-extension-prefs | org.gnome.Extensions.desktop
 Name=File Roller | file-roller | org.gnome.FileRoller.desktop
 Name=Files | nautilus | org.gnome.Nautilus.desktop
 Name=Firefox ESR | firefox-esr | firefox-esr.desktop
+Name=GNU Image Manipulation Program | gimp | gimp.desktop
 Name=Image Viewer | loupe | org.gnome.Loupe.desktop
+Name=Install Steam | steam-installer | steam.desktop
+Name=Krita | krita | org.kde.krita.desktop
 Name=LibreOffice Calc | libreoffice-calc | libreoffice-calc.desktop
 Name=LibreOffice Impress | libreoffice-impress | libreoffice-impress.desktop
 Name=LibreOffice | libreoffice-common | libreoffice-startcenter.desktop
 Name=LibreOffice Writer | libreoffice-writer | libreoffice-writer.desktop
+Name=Lutris | lutris | net.lutris.Lutris.desktop
 Name=Nextcloud Desktop | nextcloud-desktop | com.nextcloud.desktopclient.nextcloud.desktop
 Name=Papers | papers | org.gnome.Papers.desktop
+Name=Proton VPN | proton-vpn-gtk-app | proton.vpn.app.gtk.desktop
 Name=Settings | gnome-control-center | org.gnome.Settings.desktop
+Name=Signal | signal-desktop | signal-desktop.desktop
 Name=Software | gnome-software | org.gnome.Software.desktop
+Name=Strawberry | strawberry | org.strawberrymusicplayer.strawberry.desktop
 Name=System Monitor | gnome-system-monitor | org.gnome.SystemMonitor.desktop
 Name=Terminal | gnome-terminal | org.gnome.Terminal.desktop
 Name=Text Editor | gnome-text-editor | org.gnome.TextEditor.desktop
 Name=Thunderbird | thunderbird | thunderbird.desktop
 Name=Tind Apps | tind-optins | tind-optins.desktop
+Name=Visual Studio Code | code | com.microsoft.VSCode.desktop
+Name=VLC media player | vlc | vlc.desktop
+Name=Winetricks | winetricks | winetricks.desktop
 
 ##### largest installed packages
+978908	code
+690277	claude-desktop
+623166	libwine
+361791	signal-desktop
 309662	thunderbird
 300995	firefox-esr
 187357	papirus-icon-theme
 186162	libqt6webenginecore6
 143940	firmware-netronome
+142823	libllvm19
 134337	ibus-data
 129266	libreoffice-core
 126696	libllvm19
@@ -307,52 +315,44 @@ Name=Tind Apps | tind-optins | tind-optins.desktop
 97239	firmware-atheros
 91908	firmware-amd-graphics
 91217	fonts-noto-cjk
+90341	krita
+83037	mesa-vulkan-drivers
 81104	mesa-vulkan-drivers
-68460	gcc-14-x86-64-linux-gnu
-64591	firmware-nvidia-graphics
-60869	firmware-nvidia-tesla-535-gsp
-60463	firmware-marvell-prestera
-57308	libqt6webengine6-data
-47368	libreoffice-common
-46319	firmware-mediatek
-43166	libdnnl3.6
-42551	fonts-noto-core
-41615	mesa-libgallium
-installed packages: 1569
+74555	gimp-data
+69440	libclang-cpp19
+68497	krita-data
+installed packages: 2103
 
 ##### journal errors (this boot)
-Jan 01 01:17:51 tindtest gdm-autologin][911]: gkr-pam: couldn't unlock the login keyring.
-Jan 01 01:17:52 tindtest systemd[920]: Failed to start app-gnome-gnome\x2dkeyring\x2dsecrets-1190.scope - Application launched by gnome-session-binary.
-Jan 01 01:17:52 tindtest systemd[920]: Failed to start app-gnome-xdg\x2duser\x2ddirs-1209.scope - Application launched by gnome-session-binary.
-Jan 01 01:17:53 tindtest systemd[920]: Failed to start app-gnome-tind\x2dgpu\x2dnotify-1344.scope - Application launched by gnome-session-binary.
-Jan 01 01:17:53 tindtest systemd[920]: Failed to start app-gnome-user\x2ddirs\x2dupdate\x2dgtk-1367.scope - Application launched by gnome-session-binary.
+Jan 01 02:19:33 tindtest kernel: RETBleed: WARNING: Spectre v2 mitigation leaves CPU vulnerable to RETBleed attacks, data leaks possible!
+Jan 01 02:19:36 tindtest gdm-autologin][958]: gkr-pam: couldn't unlock the login keyring.
 
 ##### gnome-shell journal
-Jan 01 01:17:52 tindtest gnome-shell[1210]: Running GNOME Shell (using mutter 48.7) as a Wayland display server
-Jan 01 01:17:52 tindtest gnome-shell[1210]: Enabling experimental feature 'scale-monitor-framebuffer'
-Jan 01 01:17:52 tindtest gnome-shell[1210]: Enabling experimental feature 'xwayland-native-scaling'
-Jan 01 01:17:52 tindtest gnome-shell[1210]: pci id for fd 13: 1234:1111, driver (null)
-Jan 01 01:17:52 tindtest gnome-shell[1210]: Thread 'KMS thread' will be using high priority scheduling
-Jan 01 01:17:52 tindtest gnome-shell[1210]: pci id for fd 14: 1234:1111, driver (null)
-Jan 01 01:17:52 tindtest gnome-shell[1210]: kmsro: driver missing
-Jan 01 01:17:52 tindtest gnome-shell[1210]: Added device '/dev/dri/card0' (bochs-drm) using atomic mode setting.
-Jan 01 01:17:52 tindtest gnome-shell[1210]: Failed to initialize accelerated iGPU/dGPU framebuffer sharing: Not hardware accelerated
-Jan 01 01:17:52 tindtest gnome-shell[1210]: Created gbm renderer for '/dev/dri/card0'
-Jan 01 01:17:52 tindtest gnome-shell[1210]: Boot VGA GPU /dev/dri/card0 selected as primary
-Jan 01 01:17:52 tindtest gnome-shell[1210]: Using public X11 display :0, (using :1 for managed services)
-Jan 01 01:17:52 tindtest gnome-shell[1210]: Using Wayland display name 'wayland-0'
-Jan 01 01:17:52 tindtest gnome-shell[1210]: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW cursor
-Jan 01 01:17:53 tindtest gnome-shell[1210]: Unset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.
-Jan 01 01:17:53 tindtest gnome-shell[1210]: Will monitor session 1
-Jan 01 01:17:54 tindtest gnome-shell[1210]: Error looking up permission: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for geolocation
-Jan 01 01:17:55 tindtest gnome-shell[1210]: GNOME Shell started at Fri Jan 01 2027 01:17:53 GMT+0100 (Central European Standard Time)
-Jan 01 01:17:55 tindtest gnome-shell[1210]: Registering session with GDM
+Jan 01 02:19:36 tindtest gnome-shell[1273]: Running GNOME Shell (using mutter 48.7) as a Wayland display server
+Jan 01 02:19:36 tindtest gnome-shell[1273]: Enabling experimental feature 'scale-monitor-framebuffer'
+Jan 01 02:19:36 tindtest gnome-shell[1273]: Enabling experimental feature 'xwayland-native-scaling'
+Jan 01 02:19:36 tindtest gnome-shell[1273]: pci id for fd 12: 1234:1111, driver (null)
+Jan 01 02:19:36 tindtest gnome-shell[1273]: pci id for fd 13: 1234:1111, driver (null)
+Jan 01 02:19:36 tindtest gnome-shell[1273]: kmsro: driver missing
+Jan 01 02:19:36 tindtest gnome-shell[1273]: Thread 'KMS thread' will be using high priority scheduling
+Jan 01 02:19:36 tindtest gnome-shell[1273]: Added device '/dev/dri/card0' (bochs-drm) using atomic mode setting.
+Jan 01 02:19:36 tindtest gnome-shell[1273]: Failed to initialize accelerated iGPU/dGPU framebuffer sharing: Not hardware accelerated
+Jan 01 02:19:36 tindtest gnome-shell[1273]: Created gbm renderer for '/dev/dri/card0'
+Jan 01 02:19:36 tindtest gnome-shell[1273]: Boot VGA GPU /dev/dri/card0 selected as primary
+Jan 01 02:19:37 tindtest gnome-shell[1273]: Using public X11 display :0, (using :1 for managed services)
+Jan 01 02:19:37 tindtest gnome-shell[1273]: Using Wayland display name 'wayland-0'
+Jan 01 02:19:37 tindtest gnome-shell[1273]: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW cursor
+Jan 01 02:19:37 tindtest gnome-shell[1273]: Unset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.
+Jan 01 02:19:37 tindtest gnome-shell[1273]: Will monitor session 1
+Jan 01 02:19:38 tindtest gnome-shell[1273]: Error looking up permission: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for geolocation
+Jan 01 02:19:39 tindtest gnome-shell[1273]: GNOME Shell started at Fri Jan 01 2027 02:19:37 GMT+0100 (Central European Standard Time)
+Jan 01 02:19:39 tindtest gnome-shell[1273]: Registering session with GDM
 
 ##### daily machine checks
 DAILY failed-units ok
 DAILY silent-updates-configured ok
 DAILY silent-updates-all-apps ok
-flatpak update job: no update now: no Flatpak apps here
+flatpak update job: no update now: the last one is less than 20 hours old
 Software: format ['deb', 'flatpak'], notify false
 DAILY memory-order ok
 memory scores: gnome-shell=100 dbus-daemon=100 gnome-session-b=0 pipewire=100 gsd-media-keys=100
@@ -370,7 +370,7 @@ DAILY debian-non-free ok
 uplink-dns: enp2s0: 10.0.2.3
 DAILY uplink-dns ok
 wired-profiles: ok: every saved wired profile matches a card here (wired cards: enp2s0)
-wired-profiles: moved earlier: 2027-01-01 01:17 'Wired connection 1' moved from enp1s0 to enp2s0 (now tied to the card's MAC address)
+wired-profiles: moved earlier: 2027-01-01 02:19 'Wired connection 1' moved from enp1s0 to enp2s0 (now tied to the card's MAC address)
 DAILY wired-profiles ok
 caffeine: package not known, unit enabled, stamp yes
 DAILY no-caffeine ok
@@ -383,18 +383,18 @@ sleep-guard check: No app holds a lock.
 sleep-guard check: Automatic suspend: after 15 min
 sleep-guard menu: tind-ice  Version: 10  State: ACTIVE, warnings: none
 DAILY sleep-guard ok
-gpu-driver: card none, driver not installed, last removed; boot: gpu-driver: NVIDIA's driver is not installed: nothing to do; left: nothing; root uses  6.5G
-gpu-driver: unused now, left for apt autoremove: libgles1 pahole 
+gpu-driver: card none, driver not installed, last removed; boot: gpu-driver: NVIDIA's driver is not installed: nothing to do; left: nothing; root uses   19G
+gpu-driver: unused now, left for apt autoremove: libgles1 
 DAILY gpu-driver ok
 DAILY info autostart-update-entries: none
 INFO vulkan-nvidia-icd: tind diversions=0 nvidia icd files= vulkaninfo loader errors=0
 
 ##### wired profile rename test
-[32mWired connection 1[0m:[32m5a88e836-586a-3917-a8fa-a744a24a0528[0m:[32m802-3-ethernet[0m:[32menp2s0[0m:[32m/etc/NetworkManager/system-connections/Wired connection 1.nmconnection[0m
-[32;2mlo[0m:[32;2m43acc66f-94e9-48c0-834b-739ea07c9c26[0m:[32;2mloopback[0m:[32;2mlo[0m:[32;2m/run/NetworkManager/system-connections/lo.nmconnection[0m
-Wired connection 2:cc4fd937-d3a4-3fe3-8117-aa024374efc3:802-3-ethernet::/run/NetworkManager/system-connections/Wired connection 2.nmconnection
-saved profile 5a88e836-586a-3917-a8fa-a744a24a0528 was on enp1s0, active now on: enp2s0
-Jan 01 01:17:52 tindtest tind-wired-profiles[1174]: moved 'Wired connection 1' from enp1s0 to enp2s0: the card got a new name; the settings are now tied to its MAC address
-2027-01-01 01:17 'Wired connection 1' moved from enp1s0 to enp2s0 (now tied to the card's MAC address)
+[32mWired connection 1[0m:[32ma80682f8-bded-3ef8-9616-24fbade062db[0m:[32m802-3-ethernet[0m:[32menp2s0[0m:[32m/etc/NetworkManager/system-connections/Wired connection 1.nmconnection[0m
+[32;2mlo[0m:[32;2m8ea794c2-193c-45af-a7ee-7d87b3da85c2[0m:[32;2mloopback[0m:[32;2mlo[0m:[32;2m/run/NetworkManager/system-connections/lo.nmconnection[0m
+Wired connection 2:ef99862d-a63d-386f-903b-e423796cd980:802-3-ethernet::/run/NetworkManager/system-connections/Wired connection 2.nmconnection
+saved profile a80682f8-bded-3ef8-9616-24fbade062db was on enp1s0, active now on: enp2s0
+Jan 01 02:19:36 tindtest tind-wired-profiles[1253]: moved 'Wired connection 1' from enp1s0 to enp2s0: the card got a new name; the settings are now tied to its MAC address
+2027-01-01 02:19 'Wired connection 1' moved from enp1s0 to enp2s0 (now tied to the card's MAC address)
 RENAME-TEST ok enp1s0 -> enp2s0, saved settings moved and active
 =====TIND-SELFTEST-END=====
