@@ -9,10 +9,10 @@ EFI stub: UEFI Secure Boot is enabled.
 =====VM-STAGE 1 (6.12.123+deb13-amd64)
 SecureBoot enabled
 CHECK ok: Secure Boot is on
-Fetched 28.8 MB in 30s (950 kB/s)
+Fetched 28.8 MB in 2s (16.5 MB/s)
 Reading package lists...
-systemd-resolved is already the newest version (257.13-1~deb13u1).
-0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+done
+Setting up linux-image-amd64 (6.12.124-1) ...
 =====VM-REBOOT
 == boot 2
 [2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: failed to load Boot0001 "UEFI QEMU DVD-ROM QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0): Not Found
@@ -21,39 +21,39 @@ BdsDxe: starting Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
 EFI stub: Loaded initrd from LINUX_EFI_INITRD_MEDIA_GUID device path
 EFI stub: UEFI Secure Boot is enabled.
 
-=====VM-STAGE 2 (6.12.123+deb13-amd64)
+=====VM-STAGE 2 (6.12.124+deb13-amd64)
 Processing triggers for libc-bin (2.41-12+deb13u6) ...
 CHECK ok: no headers before
-993460
-  linux-headers-6.12.123+deb13-amd64 linux-headers-6.12.123+deb13-common
-  linux-headers-6.12.123+deb13-amd64 linux-headers-6.12.123+deb13-common
-  linux-headers-amd64 linux-kbuild-6.12.123+deb13 pahole
+1261796
+  linux-headers-6.12.124+deb13-amd64 linux-headers-6.12.124+deb13-common
+  linux-headers-6.12.124+deb13-amd64 linux-headers-6.12.124+deb13-common
+  linux-headers-amd64 linux-kbuild-6.12.124+deb13 pahole
 0 upgraded, 32 newly installed, 0 to remove and 0 not upgraded.
 Need to get 69.4 MB of archives.
 After this operation, 272 MB of additional disk space will be used.
-Get:31 https://deb.debian.org/debian-security trixie-security/main amd64 linux-headers-6.12.123+deb13-common all 6.12.123-1 [11.5 MB]
-Get:33 https://deb.debian.org/debian-security trixie-security/main amd64 linux-headers-6.12.123+deb13-amd64 amd64 6.12.123-1 [3409 kB]
-Get:34 https://deb.debian.org/debian-security trixie-security/main amd64 linux-headers-amd64 amd64 6.12.123-1 [1416 B]
-Selecting previously unselected package linux-headers-6.12.123+deb13-common.
-Preparing to unpack .../27-linux-headers-6.12.123+deb13-common_6.12.123-1_all.deb ...
-Unpacking linux-headers-6.12.123+deb13-common (6.12.123-1) ...
-Selecting previously unselected package linux-headers-6.12.123+deb13-amd64.
-Preparing to unpack .../30-linux-headers-6.12.123+deb13-amd64_6.12.123-1_amd64.deb ...
-Unpacking linux-headers-6.12.123+deb13-amd64 (6.12.123-1) ...
+Get:31 https://deb.debian.org/debian-security trixie-security/main amd64 linux-headers-6.12.124+deb13-common all 6.12.124-1 [11.5 MB]
+Get:33 https://deb.debian.org/debian-security trixie-security/main amd64 linux-headers-6.12.124+deb13-amd64 amd64 6.12.124-1 [3412 kB]
+Get:34 https://deb.debian.org/debian-security trixie-security/main amd64 linux-headers-amd64 amd64 6.12.124-1 [1412 B]
+Selecting previously unselected package linux-headers-6.12.124+deb13-common.
+Preparing to unpack .../27-linux-headers-6.12.124+deb13-common_6.12.124-1_all.deb ...
+Unpacking linux-headers-6.12.124+deb13-common (6.12.124-1) ...
+Selecting previously unselected package linux-headers-6.12.124+deb13-amd64.
+Preparing to unpack .../30-linux-headers-6.12.124+deb13-amd64_6.12.124-1_amd64.deb ...
+Unpacking linux-headers-6.12.124+deb13-amd64 (6.12.124-1) ...
 Selecting previously unselected package linux-headers-amd64.
-Preparing to unpack .../31-linux-headers-amd64_6.12.123-1_amd64.deb ...
-Unpacking linux-headers-amd64 (6.12.123-1) ...
-Setting up linux-headers-6.12.123+deb13-common (6.12.123-1) ...
-Setting up linux-headers-6.12.123+deb13-amd64 (6.12.123-1) ...
+Preparing to unpack .../31-linux-headers-amd64_6.12.124-1_amd64.deb ...
+Unpacking linux-headers-amd64 (6.12.124-1) ...
+Setting up linux-headers-6.12.124+deb13-common (6.12.124-1) ...
+Setting up linux-headers-6.12.124+deb13-amd64 (6.12.124-1) ...
 CHECK ok: Tind Apps' script ends without an error (exit 0)
-ii  linux-headers-6.12.123+deb13-amd64 6.12.123-1 10508 KB
-ii  linux-headers-6.12.123+deb13-common 6.12.123-1 61787 KB
-ii  linux-headers-amd64 6.12.123-1 13 KB
-ii  linux-kbuild-6.12.123+deb13 6.12.123-1 3377 KB
+ii  linux-headers-6.12.124+deb13-amd64 6.12.124-1 10509 KB
+ii  linux-headers-6.12.124+deb13-common 6.12.124-1 61787 KB
+ii  linux-headers-amd64 6.12.124-1 13 KB
+ii  linux-kbuild-6.12.124+deb13 6.12.124-1 3377 KB
 CHECK ok: headers for the running kernel are there
 Result=success NRestarts=0 ActiveState=active SubState=running 
   service: Starting me.proton.vpn.split_tunneling.service - Proton VPN Daemon...
-  service: 2026-12-31T18:58:26.053336+00:00 | __main__:41 | INFO | Starting Proton VPN daemon v0.14.4
+  service: 2027-01-01T16:09:19.003798+00:00 | __main__:41 | INFO | Starting Proton VPN daemon v0.14.4
   service: Started me.proton.vpn.split_tunneling.service - Proton VPN Daemon.
 proton-vpn-cli	1.2.0
 proton-vpn-daemon	0.14.4
@@ -76,12 +76,12 @@ python3-proton-vpn-logger
 python3-proton-vpn-network-manager	
 python3-proton-vpn-session	
 CHECK ok: the service runs
-2026-12-31T18:59:07.690870+00:00 | stprocmon:291 | INFO | Process match: Process(uid=0, pid=5515, ppid=758, exe='/usr/bin/sleep 5', matched_config_paths={'/usr/bin/sleep'}, running=False)
-2026-12-31T18:59:07.691835+00:00 | stprocmon:291 | INFO | Process match: Process(uid=0, pid=5516, ppid=758, exe='/usr/bin/sleep 0.2', matched_config_paths={'/usr/bin/sleep'}, running=True)
-2026-12-31T18:59:07.892884+00:00 | stprocmon:291 | INFO | Process match: Process(uid=0, pid=5516, ppid=758, exe='/usr/bin/sleep 0.2', matched_config_paths={'/usr/bin/sleep'}, running=False)
-2026-12-31T18:59:07.893441+00:00 | stprocmon:291 | INFO | Process match: Process(uid=0, pid=5517, ppid=758, exe='/usr/bin/sleep 5', matched_config_paths={'/usr/bin/sleep'}, running=True)
-2026-12-31T18:59:12.894480+00:00 | stprocmon:291 | INFO | Process match: Process(uid=0, pid=5517, ppid=758, exe='/usr/bin/sleep 5', matched_config_paths={'/usr/bin/sleep'}, running=False)
-2026-12-31T18:59:12.894962+00:00 | stprocmon:291 | INFO | Process match: Process(uid=0, pid=5518, ppid=758, exe='/usr/bin/sleep 0.2', matched_config_paths={'/usr/bin/sleep'}, running=True)
+2027-01-01T16:10:00.656161+00:00 | stprocmon:291 | INFO | Process match: Process(uid=0, pid=5517, ppid=758, exe='/usr/bin/sleep 5', matched_config_paths={'/usr/bin/sleep'}, running=False)
+2027-01-01T16:10:00.657051+00:00 | stprocmon:291 | INFO | Process match: Process(uid=0, pid=5518, ppid=758, exe='/usr/bin/sleep 0.2', matched_config_paths={'/usr/bin/sleep'}, running=True)
+2027-01-01T16:10:00.858321+00:00 | stprocmon:291 | INFO | Process match: Process(uid=0, pid=5519, ppid=758, exe='/usr/bin/sleep 5', matched_config_paths={'/usr/bin/sleep'}, running=True)
+2027-01-01T16:10:05.859237+00:00 | stprocmon:291 | INFO | Process match: Process(uid=0, pid=5519, ppid=758, exe='/usr/bin/sleep 5', matched_config_paths={'/usr/bin/sleep'}, running=False)
+2027-01-01T16:10:05.860137+00:00 | stprocmon:291 | INFO | Process match: Process(uid=0, pid=5520, ppid=758, exe='/usr/bin/sleep 0.2', matched_config_paths={'/usr/bin/sleep'}, running=True)
+2027-01-01T16:10:06.061165+00:00 | stprocmon:291 | INFO | Process match: Process(uid=0, pid=5520, ppid=758, exe='/usr/bin/sleep 0.2', matched_config_paths={'/usr/bin/sleep'}, running=False)
 CHECK ok: with Secure Boot on it notices an app that starts
 =====VM-REBOOT
 == boot 3
@@ -91,14 +91,14 @@ BdsDxe: starting Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
 EFI stub: Loaded initrd from LINUX_EFI_INITRD_MEDIA_GUID device path
 EFI stub: UEFI Secure Boot is enabled.
 
-=====VM-STAGE 3 (6.12.123+deb13-amd64)
+=====VM-STAGE 3 (6.12.124+deb13-amd64)
 Result=success NRestarts=0 ActiveState=active SubState=running 
   service: Starting me.proton.vpn.split_tunneling.service - Proton VPN Daemon...
-  service: 2026-12-31T18:59:36.173163+00:00 | __main__:41 | INFO | Starting Proton VPN daemon v0.14.4
+  service: 2027-01-01T16:10:28.658915+00:00 | __main__:41 | INFO | Starting Proton VPN daemon v0.14.4
   service: Started me.proton.vpn.split_tunneling.service - Proton VPN Daemon.
 CHECK ok: the service runs after a restart
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 35261 files and directories currently installed.)
-Purging configuration files for linux-headers-amd64 (6.12.123-1) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 40464 files and directories currently installed.)
+Purging configuration files for linux-headers-amd64 (6.12.124-1) ...
 Result=start-limit-hit NRestarts=5 ActiveState=failed SubState=failed 
   service:                            ~~~~~~~~~~~~~^^
   service:   File "/usr/lib/python3/dist-packages/proton/vpn/daemon/split_tunneling/apps/socket_monitor.py", line 56, in __init__
@@ -124,7 +124,7 @@ Result=success NRestarts=0 ActiveState=active SubState=running
   service: me.proton.vpn.split_tunneling.service: Failed with result 'start-limit-hit'.
   service: Failed to start me.proton.vpn.split_tunneling.service - Proton VPN Daemon.
   service: Starting me.proton.vpn.split_tunneling.service - Proton VPN Daemon...
-  service: 2026-12-31T19:00:13.200438+00:00 | __main__:41 | INFO | Starting Proton VPN daemon v0.14.4
+  service: 2027-01-01T16:11:04.826904+00:00 | __main__:41 | INFO | Starting Proton VPN daemon v0.14.4
   service: Started me.proton.vpn.split_tunneling.service - Proton VPN Daemon.
 CHECK ok: running Tind Apps' script again repairs it, without a restart (exit 0)
 total 8
