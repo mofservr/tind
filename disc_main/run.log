@@ -1,0 +1,45 @@
+accel: -enable-kvm -cpu host
+== boot 1
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: failed to load Boot0001 "UEFI QEMU DVD-ROM QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0): Not Found
+BdsDxe: loading Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
+BdsDxe: starting Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
+EFI stub: Loaded initrd from LINUX_EFI_INITRD_MEDIA_GUID device path
+EFI stub: UEFI Secure Boot is enabled.
+
+=====VM-STAGE 1 (6.12.123+deb13-amd64)
+gnome-disk-utility	46.1-2+b1
+gvfs:amd64	1.57.2-2+deb13u1
+udev	257.13-1~deb13u1
+udisks2	2.10.1-12.1+deb13u2
+util-linux	2.41.5-0+deb13u1
+ready GUnionVolumeMonitor
+without the rule: both [Desktop DB Desktop DF MacFile data.bin ] plain [data.bin setup.exe ] boot [data.bin setup.exe ] mac only [Desktop DB Desktop DF MacFile data.bin ]
+CHECK ok: without the rule the Mac half opens
+
+1 udev rules files have been checked.
+  Success: 1
+  Fail:    0
+with the rule: Windows half 40 of 40, last other answer []; the Mac half showed up 0 times
+volumes seen:
+      1 mounted BOOTDISC
+      2 mounted MACHALF
+     41 mounted WINHALF
+      1 ready GUnionVolumeMonitor
+      1 volume BOOTDISC /dev/loop0p1 True
+      2 volume MACHALF /dev/loop0p2 True
+     41 volume WINHALF /dev/loop0 True
+CHECK ok: with the rule the Windows half opens, 40 times of 40
+CHECK ok: the Mac half never shows up, not even for a moment
+with the rule: plain [data.bin setup.exe ] boot [data.bin setup.exe ] mac only [Desktop DB Desktop DF MacFile data.bin ]
+CHECK ok: a plain disc image opens as before
+CHECK ok: a bootable disc image with partitions opens as before
+CHECK ok: a Mac-only disc image still opens
+=====VM-END
+== result
+CHECK ok: without the rule the Mac half opens
+CHECK ok: with the rule the Windows half opens, 40 times of 40
+CHECK ok: the Mac half never shows up, not even for a moment
+CHECK ok: a plain disc image opens as before
+CHECK ok: a bootable disc image with partitions opens as before
+CHECK ok: a Mac-only disc image still opens
+vm test: all 6 checks passed
