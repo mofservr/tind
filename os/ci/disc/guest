@@ -1,0 +1,106 @@
+#!/bin/bash
+# Which half of an old Mac and Windows disc image opens when it is double-clicked, without and with Tind's
+# 81-tind-disc-images.rules. Files hands an .iso to gnome-disk-image-mounter, which only attaches it; GNOME Shell then
+# mounts every new volume that asks for it. The real mounter and the real volume service (gvfs) run here, and a few lines
+# stand for the shell. The discs are made on the spot. Runs in a Debian 13 virtual machine (os/ci/vm/run).
+exec >/dev/ttyS1 2>&1 </dev/null
+export LC_ALL=C HOME=/root DEBIAN_FRONTEND=noninteractive PATH=/usr/sbin:/usr/bin:/sbin:/bin
+cd / || exit 1
+echo; echo "=====VM-STAGE 1 ($(uname -r))"
+check() { if [ "$2" = yes ]; then echo "CHECK ok: $1"; else echo "CHECK FAILED: $1"; fi; }
+finish() { echo "=====VM-END"; sync; sleep 1; systemctl poweroff; exit 0; }
+
+for _ in 1 2 3; do
+    apt-get update -qq && apt-get install -y -qq --no-install-recommends udisks2 gnome-disk-utility gvfs dbus-daemon python3-gi genisoimage xorriso dosfstools >/dev/null && break
+    sleep 10
+done
+dpkg-query -W udisks2 gnome-disk-utility gvfs util-linux udev
+systemctl start udisks2
+
+w=/root/discs; mkdir -p $w/win $w/mac; cd $w || exit 1
+echo windows > win/setup.exe; head -c 2000000 /dev/urandom > win/data.bin
+echo mac > mac/MacFile; head -c 2000000 /dev/urandom > mac/data.bin
+genisoimage -quiet -V WINHALF -J -r -o plain.iso win
+genisoimage -quiet -hfs -hfs-volid MACHALF -V X -o machalf.img mac
+truncate -s 2M efi.img; mkfs.vfat -n EFIPART efi.img >/dev/null
+xorriso -as mkisofs -quiet -V BOOTDISC -J -r -append_partition 2 0xef efi.img -o boot.iso win 2>/dev/null
+python3 - <<'X'
+import struct
+def disc(name, iso, mac):
+    b = bytearray(iso); start = (len(b) + 2047) // 2048 * 2048
+    b += bytes(start - len(b)); m = bytearray(mac)
+    m[16*2048:20*2048] = bytes(4*2048); m[0:1024] = bytes(1024)     # no ISO header inside the Mac half
+    b += m
+    def part(first, count, n, t):
+        return (b'PM\0\0' + struct.pack('>III', 2, first, count) + n.ljust(32, b'\0') + t.ljust(32, b'\0')
+                + struct.pack('>III', 0, count, 0x33)).ljust(512, b'\0')
+    b[0:512] = (b'ER' + struct.pack('>HI', 512, len(b) // 512)).ljust(512, b'\0')
+    b[512:1024] = part(1, 2, b'Apple', b'Apple_partition_map')
+    b[1024:1536] = part(start // 512, len(m) // 512, b'MACHALF', b'Apple_HFS')
+    open(name, 'wb').write(b)
+mac = open('machalf.img', 'rb').read()
+disc('both.iso', open('plain.iso', 'rb').read(), mac)
+disc('maconly.iso', bytes(1 << 16), mac)
+X
+
+# GNOME Shell's part (js/ui/components/automountManager.js): mount a new volume that asks for it
+cat > /root/automount <<'X'
+import gi
+gi.require_version('Gio', '2.0')
+from gi.repository import Gio, GLib
+def done(v, r):
+    try: v.mount_finish(r); print('mounted', v.get_name(), flush=True)
+    except GLib.Error as e: print('not mounted', v.get_name(), e.message, flush=True)
+def added(_m, v):
+    print('volume', v.get_name(), v.get_identifier('unix-device'), v.should_automount(), flush=True)
+    if v.should_automount() and v.can_mount(): v.mount(0, None, None, done)
+m = Gio.VolumeMonitor.get()
+m.connect('volume-added', added)
+print('ready', type(m).__name__, flush=True)
+GLib.MainLoop().run()
+X
+export XDG_RUNTIME_DIR=/run/user/0; mkdir -p $XDG_RUNTIME_DIR
+DBUS_SESSION_BUS_ADDRESS="$(dbus-daemon --session --fork --print-address)"; export DBUS_SESSION_BUS_ADDRESS
+python3 /root/automount > /root/automount.log 2>&1 &
+for _ in $(seq 60); do grep -q ready /root/automount.log && break; sleep 1; done; cat /root/automount.log
+
+# what opens when the image is double-clicked: the names of the files that turn up, then everything is closed again
+mounts() { findmnt -rn -o SOURCE,TARGET | awk '$1 ~ "^/dev/loop" {print $2}'; }
+opens() {
+    local m out=""
+    timeout 60 gnome-disk-image-mounter "$w/$1" 2>/dev/null || out="(the mounter failed) "
+    for _ in $(seq 40); do [ -n "$(mounts)" ] && break; sleep 0.25; done
+    udevadm settle; sleep 0.7       # time for a wrong half to turn up as well
+    while read -r m; do out+="$(cd "$(printf '%b' "$m")" && echo *) "; done < <(mounts)
+    while read -r m; do umount "$(printf '%b' "$m")"; done < <(mounts)
+    losetup -D; udevadm settle
+    for _ in $(seq 40); do [ -z "$(losetup -n -O NAME)" ] && break; sleep 0.25; done
+    sleep 0.3; echo "$out"
+}
+before="$(opens both.iso)"; plain="$(opens plain.iso)"; boot="$(opens boot.iso)"; maconly="$(opens maconly.iso)"
+echo "without the rule: both [$before] plain [$plain] boot [$boot] mac only [$maconly]"
+check "without the rule the Mac half opens" "$([[ "$before" == *MacFile* && "$before" != *setup.exe* ]] && echo yes)"
+
+install -D -m 644 /root/vm/81-tind-disc-images.rules /usr/lib/udev/rules.d/81-tind-disc-images.rules
+udevadm verify --no-style /usr/lib/udev/rules.d/81-tind-disc-images.rules
+sleep 4     # as after a silent update: nobody reloads udev, it notices by itself
+seen() { grep -c 'volume MACHALF' /root/automount.log; }
+good=0; bad=""; macs="$(seen)"
+for _ in $(seq 40); do r="$(opens both.iso)"; if [[ "$r" == *setup.exe* && "$r" != *MacFile* ]]; then good=$((good + 1)); else bad="$r"; fi; done
+macs=$(($(seen) - macs))
+echo "with the rule: Windows half $good of 40, last other answer [$bad]; the Mac half showed up $macs times"
+if [ "$good" != 40 ]; then
+    timeout 60 gnome-disk-image-mounter "$w/both.iso"; udevadm settle; sleep 2; l="$(losetup -n -O NAME | head -1)"; lsblk -f "$l"; udisksctl info -b "$l"
+    mounts; umount "$l" "$l"p*; losetup -D
+fi
+echo "volumes seen:"; sort /root/automount.log | uniq -c
+if [ "$good" != 40 ]; then journalctl -b --no-pager -u systemd-udevd -u udisks2 | tail -12
+fi
+check "with the rule the Windows half opens, 40 times of 40" "$([ "$good" = 40 ] && echo yes)"
+check "the Mac half never shows up, not even for a moment" "$([ "$macs" = 0 ] && echo yes)"
+plain2="$(opens plain.iso)"; boot2="$(opens boot.iso)"; maconly2="$(opens maconly.iso)"
+echo "with the rule: plain [$plain2] boot [$boot2] mac only [$maconly2]"
+check "a plain disc image opens as before" "$([[ "$plain2" == *setup.exe* && "$plain2" == "$plain" ]] && echo yes)"
+check "a bootable disc image with partitions opens as before" "$([[ -n "${boot2// }" && "$boot2" == "$boot" ]] && echo yes)"
+check "a Mac-only disc image still opens" "$([[ "$maconly2" == *MacFile* && "$maconly2" == "$maconly" ]] && echo yes)"
+finish

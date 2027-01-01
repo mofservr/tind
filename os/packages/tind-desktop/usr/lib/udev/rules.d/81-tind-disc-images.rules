@@ -1,0 +1,17 @@
+# Disc images from the 90s often hold a Windows half (ISO 9660) and a Mac half (HFS, in an Apple partition) side by side.
+# Linux sees both, but as soon as the disc has partitions, Files is only offered those: the Mac half. So for a disc image
+# with both, the Mac partitions are taken away again, and the Windows half opens. Nothing is written to the image.
+# Only loop devices (opened image files) that are ISO 9660 with an Apple partition map. Other images, USB sticks and real
+# discs are not touched. To open the Mac half anyway: sudo mount -t hfs -o loop,ro,offset=<start> image.iso /mnt
+# Known in GNOME as gnome-disk-utility issue 198. Test: os/ci/disc/guest.
+ACTION=="remove", GOTO="tind_disc_end"
+SUBSYSTEM!="block", GOTO="tind_disc_end"
+KERNEL!="loop*", GOTO="tind_disc_end"
+
+# The partitions can be there already when the disc itself is handled, or come after it, so both lines remove them. Without
+# the first one, or without UDISKS_IGNORE, the Mac half can show up for a moment.
+ENV{DEVTYPE}=="disk", ENV{ID_FS_TYPE}=="iso9660", ENV{ID_PART_TABLE_TYPE}=="mac", ENV{TIND_TWO_HALVES}="1", RUN+="/bin/sh -c '/usr/bin/partx -d $devnode 2>/dev/null || :'"
+ENV{DEVTYPE}=="partition", IMPORT{parent}="TIND_TWO_HALVES"
+ENV{DEVTYPE}=="partition", ENV{TIND_TWO_HALVES}=="1", ENV{UDISKS_IGNORE}="1", RUN+="/bin/sh -c '/usr/bin/partx -d --nr $number /dev/$parent 2>/dev/null || :'"
+
+LABEL="tind_disc_end"

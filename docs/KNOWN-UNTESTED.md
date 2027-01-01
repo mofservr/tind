@@ -1,7 +1,7 @@
 # What Tind has and has not been tested on
 
 Plain words, for friends and for the release notes. "Tested" means it ran on a real machine, not only in the
-automatic build tests. Last updated 27 December 2026 (Tind 1.1, Stetind).
+automatic build tests. Last updated 1 January 2027 (Tind 1.1, Stetind).
 
 Tind is Debian 13 with a thin layer on top. Hardware support itself (graphics, Wi-Fi, Bluetooth, sound, laptops,
 printers) comes from Debian and is not retested here. This list covers only what Tind changes: its packages, the
@@ -49,6 +49,8 @@ installer setup, boot fixes, the NVIDIA setup and the update channels.
   faked commands and with a real rename in the test machine, not yet on a real one.
 - When memory runs out, the biggest program is closed instead of a small part of the desktop (31 Dec, tind-desktop
   0.1.31): tested in a virtual machine with stand-ins, not on a computer that really ran full. It counts from the next login.
+- An old disc image with a Windows half and a Mac half opens on the Windows half (1 Jan, tind-desktop 0.1.32): tested in a
+  virtual machine with GNOME's own mounter and discs made for the test, not yet with a real 90s disc.
 - Free stand-ins for Microsoft's fonts (Calibri, Cambria, Arial, Times New Roman, Courier New), so documents keep their
   layout. Aptos, the newest Office font, has no stand-in in Debian.
 - A kernel setting for games that Linux otherwise slows down (split locks): no such game has been tried.
