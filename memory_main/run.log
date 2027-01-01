@@ -9,12 +9,12 @@ EFI stub: UEFI Secure Boot is enabled.
 =====VM-STAGE 1 (6.12.123+deb13-amd64)
 Failed to connect to user scope bus via local transport: No such file or directory
                total        used        free      shared  buff/cache   available
-Mem:            5893         341        5611           0         123        5551
+Mem:            5893         351        5601           0         122        5541
 Swap:              0           0           0
-Running as unit: core.service; invocation ID: 3f9a404d81734d9db92e6e6224adf8af
-Running as unit: shell.service; invocation ID: d836f97becf94538b071b77b78a3addf
-Out of memory: Killed process 968 (sleep) total-vm:3012kB, anon-rss:116kB, file-rss:8kB, shmem-rss:0kB, UID:1001 pgtables:44kB oom_score_adj:200
-Out of memory: Killed process 1004 (hog) total-vm:444232kB, anon-rss:432504kB, file-rss:8kB, shmem-rss:0kB, UID:1001 pgtables:904kB oom_score_adj:100
+Running as unit: core.service; invocation ID: 59edb9e1b15743c88c1ccd9d85c59a99
+Running as unit: shell.service; invocation ID: 3ecaafdac9b847aca7d41b1dce6c38ca
+Out of memory: Killed process 967 (sleep) total-vm:3012kB, anon-rss:108kB, file-rss:8kB, shmem-rss:0kB, UID:1001 pgtables:40kB oom_score_adj:200
+Out of memory: Killed process 1009 (hog) total-vm:444232kB, anon-rss:432492kB, file-rss:8kB, shmem-rss:0kB, UID:1001 pgtables:908kB oom_score_adj:100
 scores: core 200, shell 100, app 100; closed first: sleep
 CHECK ok: GNOME Shell's stand-in and its apps have 100, the small service 200
 CHECK ok: without Tind's setting the small service goes first
@@ -27,12 +27,13 @@ EFI stub: Loaded initrd from LINUX_EFI_INITRD_MEDIA_GUID device path
 EFI stub: UEFI Secure Boot is enabled.
 
 =====VM-STAGE 2 (6.12.123+deb13-amd64)
+Failed to connect to user scope bus via local transport: No such file or directory
                total        used        free      shared  buff/cache   available
-Mem:            5893         325        5638           0         102        5567
+Mem:            5893         359        5603           0         103        5533
 Swap:              0           0           0
-Running as unit: core.service; invocation ID: a28d6b85b00542299886378e1de4d49c
-Running as unit: shell.service; invocation ID: 0f68e0e74e604b50b3180282876d3402
-Out of memory: Killed process 823 (hog) total-vm:444232kB, anon-rss:432500kB, file-rss:8kB, shmem-rss:0kB, UID:1001 pgtables:908kB oom_score_adj:100
+Running as unit: core.service; invocation ID: 6a3c07cf95144b82b877e16cc8fbb424
+Running as unit: shell.service; invocation ID: e341fe20457c410ebd17f244580cb6f8
+Out of memory: Killed process 828 (hog) total-vm:444232kB, anon-rss:423808kB, file-rss:8kB, shmem-rss:0kB, UID:1001 pgtables:900kB oom_score_adj:100
 scores: core 100, shell 100, app 100; closed first: hog
 CHECK ok: with it, all have 100
 CHECK ok: the big program goes first
